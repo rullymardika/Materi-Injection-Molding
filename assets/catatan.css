@@ -1,0 +1,671 @@
+/* ============================================================
+   CATATAN TRAINING TEKNISI — Injection Molding
+   Gaya: buku catatan (hand-drawn notes)
+   ============================================================ */
+
+:root{
+  --paper:#fdfaf2;
+  --paper-2:#fbf7ec;
+  --ink:#242424;
+  --ink-2:#4d4d4d;
+  --ink-3:#77705f;
+  --line:#ddd5c2;
+  --line-2:#c9c0a8;
+
+  --blue:#1b4fa0;
+  --blue-bg:#eaf1fb;
+  --red:#b8342a;
+  --red-bg:#fdeceb;
+  --green:#1d6f4a;
+  --green-bg:#e9f5ee;
+  --purple:#6a3d96;
+  --purple-bg:#f2ebfa;
+  --amber:#a8720b;
+  --amber-bg:#fdf3dc;
+  --teal:#0d6b6b;
+  --teal-bg:#e6f4f4;
+}
+
+*{box-sizing:border-box}
+
+html{scroll-behavior:smooth}
+
+body{
+  margin:0;
+  padding:0 16px 64px;
+  background:#ece7db;
+  background-image:
+    radial-gradient(circle at 20% 10%, #f3efe5 0%, transparent 45%),
+    radial-gradient(circle at 80% 90%, #f1ece0 0%, transparent 40%);
+  color:var(--ink);
+  font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif;
+  font-size:15px;
+  line-height:1.62;
+  -webkit-font-smoothing:antialiased;
+}
+
+.page{
+  max-width:1020px;
+  margin:0 auto;
+  background:var(--paper);
+  background-image:
+    repeating-linear-gradient(0deg, rgba(0,0,0,.022) 0 1px, transparent 1px 26px),
+    repeating-linear-gradient(90deg, rgba(0,0,0,.014) 0 1px, transparent 1px 26px);
+  box-shadow:0 1px 2px rgba(0,0,0,.10), 0 18px 40px -18px rgba(0,0,0,.28);
+  border:1px solid #e3ddcd;
+  border-radius:3px;
+  padding:38px 46px 54px;
+}
+
+/* ---------------- Top bar ---------------- */
+.topbar{
+  position:sticky; top:0; z-index:40;
+  max-width:1020px; margin:0 auto;
+  display:flex; align-items:center; gap:2px;
+  padding:8px 10px;
+  background:rgba(253,250,242,.93);
+  backdrop-filter:blur(6px);
+  border-bottom:1px dashed var(--line-2);
+  font-size:10.5px;
+  letter-spacing:.01em;
+  overflow-x:auto; scrollbar-width:none;
+}
+.topbar::-webkit-scrollbar{display:none}
+.topbar a{
+  color:var(--ink-3); text-decoration:none; padding:3px 4px;
+  border:1px solid transparent; border-radius:999px; white-space:nowrap;
+}
+.topbar a:hover{background:#fff;border-color:var(--line-2);color:var(--ink)}
+.topbar a.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.topbar .sp{flex:1;min-width:6px}
+.topbar .brand{font-weight:700;color:var(--ink);letter-spacing:.05em;font-size:10px;text-transform:uppercase;white-space:nowrap}
+
+/* ---------------- Hero ---------------- */
+.hero{margin:0 0 30px;padding-bottom:20px;border-bottom:2px solid var(--ink)}
+.hero .kicker{
+  display:inline-block;font-size:11px;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--red);font-weight:700;margin-bottom:8px;
+}
+.hero h1{
+  font-family:"Kalam","Segoe Print","Bradley Hand",cursive;
+  font-size:38px;line-height:1.14;margin:0 0 10px;font-weight:700;letter-spacing:-.01em;
+}
+.hero h1 .hl{
+  background:linear-gradient(180deg,transparent 58%,rgba(255,205,60,.55) 58%,rgba(255,205,60,.55) 92%,transparent 92%);
+  padding:0 3px;
+}
+.hero p.sub{margin:0;color:var(--ink-2);max-width:74ch;font-size:14.5px}
+.hero .meta{margin-top:12px;font-size:12px;color:var(--ink-3);letter-spacing:.02em}
+
+/* ---------------- Topic card ---------------- */
+.topic{
+  position:relative;
+  margin:0 0 34px;
+  padding:26px 28px 22px;
+  background:#fffefb;
+  border:1.5px solid var(--line-2);
+  border-radius:3px 16px 4px 14px;
+  box-shadow:0 1px 0 #fff inset, 0 6px 14px -10px rgba(0,0,0,.35);
+}
+.topic::before{
+  content:"";position:absolute;left:-1.5px;top:22px;bottom:22px;width:4px;
+  background:var(--ink);border-radius:2px;opacity:.85;
+}
+.tstart{display:contents}
+.topic-head{display:flex;gap:14px;align-items:flex-start;margin-bottom:6px}
+.badge{
+  flex:0 0 auto;width:42px;height:42px;display:grid;place-items:center;
+  font-family:"Kalam","Segoe Print","Bradley Hand",cursive;font-weight:700;font-size:1.1rem;
+  border:2.5px solid var(--ink);border-radius:52% 48% 46% 54%;
+  background:#fff;transform:rotate(-3deg);
+}
+.topic-head h2{
+  font-family:"Kalam","Segoe Print","Bradley Hand",cursive;font-size:26px;line-height:1.2;margin:0;font-weight:700;
+}
+.topic-head .sub{margin:2px 0 0;font-size:12.5px;color:var(--ink-3);letter-spacing:.02em}
+.lead{margin:12px 0 16px;color:var(--ink-2)}
+
+/* ---------------- Section headings ---------------- */
+h3.sec{
+  font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;
+  color:var(--ink);margin:20px 0 9px;padding-bottom:5px;
+  border-bottom:2px solid var(--ink);display:table;
+}
+h3.sec.blue{color:var(--blue);border-color:var(--blue)}
+h3.sec.red{color:var(--red);border-color:var(--red)}
+h3.sec.green{color:var(--green);border-color:var(--green)}
+h3.sec.purple{color:var(--purple);border-color:var(--purple)}
+h3.sec.amber{color:var(--amber);border-color:var(--amber)}
+h3.sec.teal{color:var(--teal);border-color:var(--teal)}
+
+h4.mini{
+  font-size:12.5px;margin:14px 0 5px;font-weight:800;letter-spacing:.04em;
+  text-transform:uppercase;color:var(--ink-2);
+}
+
+/* ---------------- Layout ---------------- */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.grid2u{display:grid;grid-template-columns:1.15fr 1fr;gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media (max-width:760px){
+  .grid2,.grid2u,.grid3{grid-template-columns:minmax(0,1fr)}
+  .grid2>*,.grid2u>*,.grid3>*{min-width:0}
+  .page{padding:24px 20px 40px}
+  .hero h1{font-size:29px}
+  .topic{padding:20px 18px 16px}
+}
+
+/* ---------------- Lists ---------------- */
+ul.dash,ul.tick,ul.cross,ul.star{margin:6px 0 10px;padding:0;list-style:none}
+ul.dash li,ul.tick li,ul.cross li,ul.star li{position:relative;padding-left:18px;margin:4px 0;color:var(--ink-2)}
+ul.dash li::before{content:"–";position:absolute;left:2px;color:var(--ink-3);font-weight:700}
+ul.tick li::before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:700}
+ul.cross li::before{content:"✗";position:absolute;left:0;color:var(--red);font-weight:700}
+ul.star li::before{content:"★";position:absolute;left:0;color:var(--amber);font-size:11px;top:2px}
+ul.dash li b,ul.tick li b,ul.cross li b,ul.star li b{color:var(--ink)}
+
+ol.steps{margin:6px 0 10px;padding:0;list-style:none;counter-reset:s}
+ol.steps li{position:relative;padding-left:26px;margin:6px 0;color:var(--ink-2);counter-increment:s}
+ol.steps li::before{
+  content:counter(s);position:absolute;left:0;top:1px;
+  width:18px;height:18px;display:grid;place-items:center;
+  font-size:10.5px;font-weight:800;color:#fff;background:var(--ink);
+  border-radius:50% 46% 54% 50%;
+}
+ol.steps li b{color:var(--ink)}
+
+/* arrow list: label → explanation */
+ul.kv{margin:6px 0 10px;padding:0;list-style:none}
+ul.kv li{position:relative;margin:5px 0;padding-left:16px;color:var(--ink-2);font-size:14px}
+ul.kv li::before{content:"→";position:absolute;left:0;color:var(--red);font-weight:700}
+ul.kv li b{color:var(--ink)}
+
+/* ---------------- Callouts ---------------- */
+.note,.key,.warn,.ok,.remember,.quote{
+  border-radius:3px 12px 4px 10px;padding:12px 15px;margin:14px 0;font-size:14px;
+}
+.note{background:var(--amber-bg);border:1.5px dashed #d9b25a}
+.note .lbl,.key .lbl,.warn .lbl,.ok .lbl{display:block;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;margin-bottom:4px}
+.note .lbl{color:var(--amber)}
+.key{background:var(--blue-bg);border:1.5px solid #b7cdec}
+.key .lbl{color:var(--blue)}
+.warn{background:var(--red-bg);border:1.5px solid #e6b6b2}
+.warn .lbl{color:var(--red)}
+.ok{background:var(--green-bg);border:1.5px solid #b3d8c3}
+.ok .lbl{color:var(--green)}
+.quote{
+  background:#fff;border-left:3px solid var(--ink);border-radius:0;
+  font-style:italic;color:var(--ink-2);
+}
+.remember{
+  background:linear-gradient(180deg,#fffdf3,#fdf6de);
+  border:2px solid #d9c37e;text-align:center;font-weight:600;
+  box-shadow:2px 3px 0 #efe3bd;
+}
+.remember .star{color:var(--amber);margin-right:6px}
+
+/* ---------------- Formula ---------------- */
+.formula{
+  background:#fff;border:2px solid var(--ink);border-radius:2px 12px 3px 10px;
+  padding:14px 16px;margin:12px 0;text-align:center;
+  font-family:"Cambria Math","Georgia",serif;font-size:17px;
+  box-shadow:3px 3px 0 #ece5d3;
+}
+.formula .small{display:block;font-family:"Segoe UI",sans-serif;font-size:11.5px;color:var(--ink-3);margin-top:6px;letter-spacing:.03em}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 3px}
+.frac .n{padding:0 6px;border-bottom:1.6px solid var(--ink)}
+.frac .d{padding:0 6px}
+
+/* ---------------- Tables ---------------- */
+.tbl{width:100%;border-collapse:collapse;margin:10px 0 14px;font-size:13.2px;background:#fff}
+.tbl caption{
+  caption-side:top;text-align:left;font-size:11px;letter-spacing:.12em;text-transform:uppercase;
+  font-weight:800;color:var(--ink-3);padding-bottom:5px;
+}
+.tbl th{
+  background:#f4efe1;border:1px solid var(--line-2);padding:7px 9px;
+  text-align:left;font-weight:800;font-size:12px;letter-spacing:.03em;color:var(--ink);
+}
+.tbl td{border:1px solid var(--line);padding:7px 9px;vertical-align:top;color:var(--ink-2)}
+.tbl tbody tr:nth-child(even) td{background:#fdfbf5}
+.tbl td b{color:var(--ink)}
+.tbl .c{text-align:center}
+.tbl.tight td,.tbl.tight th{padding:5px 7px;font-size:12.5px}
+.tbl thead.blue th{background:var(--blue-bg);border-color:#b7cdec;color:var(--blue)}
+.tbl thead.red th{background:var(--red-bg);border-color:#e6b6b2;color:var(--red)}
+.tbl thead.green th{background:var(--green-bg);border-color:#b3d8c3;color:var(--green)}
+.tbl thead.amber th{background:var(--amber-bg);border-color:#e8d09a;color:var(--amber)}
+.tbl thead.purple th{background:var(--purple-bg);border-color:#d6c4ec;color:var(--purple)}
+.tbl thead.teal th{background:var(--teal-bg);border-color:#b2dcdc;color:var(--teal)}
+.tbl .hl-r{color:var(--red);font-weight:700}
+.tbl .hl-g{color:var(--green);font-weight:700}
+
+/* ---------------- Flow chain ---------------- */
+.flow{
+  display:flex;flex-wrap:wrap;align-items:center;gap:6px;
+  margin:12px 0;padding:12px 14px;background:#fff;border:1.5px dashed var(--line-2);
+  border-radius:4px 12px 4px 12px;font-size:13px;
+}
+.flow span.node{
+  background:#f4efe1;border:1px solid var(--line-2);border-radius:3px;
+  padding:4px 9px;font-weight:700;font-size:12.5px;
+}
+.flow span.arr{color:var(--red);font-weight:800}
+
+/* ---------------- Chips (in-page index) ---------------- */
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0 24px}
+.chips a{
+  font-size:12px;text-decoration:none;color:var(--ink-2);
+  border:1px solid var(--line-2);background:#fff;border-radius:999px;padding:4px 11px;
+}
+.chips a:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+/* ---------------- Two-column compare ---------------- */
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:10px 0 14px;border:1.5px solid var(--line-2);background:#fff;border-radius:3px 10px 3px 10px;overflow:hidden}
+.cmp>div{padding:12px 14px}
+.cmp>div+div{border-left:1.5px dashed var(--line-2)}
+.cmp h4{margin:0 0 6px;font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+.cmp .lo h4{color:var(--blue)}
+.cmp .hi h4{color:var(--red)}
+@media (max-width:760px){.cmp{grid-template-columns:1fr}.cmp>div+div{border-left:0;border-top:1.5px dashed var(--line-2)}}
+
+/* ---------------- Figure / diagram ---------------- */
+figure.fig{margin:14px 0;padding:12px;background:#fff;border:1.5px solid var(--line-2);border-radius:3px 12px 3px 12px;text-align:center}
+figure.fig svg{max-width:100%;height:auto}
+figure.fig figcaption{font-size:11.5px;color:var(--ink-3);margin-top:6px;letter-spacing:.02em}
+
+/* ---------------- Pager ---------------- */
+.pager{
+  display:flex;justify-content:space-between;gap:12px;margin-top:34px;padding-top:18px;
+  border-top:2px solid var(--ink);font-size:13px;
+}
+.pager a{
+  text-decoration:none;color:var(--ink);border:1.5px solid var(--line-2);
+  background:#fff;padding:8px 14px;border-radius:3px 12px 3px 12px;max-width:48%;
+}
+.pager a:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+.pager a .dir{display:block;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3)}
+.pager a:hover .dir{color:#d9d2c0}
+
+/* ---------------- Index page ---------------- */
+.idx-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}
+@media (max-width:760px){.idx-grid{grid-template-columns:1fr}}
+.idx-card{
+  display:block;text-decoration:none;color:inherit;background:#fffefb;
+  border:1.5px solid var(--line-2);border-radius:3px 16px 4px 14px;
+  padding:20px 22px;box-shadow:0 6px 14px -12px rgba(0,0,0,.4);
+  transition:transform .12s ease, box-shadow .12s ease;
+}
+.idx-card:hover{transform:translateY(-2px);box-shadow:0 12px 22px -14px rgba(0,0,0,.5);border-color:var(--ink)}
+.idx-card .no{font-family:"Kalam","Segoe Print","Bradley Hand",cursive;font-size:12px;letter-spacing:.2em;color:var(--red);font-weight:700}
+.idx-card h3{font-family:"Kalam","Segoe Print","Bradley Hand",cursive;font-size:22px;margin:4px 0 6px;line-height:1.2}
+.idx-card p{margin:0 0 10px;font-size:13px;color:var(--ink-3)}
+.idx-card ul{margin:0;padding-left:16px;font-size:12.5px;color:var(--ink-2);columns:2;column-gap:18px}
+.idx-card ul li{margin:2px 0;break-inside:avoid}
+.idx-card .count{display:inline-block;margin-top:12px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);border-top:1px dashed var(--line-2);padding-top:8px}
+
+/* ---------------- Print ---------------- */
+@media print{
+  body{background:#fff;padding:0;font-size:10.5pt}
+  .topbar,.pager,.chips{display:none!important}
+  .page{box-shadow:none;border:0;max-width:none;padding:0}
+  .topic{break-inside:auto;box-shadow:none;margin-bottom:14px;padding:14px 16px}
+  .topic-head{break-after:avoid;page-break-after:avoid;break-inside:avoid;page-break-inside:avoid}
+  .topic-head + p.lead{page-break-before:avoid;break-before:avoid}
+  .hero{break-after:avoid}
+  h3.sec,h4.mini{break-after:avoid}
+  .tbl,.formula,.cmp,.key,.note,.warn,.ok,.remember,figure.fig,.flow,.quote{break-inside:avoid}
+  .tbl tr{break-inside:avoid}
+  @page{size:A4;margin:14mm}
+}
+
+/* ---------------- Video / animasi ---------------- */
+figure.vid{
+  margin:16px 0;padding:11px;background:#fff;border:1.5px solid var(--line-2);
+  border-radius:3px 14px 4px 12px;box-shadow:2px 3px 0 #efe9da;
+}
+figure.vid video{
+  width:100%;display:block;background:#151412;
+  border-radius:2px 9px 2px 9px;
+}
+figure.vid figcaption{font-size:11.5px;color:var(--ink-3);margin-top:8px;line-height:1.5}
+.vidtag{
+  display:inline-block;font-size:10px;letter-spacing:.15em;text-transform:uppercase;
+  color:var(--red);background:var(--red-bg);border:1px solid #e6b6b2;
+  padding:2px 8px;border-radius:999px;margin-bottom:8px;font-weight:700;
+}
+.vidrow{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:760px){.vidrow{grid-template-columns:1fr}}
+
+@media print{
+  figure.vid{break-inside:avoid}
+  figure.vid video{display:none}
+  figure.vid::before{
+    content:"[Animasi video — buka versi digital untuk melihat]";
+    display:block;font-size:9pt;color:#8a8371;border:1px dashed #cfc7b4;
+    padding:10px;text-align:center;border-radius:3px;background:#faf7ee;
+  }
+}
+
+/* ---------------- Glosarium ---------------- */
+.glos{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin:12px 0 4px}
+@media (max-width:760px){.glos{grid-template-columns:1fr}}
+.gitem{
+  background:#fff;border:1px solid var(--line-2);border-left:3px solid var(--ink);
+  border-radius:2px 10px 3px 9px;padding:9px 12px 10px;
+}
+.gitem.blue{border-left-color:var(--blue)}
+.gitem.red{border-left-color:var(--red)}
+.gitem.green{border-left-color:var(--green)}
+.gitem.purple{border-left-color:var(--purple)}
+.gitem.amber{border-left-color:var(--amber)}
+.gitem.teal{border-left-color:var(--teal)}
+.gitem h5{
+  margin:0;font-family:"Kalam","Segoe Print","Bradley Hand",cursive;
+  font-size:15px;font-weight:700;line-height:1.25;
+}
+.gitem .en{
+  display:block;font-size:10px;letter-spacing:.09em;text-transform:uppercase;
+  color:var(--ink-3);margin:1px 0 6px;
+}
+.gitem p{margin:3px 0;font-size:12.3px;line-height:1.5;color:var(--ink-2)}
+.gitem p b.k{
+  display:inline-block;font-size:9px;letter-spacing:0;text-transform:uppercase;
+  color:var(--red);margin-right:5px;vertical-align:1px;
+}
+.gitem p.art b.k{color:var(--blue)}
+.gitem p.guna b.k{color:var(--green)}
+.gitem p.cth b.k{color:var(--amber)}
+.gitem p.cth{color:var(--ink-3);font-style:italic}
+.gref{
+  font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);
+  border-top:1px dashed var(--line-2);margin-top:7px;padding-top:5px;
+}
+
+/* ---------------- Roadmap / level ---------------- */
+.road{display:grid;gap:10px;margin:14px 0}
+.road .step{
+  display:grid;grid-template-columns:88px 1fr;gap:16px;align-items:start;
+  background:#fff;border:1.5px solid var(--line-2);border-radius:3px 14px 4px 12px;padding:12px 15px;
+}
+.road .step .lvl{
+  font-family:"Kalam","Segoe Print","Bradley Hand",cursive;font-weight:700;font-size:13px;
+  text-align:center;border:2px solid var(--ink);border-radius:52% 48% 46% 54%;
+  padding:8px 2px;transform:rotate(-2deg);background:#fffefb;line-height:1.25;white-space:nowrap;
+}
+.road .step h4{margin:0 0 3px;font-size:14.5px}
+.road .step p{margin:0;font-size:12.8px;color:var(--ink-2)}
+.road .step .ref{margin-top:5px;font-size:11.5px;color:var(--ink-3);letter-spacing:.02em}
+.road .step .ref a{color:var(--blue);text-decoration:none;border-bottom:1px dotted var(--blue)}
+
+.lvl-tag{
+  display:inline-block;font-size:10px;letter-spacing:.14em;text-transform:uppercase;
+  font-weight:800;padding:2px 9px;border-radius:999px;border:1px solid;
+}
+.lvl-tag.a{color:var(--green);background:var(--green-bg);border-color:#b3d8c3}
+.lvl-tag.b{color:var(--amber);background:var(--amber-bg);border-color:#d9b25a}
+.lvl-tag.c{color:var(--red);background:var(--red-bg);border-color:#e6b6b2}
+
+@media print{
+  .glos{grid-template-columns:1fr 1fr}
+  .gitem{break-inside:avoid}
+  .road .step{break-inside:avoid}
+}
+
+/* ---------------- Foto bergaya cetakan ditempel ---------------- */
+figure.pola{
+  position:relative;margin:24px auto;padding:11px 11px 9px;max-width:560px;
+  background:#fff;border:1px solid #e2dbc8;border-radius:2px;
+  box-shadow:0 10px 20px -12px rgba(0,0,0,.5), 0 1px 0 #fff inset;
+  transform:rotate(-1deg);
+  transition:transform .28s ease, box-shadow .28s ease;
+}
+figure.pola:nth-of-type(even){transform:rotate(.9deg)}
+figure.pola:hover{transform:rotate(0deg) translateY(-2px);box-shadow:0 16px 26px -14px rgba(0,0,0,.55)}
+figure.pola.wide{max-width:100%}
+figure.pola img{width:100%;display:block;border-radius:1px;background:#f3efe4}
+figure.pola figcaption{
+  font-family:"Kalam","Segoe Print","Bradley Hand",cursive;
+  font-size:13px;line-height:1.45;color:var(--ink-2);margin-top:9px;padding:0 2px;
+}
+figure.pola figcaption b{color:var(--ink)}
+figure.pola::before,figure.pola::after{
+  content:"";position:absolute;width:74px;height:22px;top:-11px;
+  background:rgba(233,214,152,.72);
+  border-left:1px solid rgba(180,160,100,.35);border-right:1px solid rgba(180,160,100,.35);
+  box-shadow:0 1px 2px rgba(0,0,0,.12);
+}
+figure.pola::before{left:-14px;transform:rotate(-32deg)}
+figure.pola::after{right:-14px;transform:rotate(30deg)}
+
+/* ---------------- Animasi ringan (SVG/CSS) ---------------- */
+@keyframes alir{to{stroke-dashoffset:-240}}
+@keyframes putar{to{transform:rotate(360deg)}}
+@keyframes maju{0%,100%{transform:translateX(0)}50%{transform:translateX(26px)}}
+@keyframes buka{0%,18%{transform:translateX(0)}46%,64%{transform:translateX(46px)}92%,100%{transform:translateX(0)}}
+@keyframes denyut{0%,100%{opacity:.25;transform:scale(.94)}50%{opacity:1;transform:scale(1.06)}}
+@keyframes naik{0%{transform:translateY(6px);opacity:0}25%{opacity:1}100%{transform:translateY(-14px);opacity:0}}
+@keyframes isi{0%{transform:scaleX(0)}65%{transform:scaleX(1)}100%{transform:scaleX(1)}}
+@keyframes isiY{0%{transform:scaleY(0)}70%{transform:scaleY(1)}100%{transform:scaleY(1)}}
+@keyframes cari{0%,100%{transform:translate(0,0)}22%{transform:translate(52px,-24px)}48%{transform:translate(98px,4px)}72%{transform:translate(34px,30px)}}
+@keyframes dingin{0%{opacity:1}62%,100%{opacity:.13}}
+@keyframes goyang{0%,100%{transform:translateX(0)}50%{transform:translateX(8px)}}
+
+.alir{stroke-dasharray:7 11;animation:alir 3.2s linear infinite}
+.putar{transform-box:fill-box;transform-origin:center;animation:putar 5s linear infinite}
+.maju{transform-box:fill-box;transform-origin:center;animation:maju 4.2s ease-in-out infinite}
+.buka{animation:buka 6s ease-in-out infinite}
+.denyut{transform-box:fill-box;transform-origin:center;animation:denyut 2.4s ease-in-out infinite}
+.naik{animation:naik 2.6s ease-in-out infinite}
+.isi{transform-box:fill-box;transform-origin:left center;animation:isi 5s ease-in-out infinite}
+.sekali{animation-iteration-count:1;animation-fill-mode:both}
+.isi-r{transform-box:fill-box;transform-origin:right center;animation:isi 5s ease-in-out infinite}
+.isi-y{transform-box:fill-box;transform-origin:center bottom;animation:isiY 4.6s ease-in-out infinite}
+.cari{transform-box:fill-box;animation:cari 8s ease-in-out infinite}
+.dingin{animation:dingin 6.5s ease-in-out infinite}
+.goyang{transform-box:fill-box;transform-origin:center;animation:goyang 2.8s ease-in-out infinite}
+
+figure.anim{
+  margin:18px 0;padding:14px;background:#fff;
+  border:1.5px solid var(--line-2);border-radius:3px 14px 4px 12px;
+  box-shadow:2px 3px 0 #efe9da;text-align:center;
+}
+figure.anim svg{max-width:100%;height:auto}
+figure.anim figcaption{font-size:11.5px;color:var(--ink-3);margin-top:8px;line-height:1.5}
+
+/* ikon kecil di dalam teks */
+.ikon{display:inline-block;width:15px;height:15px;vertical-align:-3px;margin-right:4px}
+
+@media (prefers-reduced-motion: reduce){
+  .alir,.putar,.maju,.buka,.denyut,.naik,.isi,.isi-y,.isi-r,.cari,.dingin,.goyang{animation:none!important}
+}
+
+@media print{
+  figure.pola{transform:none;box-shadow:none;break-inside:avoid}
+  figure.pola::before,figure.pola::after{display:none}
+  figure.anim{break-inside:avoid}
+  .alir,.putar,.maju,.buka,.denyut,.naik,.isi,.isi-y,.isi-r,.cari,.dingin,.goyang{animation:none!important}
+}
+
+/* ============================================================
+   LEMBAR KERJA (worksheet) — Grup 11
+   ============================================================ */
+.sheet{
+  margin:20px 0 26px;background:#fff;border:2px solid var(--ink);
+  border-radius:2px 12px 3px 10px;overflow:hidden;
+}
+.sheet-hd{
+  display:flex;justify-content:space-between;align-items:flex-end;gap:12px;
+  padding:9px 14px;background:#fbf7ec;border-bottom:2px solid var(--ink);
+}
+.sheet-hd h4{
+  margin:0;font-family:"Kalam","Segoe Print","Bradley Hand",cursive;
+  font-size:17.5px;line-height:1.25;font-weight:700;
+}
+.sheet-hd .code{
+  font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--ink-3);text-align:right;line-height:1.6;white-space:nowrap;
+}
+.sheet-bd{padding:12px 14px 14px}
+.sheet-bd > .hint{font-size:11.5px;color:var(--ink-3);margin:0 0 10px}
+.sheet .tbl{margin:4px 0 10px}
+.sheet .tbl th{font-size:11px;padding:5px 7px}
+.sheet .tbl td{font-size:11.5px;padding:4px 7px}
+.sheet .tbl td.grp{background:#f4efe1;color:var(--ink);font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:800}
+
+.fill{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 18px;margin:4px 0 12px}
+.fill.two{grid-template-columns:1fr 1fr}
+.fill .f{font-size:12px;color:var(--ink-2);min-width:0}
+.fill .f b{
+  display:block;font-size:9px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--ink-3);font-weight:800;
+}
+.fill .f .ln{display:block;border-bottom:1.3px solid var(--ink);height:20px}
+@media (max-width:760px){.fill,.fill.two{grid-template-columns:1fr 1fr}}
+
+.cb{
+  display:inline-block;width:12px;height:12px;border:1.4px solid var(--ink);
+  border-radius:2px;background:#fff;vertical-align:-2px;margin-right:7px;
+}
+.tbl.wr td{height:21px}
+.tbl .num{font-variant-numeric:tabular-nums}
+
+.sign{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.sign div{
+  border:1px solid var(--line-2);border-radius:2px;padding:7px 9px;min-height:72px;
+  font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--ink-3);font-weight:800;background:#fffdf7;
+}
+.sign div span{
+  display:block;border-top:1px dashed var(--line-2);margin-top:34px;padding-top:3px;
+  font-size:9px;font-weight:400;letter-spacing:.04em;text-transform:none;color:var(--ink-3);
+}
+
+.why{margin:10px 0 0;padding:0;list-style:none;counter-reset:w}
+.why li{
+  counter-increment:w;position:relative;padding:6px 0 6px 46px;
+  border-bottom:1px dashed var(--line-2);font-size:12px;color:var(--ink-3);min-height:26px;
+}
+.why li::before{
+  content:"WHY " counter(w);position:absolute;left:0;top:7px;
+  font-size:9px;font-weight:800;letter-spacing:.08em;color:var(--red);
+}
+
+@media print{
+  .sheet{break-inside:avoid;box-shadow:none}
+  .sheet-hd{background:#f7f3e6}
+  .sheet .grid2,.sheet .grid3{grid-template-columns:1fr 1fr}
+  .fill{grid-template-columns:repeat(3,1fr)}
+  .fill.two{grid-template-columns:1fr 1fr}
+  .sign div{min-height:64px}
+}
+
+/* tiga kolom dipertahankan saat cetak (blok ringkas) */
+@media print{
+  .keep3{grid-template-columns:repeat(3,1fr)}
+}
+
+/* tabel panjang boleh terpotong antar halaman saat cetak */
+@media print{
+  .tbl.long{break-inside:auto;page-break-inside:auto}
+}
+
+/* ============================================================
+   RESPONSIF — ponsel & tablet (hanya layar, cetak tidak diubah)
+   ============================================================ */
+/* istilah Mandarin: satu kata tidak dipatahkan antar baris */
+.cjk{white-space:nowrap}
+
+.panhint,.tblhint{
+  display:none;font-size:10.5px;color:var(--ink-3);
+  margin:-6px 0 12px;letter-spacing:.02em;
+}
+.tblhint{margin:-8px 0 14px}
+#ke-atas{
+  position:fixed;right:14px;bottom:16px;z-index:60;display:none;
+  width:44px;height:44px;border-radius:50%;border:2px solid var(--ink);
+  background:var(--paper-2);color:var(--ink);font-size:18px;font-weight:700;
+  box-shadow:0 8px 18px -8px rgba(0,0,0,.55);cursor:pointer;
+  align-items:center;justify-content:center;
+}
+#ke-atas.tampil{display:flex}
+
+@media screen and (max-width:820px){
+  html{-webkit-text-size-adjust:100%}
+  body{padding:0 10px 48px}
+
+  .page{padding:20px 14px 34px;border-radius:2px}
+
+  /* --- navigasi --- */
+  .topbar{padding:6px 8px;gap:2px;font-size:10.5px;background:rgba(253,250,242,.97)}
+  .topbar a{padding:3px 7px}
+  .topbar .brand{font-size:9px}
+
+  /* --- tipografi --- */
+  .hero{margin-bottom:22px;padding-bottom:14px}
+  .hero h1{font-size:26px;line-height:1.18}
+  .hero p.sub{font-size:13.5px}
+  .hero .meta{font-size:11.5px}
+  .topic{padding:18px 14px 14px;margin-bottom:24px;border-radius:3px 12px 4px 11px}
+  .topic-head{gap:10px}
+  .badge{width:34px;height:34px;font-size:.95rem;border-width:2px}
+  .topic-head h2{font-size:20.5px;line-height:1.25}
+  .topic-head .sub{font-size:11.5px}
+  .lead{font-size:14px}
+  h3.sec{font-size:11px;margin:16px 0 8px}
+  h4.mini{font-size:11.5px}
+  .topic,.gitem,h3.sec{scroll-margin-top:54px}
+
+  /* --- tabel: digeser, bukan memotong halaman --- */
+  .tbl{
+    display:block;overflow-x:auto;max-width:100%;
+    -webkit-overflow-scrolling:touch;font-size:12.5px;
+  }
+  .tbl th,.tbl td{padding:6px 8px}
+  .tbl.is-scroll{box-shadow:inset -12px 0 10px -12px rgba(0,0,0,.4)}
+
+  /* --- lembar kerja: tabel tidak boleh terpotong --- */
+  .sheet{overflow:visible}
+  .sheet-hd{flex-wrap:wrap;gap:2px 10px;padding:8px 10px}
+  .sheet-hd h4{font-size:15.5px}
+  .sheet-hd .code{white-space:normal;text-align:left;font-size:9px}
+  .sheet-bd{padding:10px}
+  .sheet .tbl{font-size:11.5px}
+  .sign{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+
+  /* --- diagram: tetap terbaca, bisa digeser --- */
+  .pan{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .pan svg{min-width:var(--sw);max-width:none}
+  .pan + .panhint,.tbl + .tblhint{display:block}
+
+  /* --- komponen lain --- */
+  .road .step{grid-template-columns:62px minmax(0,1fr);gap:10px;padding:10px 12px}
+  .road .step .lvl{font-size:10.5px;padding:6px 2px;white-space:normal}
+  .road .step h4{font-size:13.5px}
+  .idx-grid{gap:14px}
+  .idx-card{padding:16px}
+  .idx-card h3{font-size:20px}
+  .idx-card ul{columns:1}
+  .pager{flex-direction:column;gap:10px}
+  .pager a{max-width:100%}
+  .formula{font-size:15px;padding:12px}
+  .flow{font-size:12px;padding:10px;gap:5px}
+  .flow span.node{font-size:11.5px;padding:3px 7px}
+  figure.anim,figure.fig{padding:9px;margin:14px 0}
+  figure.pola{margin:18px auto;padding:8px}
+  .note,.key,.warn,.ok,.remember,.quote{font-size:13px;padding:10px 12px}
+  .chips a{font-size:11.5px;padding:3px 9px}
+}
+
+@media print{
+  #ke-atas,.panhint,.tblhint{display:none!important}
+}
+
+/* --- Grup 12: hanya halaman setting buka-tutup mold --- */
+@media print{
+  .g12 .topic figure.fig img{max-height:336px !important;width:auto !important;max-width:100%;display:block;margin:0 auto}
+  .g12 .topic figure.fig svg{max-width:86%;margin:0 auto;display:block}
+  .g12 .topic-head + p.lead{break-inside:avoid;page-break-inside:avoid;break-after:avoid;page-break-after:avoid}
+  .g12 table.split{break-inside:auto;page-break-inside:auto}
+  .g12 table.split tr{break-inside:avoid;page-break-inside:avoid}
+}

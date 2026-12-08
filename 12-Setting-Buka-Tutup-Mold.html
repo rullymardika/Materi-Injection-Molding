@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grup 12 — Setting Buka &amp; Tutup Mold | Catatan Injection Molding</title>
+<link rel="stylesheet" href="assets/fonts/kalam.css">
+<link rel="stylesheet" href="assets/catatan.css">
+</head>
+<body class="g12">
+
+<nav class="topbar">
+  <span class="brand">Catatan Teknisi</span>
+  <span class="sp"></span>
+  <a href="index.html">Indeks</a>
+  <a href="01-Dasar-dan-Siklus-Proses.html">01 Dasar</a>
+  <a href="02-Komponen-Mesin.html">02 Komponen</a>
+  <a href="03-Parameter-Proses.html">03 Parameter</a>
+  <a href="04-Perhitungan-dan-Optimasi.html">04 Hitung</a>
+  <a href="05-Defect-Cacat-Produk.html">05 Defect</a>
+  <a href="06-Process-Window-Scientific-Molding.html">06 Window</a>
+  <a href="07-Kualifikasi-Mesin-Mold.html">07 Kualifikasi</a>
+  <a href="08-Decoupled-Molding.html">08 Decoupled</a>
+  <a href="09-Panduan-Pemula.html">09 Pemula</a>
+  <a href="10-Glosarium-Istilah.html">10 Istilah</a>
+  <a href="11-Lembar-Kerja-dan-Latihan.html">11 Lembar Kerja</a>
+  <a href="12-Setting-Buka-Tutup-Mold.html" class="on">12 Buka-Tutup</a>
+</nav>
+
+<main class="page">
+
+  <header class="hero">
+    <span class="kicker">Grup 12 · 10 Topik · Dari Mesin yang Berjalan</span>
+    <h1>Setting Buka &amp; <span class="hl">Tutup Mold</span></h1>
+    <p class="sub">Sebelum satu angka pun diisi di halaman injeksi, mold harus sudah menutup dengan benar dan membuka dengan aman. Grup ini menjelaskan urutan itu sebagai <b>gerbang</b>, bukan pelengkap: apa yang harus lulus lebih dulu, bagaimana membacanya di layar, dan bagaimana memastikannya sebelum tahap setting proses dimulai. Topik 71–76 dibaca dari mesin yang berjalan di lantai produksi — <b>Porcheson MS210A</b>, mold no. 12. Topik 77–80 menambahkan variasi mold lain dengan angka contoh yang ditandai.</p>
+    <div class="meta">Topik 71–80 · Foto, nilai asli, dan tiga contoh mold</div>
+  </header>
+
+  <div class="note">
+    <span class="lbl">Tentang Foto di Grup Ini</span>
+    Enam foto pada grup ini diambil langsung dari panel dan layar mesin <b>Porcheson MS210A</b> yang sedang berjalan (mold no. 12). Nilai parameter, nama kolom, dan tulisan tombol ditulis apa adanya dari layar — bukan dari buku manual. Satu hal yang terlihat di layar: jam kontroler tertulis <b>2013-02-19</b>, padahal foto diambil Desember 2026. Jam mesin belum disetel, sehingga cap waktu pada data produksi tidak bisa dipakai apa adanya. Ini soal ketertelusuran data, bukan soal setting mold. 
+  </div>
+
+  <div class="chips">
+    <a href="#t71">71 Gerbang sebelum setting</a>
+    <a href="#t72">72 Tombol panel MS210A</a>
+    <a href="#t73">73 Layar mold close</a>
+    <a href="#t74">74 Layar mold open</a>
+    <a href="#t75">75 Membaca mesin berjalan</a>
+    <a href="#t76">76 Verifikasi</a>
+    <a href="#t77">77 Pola buka</a>
+    <a href="#t78">78 Jarak buka</a>
+    <a href="#t79">79 Ejector</a>
+    <a href="#t80">80 Tiga contoh mold</a>
+  </div>
+
+  <!-- ============ 71 GERBANG ============ -->
+  <section class="topic" id="t71">
+    <div class="tstart">
+    <div class="topic-head">
+      <span class="badge">71</span>
+      <div><h2>Buka–Tutup Mold adalah Gerbang, Bukan Pelengkap</h2><p class="sub">Lima prasyarat yang harus lulus sebelum halaman injeksi disentuh</p></div>
+    </div>
+
+    <p class="lead">Setting proses menjawab pertanyaan: <i>seberapa banyak, seberapa cepat, seberapa panas.</i> Semua jawaban itu hanya berlaku bila mold sudah menutup rapat pada gaya klem yang benar, dan membuka cukup lebar agar part keluar tanpa rusak. Karena itu urutannya bukan “setel semua sekaligus”, melainkan bertahap: <b>buka–tutup mold lebih dulu, baru proses.</b></p>
+
+    <figure class="fig">
+      <svg viewBox="0 0 780 308" role="img" aria-label="Lima gerbang sebelum setting proses">
+        <defs>
+          <marker id="fa" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto">
+            <path d="M0 0 L7 3.5 L0 7 z" fill="#8a8474"/>
+          </marker>
+          <marker id="fg" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto">
+            <path d="M0 0 L7 3.5 L0 7 z" fill="#1d6f4a"/>
+          </marker>
+        </defs>
+
+        <text x="10" y="22" font-family="Segoe UI" font-size="12.5" fill="#b8342a" font-weight="700">PRASYARAT — HARUS LULUS BERURUTAN</text>
+
+        <g font-family="Segoe UI">
+          <rect x="10" y="44" width="240" height="76" rx="6" fill="#fff" stroke="#c9c0a8" stroke-width="1.6"/>
+          <circle cx="32" cy="68" r="11" fill="#242424"/>
+          <text x="32" y="72.5" font-size="12" fill="#fff" text-anchor="middle" font-weight="700">1</text>
+          <text x="134" y="84" font-size="16" fill="#242424" text-anchor="middle" font-weight="700">Tinggi mold</text>
+          <text x="134" y="103" font-size="11.5" fill="#77705f" text-anchor="middle">mold adj. · tinggi mold</text>
+
+          <rect x="270" y="44" width="240" height="76" rx="6" fill="#fff" stroke="#c9c0a8" stroke-width="1.6"/>
+          <circle cx="292" cy="68" r="11" fill="#242424"/>
+          <text x="292" y="72.5" font-size="12" fill="#fff" text-anchor="middle" font-weight="700">2</text>
+          <text x="394" y="84" font-size="16" fill="#242424" text-anchor="middle" font-weight="700">Posisi buka</text>
+          <text x="394" y="103" font-size="11.5" fill="#77705f" text-anchor="middle">cukup untuk part / robot</text>
+
+          <rect x="530" y="44" width="240" height="76" rx="6" fill="#fff" stroke="#c9c0a8" stroke-width="1.6"/>
+          <circle cx="552" cy="68" r="11" fill="#242424"/>
+          <text x="552" y="72.5" font-size="12" fill="#fff" text-anchor="middle" font-weight="700">3</text>
+          <text x="654" y="84" font-size="16" fill="#242424" text-anchor="middle" font-weight="700">Tutup 4 tahap</text>
+          <text x="654" y="103" font-size="11.5" fill="#77705f" text-anchor="middle">Slow → Quic → L. Pre → H. Pre</text>
+
+          <rect x="10" y="170" width="240" height="76" rx="6" fill="#fdf3dc" stroke="#d9b25a" stroke-width="1.8"/>
+          <circle cx="32" cy="194" r="11" fill="#a8720b"/>
+          <text x="32" y="198.5" font-size="12" fill="#fff" text-anchor="middle" font-weight="700">4</text>
+          <text x="134" y="210" font-size="16" fill="#a8720b" text-anchor="middle" font-weight="700">Uji LPP</text>
+          <text x="134" y="229" font-size="11.5" fill="#a8720b" text-anchor="middle">kertas / timah, 4 titik</text>
+
+          <rect x="270" y="170" width="240" height="76" rx="6" fill="#fff" stroke="#c9c0a8" stroke-width="1.6"/>
+          <circle cx="292" cy="194" r="11" fill="#242424"/>
+          <text x="292" y="198.5" font-size="12" fill="#fff" text-anchor="middle" font-weight="700">5</text>
+          <text x="394" y="210" font-size="16" fill="#242424" text-anchor="middle" font-weight="700">Ejector</text>
+          <text x="394" y="229" font-size="11.5" fill="#77705f" text-anchor="middle">ejector ret. · kembali ke 0</text>
+
+          <rect x="530" y="164" width="240" height="88" rx="6" fill="#e9f5ee" stroke="#1d6f4a" stroke-width="2"/>
+          <text x="650" y="196" font-size="16" fill="#1d6f4a" text-anchor="middle" font-weight="700">Setting</text>
+          <text x="650" y="215" font-size="16" fill="#1d6f4a" text-anchor="middle" font-weight="700">proses</text>
+          <text x="650" y="236" font-size="11.5" fill="#1d6f4a" text-anchor="middle">injeksi · holding</text>
+        </g>
+
+        <g stroke="#8a8474" stroke-width="1.6" fill="none">
+          <line x1="252" y1="82" x2="266" y2="82" marker-end="url(#fa)"/>
+          <line x1="512" y1="82" x2="526" y2="82" marker-end="url(#fa)"/>
+          <polyline points="650,122 650,146 134,146 134,166" marker-end="url(#fa)"/>
+          <line x1="252" y1="208" x2="266" y2="208" marker-end="url(#fa)"/>
+        </g>
+        <line x1="512" y1="208" x2="526" y2="208" stroke="#1d6f4a" stroke-width="1.8" marker-end="url(#fg)"/>
+
+        <text x="10" y="280" font-family="Segoe UI" font-size="12" fill="#77705f">Bila gerbang 1–5 belum lulus, angka di halaman injeksi hanya menutupi masalah:</text>
+        <text x="10" y="299" font-family="Segoe UI" font-size="11.5" fill="#b8342a">tekanan tinggi “menghilangkan” flashing akibat klem kurang · posisi buka kurang “dibayar” dengan part tertarik</text>
+
+      </svg>
+      <figcaption>Lima gerbang sebelum setting proses — nomor 4 yang paling sering dilewati karena butuh waktu dan “tidak menghasilkan produk”. <b>Waktu di lantai:</b> gerbang 1–3 ± 10 menit, gerbang 4 ± 5 menit, gerbang 5 ± 5 menit. Dua puluh menit ini yang menentukan apakah mold masih utuh bulan depan.</figcaption>
+    </figure>
+    </div>
+
+    <h3 class="sec blue">Apa yang Harus Lulus di Tiap Gerbang</h3>
+    <table class="tbl tight">
+      <thead><tr><th style="width:5%" class="c">#</th><th style="width:24%">Gerbang</th><th style="width:34%">Kriteria lulus</th><th>Cara menguji</th></tr></thead>
+      <tbody>
+        <tr><td class="c">1</td><td><b>Tinggi mold</b></td><td>Platen menutup sampai 0 mm tanpa menekan mold; tinggi mold di layar sama dengan angka di mold.</td><td>Turunkan platen pelan-pelan di mode manual; bila berhenti sebelum 0, tinggi mold belum tepat.</td></tr>
+        <tr><td class="c">2</td><td><b>Posisi buka</b></td><td>Ada jarak cukup untuk part jatuh atau robot mengambil; tidak ada bagian mold yang menabrak.</td><td>Buka penuh, ukur jarak antar muka mold, lalu coba jatuhkan part.</td></tr>
+        <tr><td class="c">3</td><td><b>Tutup 4 tahap</b></td><td>Tidak ada hentakan; guide pin masuk tanpa bunyi; mold menutup rapat pada tekanan klem yang direncanakan.</td><td>Dengar dan rasakan saat menutup; periksa parting line setelah menutup.</td></tr>
+        <tr><td class="c">4</td><td><b>Uji LPP</b></td><td>Mold berhenti dan alarm berbunyi saat ada benda lunak di parting line, tanpa meninggalkan bekas.</td><td>Uji di empat titik dengan kertas atau timah solder lunak.</td></tr>
+        <tr><td class="c">5</td><td><b>Ejector</b></td><td>Part lepas tanpa sobek; ejector kembali ke 0 sebelum mold menutup.</td><td>Satu siklus manual penuh, perhatikan posisi ejector di layar.</td></tr>
+      </tbody>
+    </table>
+
+    <div class="warn">
+      <span class="lbl">Akibat Bila Urutannya Dibalik</span>
+      Menyetel injeksi dan holding sebelum buka–tutup benar menghasilkan angka yang tampak bagus tetapi menyesatkan. Flashing “hilang” karena tekanan dinaikkan, padahal penyebabnya klem kurang. Part “lengkap” karena holding dinaikkan, padahal penyebabnya posisi buka kurang sehingga part tertarik. Setiap angka yang dipakai menutupi satu masalah akan menjadi masalah baru di mold.
+    </div>
+  </section>
+
+  <!-- ============ 72 TOMBOL PANEL ============ -->
+  <section class="topic" id="t72">
+    <div class="tstart">
+    <div class="topic-head">
+      <span class="badge">72</span>
+      <div><h2>Panel MS210A: Tombol dan Fungsinya</h2><p class="sub">Dibaca dari panel mesin yang dipakai — bukan dari gambar katalog</p></div>
+    </div>
+
+    <p class="lead">Panel MS210A terbagi dua bagian. Bagian atas untuk berpindah halaman dan memasukkan angka; bagian bawah untuk menjalankan gerakan mesin secara manual. Hampir semua tombol gerakan hanya bekerja pada mode <b>MANUAL</b> — itu sebabnya mode manual adalah tombol pertama yang harus dipahami, bukan yang terakhir. Panel mencetak dua bahasa; buku ini hanya memakai <b>label Latin</b> yang juga tercetak di tombol, supaya bisa dibaca siapa pun yang memegangnya.</p>
+
+    <figure class="pola wide">
+      <img src="assets/img/ms210a-panel-atas.jpg" alt="Panel atas kontroler MS210A: tombol halaman, papan angka, tombol enter, dan tombol mode">
+      <figcaption><b>Panel atas.</b> Delapan tombol halaman di baris atas, papan angka di kiri, tombol arah dan ENTER di tengah, tombol utilitas di kanan, serta empat tombol mode di bawah.</figcaption>
+    </figure>
+    </div>
+
+    <figure class="fig">
+      <img src="assets/img/ms210a-tombol-halaman.jpg" alt="Deretan tombol halaman pada panel MS210A" style="width:100%;height:auto;display:block">
+      <figcaption>Tombol halaman, kiri ke kanan: <b>M.PLT</b> · <b>INJECTION</b> · <b>FEEDING</b> · <b>NOZZ/ADJ.</b> · <b>EJE./CORE</b> · <b>TIME</b> · <b>TEMP.</b> · <b>DATUM</b></figcaption>
+    </figure>
+
+    <h3 class="sec">Tombol Halaman — Pintu Masuk ke Setiap Setelan</h3>
+    <table class="tbl tight">
+      <thead><tr><th style="width:26%">Tombol</th><th style="width:30%">Halaman yang dibuka</th><th>Dipakai untuk</th></tr></thead>
+      <tbody>
+        <tr><td><b>M.PLT</b></td><td>Tutup &amp; buka mold</td><td>Seluruh topik 73 dan 74 ada di sini: empat tahap tutup, empat tahap buka, timer, dan mold protection.</td></tr>
+        <tr><td><b>INJECTION</b></td><td>Injeksi</td><td>Tekanan dan kecepatan injeksi per tahap, posisi V/P. <i>Dipakai setelah gerbang 1–5 lulus.</i></td></tr>
+        <tr><td><b>FEEDING</b></td><td>Plastisasi</td><td>Putaran screw, back pressure, suck back, posisi cushion.</td></tr>
+        <tr><td><b>NOZZ/ADJ.</b></td><td>Nozzle &amp; tinggi mold</td><td>Maju–mundur nozzle dan penyetelan tinggi mold (gerbang 1).</td></tr>
+        <tr><td><b>EJE./CORE</b></td><td>Ejector &amp; core</td><td>Posisi, kecepatan, jumlah langkah ejector; urutan core A dan B (gerbang 5).</td></tr>
+        <tr><td><b>TIME</b></td><td>Timer</td><td>Waktu tunda, waktu pendinginan, batas waktu gerakan.</td></tr>
+        <tr><td><b>TEMP.</b></td><td>Temperatur</td><td>Setelan zona barrel dan oli.</td></tr>
+        <tr><td><b>DATUM</b></td><td>Data mold</td><td>Menyimpan parameter per nomor mold — supaya setelan bisa dipanggil kembali.</td></tr>
+      </tbody>
+    </table>
+
+    <figure class="fig">
+      <img src="assets/img/ms210a-tombol-mode.jpg" alt="Empat tombol mode: manual, semi auto, sensor auto, time auto" style="width:100%;height:auto;display:block">
+      <figcaption>Tombol mode: <b>MANUAL</b> · <b>SEMI.AUTO</b> · <b>SENR AUTO</b> · <b>TIME AUTO</b>. Lampu merah pada TIME AUTO menunjukkan mode yang sedang aktif.</figcaption>
+    </figure>
+
+    <h3 class="sec green">Tombol Mode — Menentukan Siapa yang Mengendalikan Siklus</h3>
+    <table class="tbl tight">
+      <thead><tr><th style="width:26%">Tombol</th><th>Arti dan pemakaiannya</th></tr></thead>
+      <tbody>
+        <tr><td><b>MANUAL</b></td><td>Satu gerakan untuk satu penekanan tombol. Dipakai saat menyetel, menguji LPP, dan memasang mold. Semua tombol gerakan di bawah hanya aktif di mode ini.</td></tr>
+        <tr><td><b>SEMI.AUTO</b></td><td>Satu siklus penuh berjalan sendiri setelah pintu ditutup dan tombol mulai ditekan. Berhenti di akhir siklus. Dipakai saat trial dan pengambilan sampel.</td></tr>
+        <tr><td><b>SENR AUTO</b></td><td>Siklus berulang otomatis, dipicu sensor (fotoelektrik) saat part jatuh. Produksi normal untuk part yang jatuh bebas.</td></tr>
+        <tr><td><b>TIME AUTO</b></td><td>Siklus berulang berdasarkan waktu, bukan sensor. Dipakai bila sensor tidak dapat dipasang atau part diambil robot.</td></tr>
+      </tbody>
+    </table>
+
+    <figure class="pola wide">
+      <img src="assets/img/ms210a-panel-bawah.jpg" alt="Panel bawah kontroler MS210A: tombol gerakan mold, ejector, core, nozzle, motor, heater, dan tombol darurat">
+      <figcaption><b>Panel bawah.</b> Kelompok kiri untuk mold dan nozzle, kelompok tengah untuk charging, blow, dan lubrikasi, kelompok kanan untuk tinggi mold dan core. Tombol darurat di kanan bawah, kunci 0/1 di kiri bawah.</figcaption>
+    </figure>
+
+    <h3 class="sec red">Tombol Gerakan Mold — Inti Grup Ini</h3>
+    <figure class="fig">
+      <img src="assets/img/ms210a-tombol-mold.jpg" alt="Tombol buka mold, tutup mold, charge, auto purge, dan mold adjust" style="width:100%;height:auto;display:block">
+      <figcaption>Baris pertama panel bawah: <b>MOLD OPEN</b> · <b>MOLD CLOSE</b> · <b>CHARGE</b> · <b>AUTO PURGE</b> · <b>MOLD ADJ.</b></figcaption>
+    </figure>
+
+    <table class="tbl tight">
+      <thead><tr><th style="width:26%">Tombol</th><th>Fungsi</th><th style="width:28%">Kapan ditekan</th></tr></thead>
+      <tbody>
+        <tr><td><b>MOLD OPEN</b></td><td>Membuka mold mengikuti empat tahap di halaman <b>MOLD OPEN</b>. Pada mode manual, mold bergerak selama tombol ditahan.</td><td>Setelah ejector selesai; saat memasang atau melepas mold.</td></tr>
+        <tr><td><b>MOLD CLOSE</b></td><td>Menutup mold mengikuti empat tahap di halaman <b>MOLD CLOSE</b>, termasuk low pressure dan high pressure.</td><td>Awal siklus; saat uji LPP (dengan benda lunak di parting line).</td></tr>
+        <tr><td><b>MOLD ADJ.</b></td><td>Mengaktifkan mode penyetelan tinggi mold. Tanpa mode ini, tombol <b>MOLD THIN</b> dan <b>MOLD THICK</b> tidak bergerak.</td><td>Gerbang 1: saat mold baru dipasang atau diganti.</td></tr>
+        <tr><td><b>MOLD THIN</b></td><td>Menggerakkan platen mendekat sehingga ruang mold menyempit — untuk mold yang lebih tipis.</td><td>Setelah mold dipasang, sebelum mengunci tinggi mold.</td></tr>
+        <tr><td><b>MOLD THICK</b></td><td>Menggerakkan platen menjauh sehingga ruang mold melebar — untuk mold yang lebih tebal.</td><td>Bila mold tidak muat atau platen berhenti sebelum 0 mm.</td></tr>
+      </tbody>
+    </table>
+
+    <div class="key">
+      <span class="lbl">Cara Mengingat THIN dan THICK</span>
+      <b>THIN</b> berarti platen maju, ruang antara dua plat menyempit — dipakai saat mold yang dipasang lebih tipis dari setting sebelumnya. <b>THICK</b> berarti platen mundur, ruang melebar — dipakai saat mold lebih tebal. Tertukar keduanya adalah penyebab paling umum mold tertekan sebelum siklus dimulai.
+    </div>
+
+    <h3 class="sec amber">Ejector, Core, dan Tombol Pendukung</h3>
+    <figure class="fig">
+      <img src="assets/img/ms210a-tombol-ejector.jpg" alt="Tombol ejector, core A, core B, nozzle, motor, heater, dan lubricate" style="width:100%;height:auto;display:block">
+      <figcaption>Kelompok ejector dan core: <b>EJECT RET.</b> · <b>EJECT ADV.</b> · <b>LUBRICATE</b> · <b>EJECTOR</b> · <b>CORE A IN/OUT</b> · <b>CORE B IN/OUT</b> · <b>NOZZLE ADV./RET.</b> · <b>MOTOR ON/OFF</b> · <b>HEATER ON/OFF</b>.</figcaption>
+    </figure>
+
+    <table class="tbl tight">
+      <thead><tr><th style="width:26%">Tombol</th><th>Fungsi</th><th style="width:28%">Catatan pemakaian</th></tr></thead>
+      <tbody>
+        <tr><td><b>EJECT ADV.</b></td><td>Mendorong ejector maju untuk melepas part.</td><td>Pastikan mold sudah terbuka cukup sebelum menekan.</td></tr>
+        <tr><td><b>EJECT RET.</b></td><td>Menarik ejector kembali ke posisi 0.</td><td>Wajib 0 mm sebelum mold menutup.</td></tr>
+        <tr><td><b>EJECTOR</b></td><td>Mode ejector berulang (beberapa langkah) untuk part yang sulit lepas.</td><td>Jumlah langkah diatur di halaman <b>EJE./CORE</b>.</td></tr>
+        <tr><td><b>CORE A/B IN–OUT</b></td><td>Menggerakkan core pull A atau B masuk dan keluar.</td><td>Urutan dan konfirmasi limit switch diatur di halaman <b>EJE./CORE</b>.</td></tr>
+        <tr><td><b>NOZZLE ADV./RET.</b></td><td>Maju–mundur unit injeksi terhadap sprue bushing.</td><td>Mundurkan sebelum membongkar mold.</td></tr>
+        <tr><td><b>MOTOR ON/OFF</b></td><td>Menghidupkan pompa hidrolik.</td><td>Tanpa pompa menyala, tidak ada gerakan yang bisa dilakukan.</td></tr>
+        <tr><td><b>HEATER ON/OFF</b></td><td>Menghidupkan pemanas barrel.</td><td>Butuh waktu sampai temperatur stabil sebelum injeksi.</td></tr>
+        <tr><td><b>LUBRICATE</b></td><td>Menjalankan pompa pelumasan manual.</td><td>Dijalankan sebelum shift dan setelah pemasangan mold.</td></tr>
+        <tr><td><b>AUTO PURGE</b></td><td>Membersihkan lelehan sisa di barrel secara otomatis.</td><td>Sebelum ganti warna atau ganti material.</td></tr>
+      </tbody>
+    </table>
+
+    <h3 class="sec purple">Tombol Angka dan Utilitas</h3>
+    <div class="grid2">
+      <div>
+        <table class="tbl tight">
+          <thead><tr><th style="width:40%">Tombol</th><th>Fungsi</th></tr></thead>
+          <tbody>
+            <tr><td><b>0–9</b>, <b>.</b>, <b>+/-</b></td><td>Memasukkan nilai. Tombol <b>CLEAR</b> menghapus isian sebelum ENTER ditekan.</td></tr>
+            <tr><td><b>◁ ▷ △ ▽</b></td><td>Memindahkan sorotan antar sel parameter. Sel yang disorot berwarna ungu di layar.</td></tr>
+            <tr><td><b>ENTER</b></td><td>Mengunci nilai yang diketik ke memori.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <table class="tbl tight">
+          <thead><tr><th style="width:40%">Tombol</th><th>Fungsi</th></tr></thead>
+          <tbody>
+            <tr><td><b>MONITOR</b></td><td>Layar ringkas: posisi, waktu siklus, jumlah produk, nomor mold.</td></tr>
+            <tr><td><b>CELERITY SET</b></td><td>Penyetelan cepat — memanggil sekumpulan parameter sekaligus.</td></tr>
+            <tr><td><b>CURVE</b></td><td>Grafik riwayat (posisi/tekanan) untuk melihat hentakan atau lonjakan.</td></tr>
+            <tr><td><b>DIAGNOSE</b></td><td>Memeriksa masukan/keluaran: limit switch, sensor, dan katup.</td></tr>
+            <tr><td><b>FLOW CHART</b></td><td>Data produksi per mold dan per shift.</td></tr>
+            <tr><td><b>HELP</b></td><td>Bantuan singkat untuk halaman yang sedang dibuka.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="warn">
+      <span class="lbl">Tombol Darurat dan Kunci 0/1</span>
+      Tombol <b>EMERGENCY</b> merah di kanan bawah menghentikan seluruh gerakan dan memutus tenaga ke aktuator. Kunci <b>0/1</b> di kiri bawah mengaktifkan panel. Pada panel mesin ini juga tertempel stiker peringatan <b>mold protection</b> — peringatan agar proteksi mold diuji sebelum tahap pertama dijalankan. Jangan pernah menutup mold dengan tangan berada di area parting line, sekalipun mode manual.
+    </div>
+
+    <div class="note">
+      <span class="lbl">Istilah yang Perlu Dikonfirmasi</span>
+      Beberapa tulisan di layar tidak dijelaskan di buku mana pun yang kami pegang: <b>DiffLock</b>, <b>M. Hand</b>, serta status <b>3LevPres</b> / <b>2LevPres</b> di baris bawah. Yang dapat dipastikan: DiffLock dan M. Hand berstatus <i>Disable</i> pada mesin ini, dan status LevPres berubah antara halaman tutup dan buka. Sebelum mengubahnya, tanyakan ke pabrikan mesin atau pembuat kontroler — mengubah fungsi yang tidak dipahami pada halaman mold adalah risiko yang tidak sepadan.
+    </div>
+  </section>
+
+  <!-- ============ 73 MOLD CLOSE ============ -->
+  <section class="topic" id="t73">
+    <div class="tstart">
+    <div class="topic-head">
+      <span class="badge">73</span>
+      <div><h2>Layar Mold Close: Slow, Quic, L. Pre, H. Pre</h2><p class="sub">Membaca empat tahap menutup dari layar mesin yang sedang bekerja</p></div>
+    </div>
+
+    <p class="lead">Halaman <b>Mold Close</b> pada MS210A bukan satu tabel, melainkan empat kolom yang berjalan berurutan dari kiri ke kanan. Setiap kolom punya tekanan, aliran, dan titik perpindahan sendiri. Foto berikut diambil saat mold sedang menutup — posisi terbaca <b>15,4 mm</b>, artinya platen sudah hampir menyentuh.</p>
+
+    <figure class="fig">
+      <img src="assets/img/ms210a-mold-close.jpg" alt="Layar mold close MS210A saat mold menutup pada posisi 15,4 mm" style="width:100%;height:auto;display:block">
+      <figcaption>Layar <b>mold close</b> saat menutup. Sorotan ungu ada di sel <b>Slow Pres</b> 25,0 bar; baris atas menunjukkan <b>Hint: Set Range 0,0 ~ 80,0</b> — batas nilai yang diizinkan untuk sel yang sedang disorot.</figcaption>
+    </figure>
+    </div>
+
+    <h3 class="sec blue">Isi Layar, Apa Adanya</h3>
+    <table class="tbl tight">
+      <thead class="blue">
+        <tr><th style="width:26%">Baris / kolom</th><th class="c">Slow</th><th class="c">Quic</th><th class="c">L. Pre</th><th class="c">H. Pre</th><th style="width:26%">Arti</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><b>Pres (bar)</b></td><td class="c">25,0</td><td class="c">40,0</td><td class="c">68,0</td><td class="c">100,0</td><td>Tekanan hidrolik tiap tahap, dalam <b>bar</b> — bukan persen.</td></tr>
+        <tr><td><b>Flux (%)</b></td><td class="c">15,0</td><td class="c">22,0</td><td class="c">25,0</td><td class="c">60,0</td><td>Kecepatan aliran pompa dalam persen dari kapasitas maksimum.</td></tr>
+        <tr><td><b>Place (mm)</b></td><td class="c">280,0</td><td class="c">200,0</td><td class="c">75,0</td><td class="c">—</td><td>Titik posisi tempat tahap itu berakhir; tahap berikutnya mengambil alih.</td></tr>
+      </tbody>
+    </table>
+
+    <table class="tbl tight">
+      <thead><tr><th style="width:34%">Baris bawah</th><th class="c" style="width:16%">Nilai</th><th>Arti</th></tr></thead>
+      <tbody>
+        <tr><td><b>Slow. C.T (s)</b></td><td class="c">2,00</td><td>Waktu pada tahap Slow — batas/tunda untuk tahap pertama.</td></tr>
+        <tr><td><b>Low. P. T (s)</b></td><td class="c">3,00</td><td>Batas waktu low pressure. Bila mold tidak mencapai titik nol dalam 3 detik, mesin berhenti dan memberi alarm.</td></tr>
+        <tr><td><b>LMT. Time (s)</b></td><td class="c">30,00</td><td>Batas waktu seluruh gerakan menutup. Melewati 30 detik berarti ada yang menahan platen.</td></tr>
+        <tr><td><b>DiffLock</b></td><td class="c">Disable</td><td>Fungsi penguncian diferensial — tidak dipakai pada mesin ini.</td></tr>
+      </tbody>
+    </table>
+
+    <h3 class="sec green">Cara Membaca Angkanya</h3>
+    <p>Dari posisi terbuka ± 290 mm, platen berjalan seperti ini:</p>
+    <table class="tbl tight">
+      <thead><tr><th style="width:16%">Tahap</th><th class="c" style="width:20%">Dari → ke</th><th class="c" style="width:12%">Tekanan</th><th class="c" style="width:12%">Aliran</th><th>Yang terjadi</th></tr></thead>
+      <tbody>
+        <tr><td><b>Slow</b></td><td class="c">± 290 → 280 mm</td><td class="c">25 bar</td><td class="c">15%</td><td>Mulai bergerak pelan; hanya 10 mm, cukup untuk melepas platen dari keadaan diam.</td></tr>
+        <tr><td><b>Quic</b></td><td class="c">280 → 200 mm</td><td class="c">40 bar</td><td class="c">22%</td><td>Melintas ruang kosong 80 mm dengan kecepatan tertinggi pada halaman ini.</td></tr>
+        <tr><td><b>L. Pre</b></td><td class="c">200 → 75 mm</td><td class="c">68 bar</td><td class="c">25%</td><td>Melambat dan masuk wilayah proteksi; 125 mm terakhir ditempuh dengan tekanan terbatas.</td></tr>
+        <tr><td><b>H. Pre</b></td><td class="c">75 → 0 mm</td><td class="c">100 bar</td><td class="c">60%</td><td>Menutup penuh dan membangun gaya klem.</td></tr>
+      </tbody>
+    </table>
+
+    <div class="key">
+      <span class="lbl">Perhatikan Angka 75 mm</span>
+      Pada mesin ini, tahap <b>L. Pre</b> sudah dimulai 75 mm sebelum mold menyentuh. Artinya 75 mm terakhir ditempuh dengan tekanan 68 bar dan aliran 25%. Ini pilihan yang <b>aman</b> untuk mold dengan core panjang, tetapi <b>memakan waktu</b>: 75 mm pada aliran 25% jauh lebih lambat daripada 75 mm pada aliran 60%. Bila mold tidak memiliki core yang menonjol, titik ini biasanya bisa didekatkan ke 5–15 mm untuk memangkas siklus — tetapi hanya setelah uji LPP membuktikan mold tetap berhenti saat terhalang.
+    </div>
+
+    <div class="ok">
+      <span class="lbl">Cara Menyetel yang Aman</span>
+      Ubah <b>satu baris per percobaan</b>, lalu jalankan satu siklus manual penuh. Bila muncul hentakan atau bunyi, kembalikan angka sebelumnya sebelum mencoba yang lain. Menyetel tiga baris sekaligus membuat Anda tidak tahu mana yang memperbaiki dan mana yang merusak.
+    </div>
+  </section>
+
+  <!-- ============ 74 MOLD OPEN ============ -->
+  <section class="topic" id="t74">
+    <div class="tstart">
+    <div class="topic-head">
+      <span class="badge">74</span>
+      <div><h2>Layar Mold Open: Slow, Mid, Quic, Slow</h2><p class="sub">Empat tahap membuka — dan satu hal yang harus diperiksa dengan mata</p></div>
+    </div>
+
+    <p class="lead">Halaman <b>Mold Open</b> punya empat kolom juga, tetapi namanya berbeda: <b>Slow – Mid – Quic – Slow</b>. Dua kolom Slow di ujung adalah lepas dan berhenti; Mid dan Quic di tengah adalah perjalanan. Foto diambil pada posisi <b>14,1 mm</b> — platen baru mulai membuka.</p>
+
+    <figure class="fig">
+      <img src="assets/img/ms210a-mold-open.jpg" alt="Layar mold open MS210A saat mold membuka pada posisi 14,1 mm" style="width:100%;height:auto;display:block">
+      <figcaption>Layar <b>mold open</b>. Kolom kelima bertuliskan <b>Mold stre</b> berisi tanda bintang — tidak dipakai pada mesin ini.</figcaption>
+    </figure>
+    </div>
+
+    <h3 class="sec green">Isi Layar, Apa Adanya</h3>
+    <table class="tbl tight">
+      <thead class="green">
+        <tr><th style="width:22%">Baris / kolom</th><th class="c">Slow</th><th class="c">Mid</th><th class="c">Quic</th><th class="c">Slow</th><th class="c">Mold stre</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><b>Pres (bar)</b></td><td class="c">30,0</td><td class="c">45,0</td><td class="c">45,0</td><td class="c">40,0</td><td class="c">******</td></tr>
+        <tr><td><b>Flux (%)</b></td><td class="c">25,0</td><td class="c">20,0</td><td class="c">15,0</td><td class="c">15,0</td><td class="c">******</td></tr>
+        <tr><td><b>Place (mm)</b></td><td class="c">308,0</td><td class="c">250,0</td><td class="c">130,0</td><td class="c">110,0</td><td class="c">******</td></tr>
+      </tbody>
+    </table>
+
+    <table class="tbl tight">
+      <thead><tr><th style="width:34%">Baris bawah</th><th class="c" style="width:16%">Nilai</th><th>Arti</th></tr></thead>
+      <tbody>
+        <tr><td><b>Slow. O. T</b></td><td class="c">5,00</td><td>Waktu pada tahap Slow pembuka.</td></tr>
+        <tr><td><b>LMT. Time</b></td><td class="c">30,00</td><td>Batas waktu seluruh gerakan membuka.</td></tr>
+        <tr><td><b>M. Hand</b></td><td class="c">Disable</td><td>Tidak aktif pada mesin ini.</td></tr>
+      </tbody>
+    </table>
+
+    <div class="note">
+      <span class="lbl">Satu Hal yang Harus Diperiksa Sendiri</span>
+      Perhatikan: pada halaman <b>Mold Open</b>, angka <b>Place</b> menurun dari 308 ke 110, sedangkan gerak membuka justru <b>naik</b> dari 0 ke ± 308 mm. Artinya kolom pada halaman ini dibaca dari ujung buka, bukan dari ujung tutup — kebalikan dari halaman <b>Mold Close</b> yang angkanya juga menurun tetapi geraknya memang menurun. Jangan menebak urutannya: jalankan <b>buka manual pelan-pelan</b>, perhatikan penghitung posisi, dan catat di posisi berapa kecepatan berubah. Catatan itulah urutan yang sebenarnya untuk mesin Anda.
+    </div>
+
+    <h3 class="sec amber">Perbandingan Dua Halaman</h3>
+    <table class="tbl tight">
+      <thead><tr><th style="width:24%">Aspek</th><th style="width:38%">Mold Close</th><th>Mold Open</th></tr></thead>
+      <tbody>
+        <tr><td>Nama tahap</td><td>Slow · Quic · L. Pre · H. Pre</td><td>Slow · Mid · Quic · Slow</td></tr>
+        <tr><td>Arah posisi</td><td>Menurun menuju 0</td><td>Menaik menuju titik buka</td></tr>
+        <tr><td>Tekanan tertinggi</td><td>100 bar pada H. Pre (membangun klem)</td><td>45 bar pada Mid dan Quic (melawan tonase sisa)</td></tr>
+        <tr><td>Aliran tertinggi</td><td>60% pada H. Pre</td><td>25% pada Slow pertama</td></tr>
+        <tr><td>Risiko utama</td><td>Mold tertekan bila L. Pre terlalu tinggi</td><td>Part tertarik bila Slow pertama terlalu cepat</td></tr>
+      </tbody>
+    </table>
+
+    <div class="warn">
+      <span class="lbl">Yang Paling Sering Salah di Halaman Buka</span>
+      Tahap <b>Slow</b> pertama dibuat terlalu cepat “supaya siklus pendek”. Akibatnya mold terlepas dari tonase sisa dengan hentakan: part tertarik di area core, slider bergeser, dan suara mold berubah. Gejalanya muncul sebagai cacat part, bukan sebagai alarm — sehingga sering salah didiagnosis sebagai masalah injeksi.
+    </div>
+  </section>
+
+  <!-- ============ 75 MEMBACA MESIN BERJALAN ============ -->
+  <section class="topic" id="t75">
+    <div class="tstart">
+    <div class="topic-head">
+      <span class="badge">75</span>
+      <div><h2>Membaca Mesin yang Sedang Berjalan</h2><p class="sub">Posisi siap, layar monitor, dan tiga angka yang menandakan kesiapan</p></div>
+    </div>
+
+    <p class="lead">Setelan yang benar tidak hanya terlihat di halaman parameter, tetapi juga di dua tempat lain: layar saat mold <b>siap menutup</b>, dan layar <b>monitor</b> saat mesin berjalan. Keduanya menunjukkan apakah angka di halaman tadi benar-benar terjadi di mesin.</p>
+
+    <figure class="fig">
+      <img src="assets/img/ms210a-mold-close-siap.jpg" alt="Layar mold close saat mold terbuka penuh dan siap menutup, posisi 289,6 mm" style="width:100%;height:auto;display:block">
+      <figcaption>Kondisi <b>siap</b>: posisi <b>289,6 mm</b>, tekanan dan aliran <b>0,0</b>, status kanan bawah <b>Ready</b>. Mold berhenti di sini sebelum siklus dimulai.</figcaption>
+    </figure>
+    </div>
+
+    <h3 class="sec blue">Tiga Angka Penanda Kesiapan</h3>
+    <table class="tbl tight">
+      <thead><tr><th style="width:26%">Yang dibaca</th><th class="c" style="width:20%">Pada foto</th><th>Artinya</th></tr></thead>
+      <tbody>
+        <tr><td><b>Posisi saat Ready</b></td><td class="c">289,6 mm</td><td>Jarak buka yang benar-benar dipakai. Ini angka yang harus cocok dengan kebutuhan part dan robot — bukan angka contoh 308 mm di topik 74.</td></tr>
+        <tr><td><b>Press / Flux</b></td><td class="c">0,0 / 0,0</td><td>Tidak ada tekanan sisa saat berhenti. Bila tidak nol, ada katup yang belum menutup atau penahanan beban.</td></tr>
+        <tr><td><b>Status</b></td><td class="c">Ready</td><td>Mesin siap menerima perintah. Status lain (<i>SlowOpen</i>, <i>3LevPres</i>) menunjukkan gerakan atau mode yang sedang aktif.</td></tr>
+      </tbody>
+    </table>
+
+    <figure class="pola wide">
+      <img src="assets/img/ms210a-monitor.jpg" alt="Mesin injeksi dengan kontroler MS210A menampilkan layar monitor produksi">
+      <figcaption><b>Layar monitor</b> pada mesin yang sama. Terbaca: <b>Mold No. 12</b>, <b>Cycle 35,5 s</b>, <b>Q Done 117683</b> (jumlah siklus), <b>OilTemp 46,0</b>, dan deretan posisi ejector <b>Eject 210,0</b> · <b>Seq1 200,1</b> · <b>Seq2 205,0</b> · <b>Seq3 194,9</b> · <b>Seq4 184,5</b>.</figcaption>
+    </figure>
+
+    <h3 class="sec green">Apa yang Bisa Disimpulkan dari Layar Monitor</h3>
+    <table class="tbl tight">
+      <thead><tr><th style="width:26%">Angka</th><th class="c" style="width:16%">Nilai</th><th>Kegunaan praktis</th></tr></thead>
+      <tbody>
+        <tr><td><b>Cycle</b></td><td class="c">35,5 s</td><td>Waktu siklus nyata. Bandingkan dengan <b>Set 30,00 s</b> di sebelahnya: selisih 5,5 s adalah waktu gerak mold, ejector, dan pengambilan part — bagian yang diatur di grup ini.</td></tr>
+        <tr><td><b>Mold No.</b></td><td class="c">12</td><td>Menandakan setelan yang sedang aktif. Pastikan nomor ini cocok dengan mold yang terpasang sebelum menyimpan perubahan.</td></tr>
+        <tr><td><b>Q Done</b></td><td class="c">117.683</td><td>Jumlah siklus mold tersebut. Berguna untuk memantau umur mold dan menjadwalkan perawatan.</td></tr>
+        <tr><td><b>OilTemp</b></td><td class="c">46,0</td><td>Suhu oli. Oli yang terlalu panas mengubah kecepatan gerak — setelan yang terasa pas pagi bisa terasa berbeda sore hari.</td></tr>
+        <tr><td><b>Eject</b></td><td class="c">210,0 mm</td><td>Posisi ejector saat ini. Bandingkan dengan urutan Seq1–Seq4 untuk memastikan langkah ejector berjalan berurutan, bukan melompat.</td></tr>
+      </tbody>
+    </table>
+
+    <div class="key">
+      <span class="lbl">Selisih 5,5 Detik</span>
+      Cycle 35,5 s terhadap Set 30,00 s berarti 5,5 detik per siklus dipakai untuk gerakan mekanik dan pengambilan part. Pada 1.000 siklus, itu sekitar 92 menit — lebih dari satu shift kerja. Inilah alasan setelan buka–tutup diperiksa lebih dulu: di sinilah waktu paling banyak bisa dihemat, dan di sinilah kesalahan paling mahal.
+    </div>
+
+    <div class="note">
+      <span class="lbl">Catatan Data</span>
+      Jam kontroler pada foto menunjukkan <b>2013-02-19</b>. Selama jam mesin belum disetel, cap waktu pada layar produksi dan riwayat siklus tidak bisa dipakai untuk menelusuri kejadian. Untuk keperluan audit atau analisa cacat per jam, jam mesin harus dibetulkan lebih dulu — pekerjaan satu menit yang menyelamatkan banyak laporan.
+    </div>
+  </section>
+
+  <!-- ============ 76 VERIFIKASI ============ -->
+  <section class="topic" id="t76">
+    <div class="tstart">
+    <div class="topic-head">
+      <span class="badge">76</span>
+      <div><h2>Verifikasi Sebelum Setting Proses</h2><p class="sub">Uji low pressure, ejector, dan daftar periksa serah terima</p></div>
+    </div>
+
+    <p class="lead">Bagian ini adalah gerbang terakhir. Setelah kelima langkah di sini lulus, halaman injeksi, holding, dan pendinginan baru boleh disentuh — dan hasilnya baru bisa dipercaya.</p>
+    </div><h3 class="sec red">Uji Low-Pressure Protection</h3>
+    <p style="margin:6px 0 10px;color:var(--ink-2);font-size:13.5px">Pada mesin ini, low pressure berada di kolom <b>L. Pre</b> (68 bar, aliran 25%, mulai 75 mm) dengan batas waktu <b>Low. P. T 3,00 s</b>. Uji berikut membuktikan kolom itu benar-benar melindungi mold.</p>
+    <ol class="steps">
+      <li><b>Siapkan benda uji lunak.</b> Kertas tebal atau potongan timah solder lunak ± 0,5 mm. Jangan gunakan logam keras.</li>
+      <li><b>Mode MANUAL, kecepatan rendah.</b> Tutup mold perlahan sampai menyentuh benda uji.</li>
+      <li><b>Mesin harus berhenti dan memberi alarm</b> sebelum mold tertutup penuh. Bila mold tetap menutup rapat, perlindungannya tidak bekerja — perbaiki dulu.</li>
+      <li><b>Ulangi di empat titik</b> parting line (kiri, kanan, atas, bawah), karena mold bisa miring dan hanya menekan di satu sisi.</li>
+      <li><b>Periksa permukaan mold.</b> Tidak boleh ada bekas tekan, goresan, atau kilap baru di parting line.</li>
+      <li><b>Ulangi setiap ganti mold, ganti tinggi mold, dan setiap awal shift</b> — lalu catat di lembar kerja LK-TRN-04.</li>
+    </ol>
+
+    <h3 class="sec amber">Ejector dan Core</h3>
+    <table class="tbl tight">
+      <thead><tr><th style="width:24%">Parameter</th><th class="c" style="width:16%">Nilai awal</th><th>Catatan</th></tr></thead>
+      <tbody>
+        <tr><td>Posisi maju</td><td class="c">sesuai part</td><td>Cukup untuk part lepas dari core, tidak sampai mendorong berlebih.</td></tr>
+        <tr><td>Posisi mundur</td><td class="c">0 mm</td><td>Wajib kembali sebelum mold menutup. Bila tidak, pin patah.</td></tr>
+        <tr><td>Kecepatan</td><td class="c">30–35%</td><td>Terlalu cepat: part sobek atau terlempar.</td></tr>
+        <tr><td>Jumlah langkah</td><td class="c">1</td><td>Dua langkah dipakai bila part perlu dilepas bertahap (tombol <b>EJECTOR</b>).</td></tr>
+        <tr><td>Urutan core</td><td class="c">—</td><td>Core masuk <b>sebelum</b> mold menutup dan harus terkonfirmasi limit switch; core keluar <b>setelah</b> mold terbuka penuh, sebelum ejector maju.</td></tr>
+      </tbody>
+    </table>
+
+    <h3 class="sec teal">Daftar Periksa Serah Terima</h3>
+    <table class="tbl tight wr">
+      <thead><tr><th style="width:7%" class="c">No</th><th>Yang diperiksa</th><th style="width:22%" class="c">Hasil</th></tr></thead>
+      <tbody>
+        <tr><td class="c">1</td><td>Tinggi mold disetel dan dikunci (MOLD ADJ.)</td><td class="c">□ ya &nbsp; □ tidak</td></tr>
+        <tr><td class="c">2</td><td>Posisi berhenti buka cukup untuk part / robot</td><td class="c">□ ya &nbsp; □ tidak</td></tr>
+        <tr><td class="c">3</td><td>Empat tahap tutup berjalan tanpa hentakan</td><td class="c">□ ya &nbsp; □ tidak</td></tr>
+        <tr><td class="c">4</td><td>Uji LPP di 4 titik — alarm berbunyi, mold tanpa bekas</td><td class="c">□ ya &nbsp; □ tidak</td></tr>
+        <tr><td class="c">5</td><td>Ejector kembali ke 0 mm sebelum mold menutup</td><td class="c">□ ya &nbsp; □ tidak</td></tr>
+        <tr><td class="c">6</td><td>Core pull: konfirmasi limit switch terbaca</td><td class="c">□ ya &nbsp; □ tidak</td></tr>
+        <tr><td class="c">7</td><td>Safety door interlock berfungsi</td><td class="c">□ ya &nbsp; □ tidak</td></tr>
+        <tr><td class="c">8</td><td>Tidak ada hentakan saat tutup dan buka</td><td class="c">□ ya &nbsp; □ tidak</td></tr>
+        <tr><td class="c">9</td><td>Waktu tutup + buka tercatat (cycle time)</td><td class="c">□ ya &nbsp; □ tidak</td></tr>
+        <tr><td class="c">10</td><td>Parameter tersimpan di memori mold (<b>DATUM</b> / Mold No.)</td><td class="c">□ ya &nbsp; □ tidak</td></tr>
+      </tbody>
+    </table>
+
+    <h3 class="sec">Kesalahan yang Paling Sering Terjadi</h3>
+    <table class="tbl tight">
+      <thead><tr><th style="width:30%">Gejala</th><th style="width:32%">Penyebab</th><th>Perbaikan</th></tr></thead>
+      <tbody>
+        <tr><td>Mold retak / parting line rusak</td><td>L. Pre dinaikkan “supaya tidak alarm”</td><td>Turunkan ke 60–70 bar; perbaiki penyebab alarmnya, bukan alarmnya.</td></tr>
+        <tr><td>Alarm terus padahal mold bersih</td><td>L. Pre dimulai terlalu jauh dari mold atau Low. P. T terlalu pendek</td><td>Dekatkan titik L. Pre; tambah Low. P. T ke 3–4 detik.</td></tr>
+        <tr><td>Part penyok saat mold menutup</td><td>Flux L. Pre di atas 30% atau titik mulai terlalu awal</td><td>Turunkan aliran; pindahkan titik mulai lebih dekat.</td></tr>
+        <tr><td>Guide pin bengkok</td><td>Tahap Quic masih cepat saat pin masuk</td><td>Perpendek jarak Quic; pastikan L. Pre mengambil alih sebelum pin.</td></tr>
+        <tr><td>Part tertarik di area core</td><td>Slow pertama pada halaman buka terlalu cepat</td><td>Turunkan Flux tahap Slow pertama; perpanjang Slow. O. T.</td></tr>
+      </tbody>
+    </table>
+
+    <div class="remember"><span class="star">★</span> Setelan buka–tutup yang benar tidak terasa: tidak ada hentakan, tidak ada alarm, dan mold tetap utuh setelah ratusan ribu siklus.</div>
+  </section>
+
+  <!-- ============ 77 POLA BUKA ============ -->
+  <section class="topic" id="t77">
+    <div class="tstart">
+    <div class="topic-head">
+      <span class="badge">77</span>
+      <div><h2>Empat Pola Buka, Bukan Satu</h2><p class="sub">Jumlah posisi buka ditentukan oleh konstruksi mold, bukan oleh merek mesin</p></div>
+    </div>
+
+    <p class="lead">Semua mold memakai halaman yang sama, tetapi tidak semua memakai empat tahap dengan cara yang sama. Yang menentukan pola buka ada tiga: <b>jumlah plat</b>, <b>ada tidaknya slider atau core</b>, dan <b>di mana part menempel</b> setelah mold mulai terbuka. Teknisi yang mengenali pola ini tidak perlu menebak angka — ia tahu angka apa yang harus dicari lebih dulu.</p>
+
+    <figure class="fig">
+      <svg viewBox="0 0 640 240" style="max-width:100%" role="img" aria-label="Tiga profil jarak buka terhadap waktu: satu posisi, dua posisi, dan tiga posisi">
+        <g font-family="Segoe UI">
+          <text x="4" y="15" font-size="11.5" fill="#b8342a" font-weight="700">PROFIL JARAK BUKA TERHADAP WAKTU — TIGA POLA</text>
+
+          <text x="132" y="40" font-size="13.5" font-weight="700" fill="#242424" text-anchor="middle">Satu posisi</text>
+          <line x1="42" y1="196" x2="42" y2="62" stroke="#c9c0a8" stroke-width="1.4"/>
+          <line x1="42" y1="196" x2="222" y2="196" stroke="#c9c0a8" stroke-width="1.4"/>
+          <line x1="42" y1="68" x2="220" y2="68" stroke="#c9c0a8" stroke-width="1" stroke-dasharray="3 4"/>
+          <polyline points="42,196 50,190 132,68 220,68" fill="none" stroke="#242424" stroke-width="2.4" stroke-linejoin="round"/>
+          <circle cx="132" cy="68" r="3.4" fill="#242424"/>
+          <text x="137" y="61" font-size="10.5" fill="#77705f">berhenti</text>
+          <text x="222" y="212" font-size="10" fill="#77705f" text-anchor="end">waktu</text>
+          <text x="132" y="232" font-size="11" fill="#77705f" text-anchor="middle">part jatuh sendiri</text>
+
+          <text x="336" y="40" font-size="13.5" font-weight="700" fill="#242424" text-anchor="middle">Dua posisi</text>
+          <line x1="246" y1="196" x2="246" y2="62" stroke="#c9c0a8" stroke-width="1.4"/>
+          <line x1="246" y1="196" x2="426" y2="196" stroke="#c9c0a8" stroke-width="1.4"/>
+          <line x1="246" y1="72" x2="424" y2="72" stroke="#c9c0a8" stroke-width="1" stroke-dasharray="3 4"/>
+          <polyline points="246,196 256,191 322,72 424,72" fill="none" stroke="#242424" stroke-width="2.4" stroke-linejoin="round"/>
+          <circle cx="256" cy="191" r="3.4" fill="#b8342a"/>
+          <text x="262" y="188" font-size="10.5" fill="#b8342a">lepas</text>
+          <circle cx="322" cy="72" r="3.4" fill="#242424"/>
+          <text x="327" y="65" font-size="10.5" fill="#77705f">berhenti</text>
+          <text x="426" y="212" font-size="10" fill="#77705f" text-anchor="end">waktu</text>
+          <text x="336" y="232" font-size="11" fill="#77705f" text-anchor="middle">lepas 6 mm · jalan · berhenti</text>
+
+          <text x="540" y="40" font-size="13.5" font-weight="700" fill="#242424" text-anchor="middle">Tiga posisi</text>
+          <line x1="450" y1="196" x2="450" y2="62" stroke="#c9c0a8" stroke-width="1.4"/>
+          <line x1="450" y1="196" x2="630" y2="196" stroke="#c9c0a8" stroke-width="1.4"/>
+          <line x1="450" y1="80" x2="628" y2="80" stroke="#c9c0a8" stroke-width="1" stroke-dasharray="3 4"/>
+          <polyline points="450,196 460,191 488,120 512,120 522,120 566,80 628,80" fill="none" stroke="#242424" stroke-width="2.4" stroke-linejoin="round"/>
+          <circle cx="512" cy="120" r="3.4" fill="#a8720b"/>
+          <text x="500" y="113" font-size="10.5" fill="#a8720b" text-anchor="middle">tunda</text>
+          <circle cx="566" cy="80" r="3.4" fill="#242424"/>
+          <text x="571" y="73" font-size="10.5" fill="#77705f">berhenti</text>
+          <text x="630" y="212" font-size="10" fill="#77705f" text-anchor="end">waktu</text>
+          <text x="540" y="232" font-size="11" fill="#77705f" text-anchor="middle">runner · tunda · part</text>
+
+          <text x="14" y="129" font-size="10.5" fill="#77705f" transform="rotate(-90 14 129)" text-anchor="middle">jarak buka (mm)</text>
+        </g>
+      </svg>
+      <figcaption>Tiga pola yang paling sering dipakai. Yang berubah bukan hanya angkanya, tetapi <b>jumlah dataran</b> pada profil — setiap dataran berarti satu posisi yang harus diisi di layar.</figcaption>
+    </figure>
+    </div>
+
+    <h3 class="sec">Enam Jenis Mold, Enam Cara Membuka</h3>
+    <table class="tbl tight split">
+      <thead>
+        <tr><th style="width:22%">Jenis mold</th><th style="width:24%">Ciri yang terlihat</th><th class="c" style="width:11%">Posisi buka</th><th style="width:13%">Ejector</th><th>Yang disetel di mesin</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><b>Dua plat, part jatuh sendiri</b></td><td>Tanpa core panjang, tanpa slider; part ringan dan tipis</td><td class="c">1</td><td>Pin pendek (cadangan)</td><td>Empat tahap tetap diisi, tetapi tahap lepas cukup 3–5 mm. Ejector satu langkah pendek.</td></tr>
+        <tr><td><b>Dua plat, part menempel di core</b></td><td>Bentuk mangkuk, botol, tutup dalam; core menonjol ke arah cavity</td><td class="c">2</td><td>Pin atau sleeve</td><td>Tahap lepas wajib 5–8 mm dengan aliran 10–15% untuk memutus vakum. Salah di sini = part putih atau tertarik.</td></tr>
+        <tr><td><b>Dua plat + slider</b></td><td>Ada blok slider di sisi mold, kadang dengan pegas atau silinder hidrolik</td><td class="c">2 + core</td><td>Pin</td><td>Core A/B keluar setelah posisi tertentu dan harus terkonfirmasi limit switch sebelum ejector maju.</td></tr>
+        <tr><td><b>Tiga plat (runner terpisah)</b></td><td>Ada plat runner di antara plat atas dan cavity, biasanya dengan latch atau sekrup pembatas</td><td class="c">3</td><td>Pin pendek; runner jatuh sendiri</td><td>Posisi antara untuk celah runner, lalu tunda 0,3–0,5 s. Pemisahan plat dikerjakan mekanisme mold — mesin hanya memberi langkah dan waktu.</td></tr>
+        <tr><td><b>Stripper plate</b></td><td>Plat lebar menggantikan pin, mendorong seluruh permukaan part</td><td class="c">2</td><td>Stripper</td><td>Langkah panjang setinggi part, kecepatan 15–25%, tekanan lebih tinggi. Tidak boleh melebihi kedalaman part.</td></tr>
+        <tr><td><b>Unscrewing</b></td><td>Ada motor hidrolik atau roda gigi pemutar core; part berulir</td><td class="c">2 + putar</td><td>Putar dulu, baru eject</td><td>Butuh urutan putar tersendiri. Pada MS210A perlu dikonfirmasi apakah disediakan, atau dikendalikan lewat katup terpisah.</td></tr>
+      </tbody>
+    </table>
+
+    <h3 class="sec green">Cara Cepat Mengenali Pola di Lantai</h3>
+    <ol class="steps">
+      <li><b>Hitung platnya.</b> Dua plat berarti buka biasa; tiga plat berarti ada celah runner yang harus diberi posisi sendiri.</li>
+      <li><b>Buka manual pelan-pelan.</b> Perhatikan di posisi berapa ada <i>gerakan kedua</i> — berhenti sebentar, lalu jalan lagi. Itulah jumlah posisi yang sebenarnya.</li>
+      <li><b>Cari selang hidrolik ke mold.</b> Ada selang berarti ada core atau slider, dan urutannya harus diatur sebelum ejector.</li>
+      <li><b>Lihat 10 mm pertama.</b> Part ikut platen bergerak (menempel di core) atau tertinggal di cavity. Yang menentukan bukan selera, melainkan hasil pengamatan ini.</li>
+    </ol>
+
+    <div class="warn">
+      <span class="lbl">Kesalahan yang Mahal</span>
+      Menyalin angka buka dari mold lain karena “tinggi moldnya sama”. Dua mold dengan tinggi sama bisa menuntut jarak buka yang berbeda 40 mm, karena kedalaman part dan cara part menempel berbeda. Yang boleh disalin adalah <b>urutan pemeriksaannya</b>, bukan angkanya.
+    </div>
+  </section>
+
+  <!-- ============ 78 JARAK BUKA ============ -->
+  <section class="topic" id="t78">
+    <div class="tstart">
+    <div class="topic-head">
+      <span class="badge">78</span>
+      <div><h2>Berapa Jauh Mold Harus Membuka</h2><p class="sub">Tiga angka yang menentukan jarak buka, dan cara membaginya ke empat kolom</p></div>
+    </div>
+
+    <p class="lead">Jarak buka bukan “sejauh mungkin”. Terlalu pendek: part membentur cavity, robot menabrak mold, pin tidak cukup ruang. Terlalu jauh: waktu siklus terbuang, platen berhenti dengan hentakan, dan part jatuh dari ketinggian yang tidak perlu. Jarak buka yang benar dihitung dari <b>kedalaman part</b>, bukan dari kebiasaan.</p>
+    </div>
+
+    <div class="formula">
+      Jarak buka ≥ kedalaman part + ruang ambil + 20 mm
+      <span class="small">Ruang ambil = tinggi gripper robot bila part diambil robot; 0 mm bila part jatuh sendiri. Tambahan 20 mm adalah ruang aman agar part tidak menyentuh cavity saat lepas.</span>
+    </div>
+
+    <h3 class="sec blue">Empat Keadaan Mold</h3>
+    <table class="tbl tight">
+      <thead class="blue">
+        <tr><th style="width:34%">Keadaan mold</th><th>Rumus jarak buka</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Part menempel di core, jatuh sendiri</td><td>kedalaman part + 20 mm</td></tr>
+        <tr><td>Part menempel di core, diambil robot</td><td>kedalaman part + tinggi gripper + 30 mm</td></tr>
+        <tr><td>Stripper plate</td><td>kedalaman part + langkah stripper + 15 mm</td></tr>
+        <tr><td>Tiga plat (runner terpisah)</td><td>celah runner + kedalaman part + 25 mm</td></tr>
+      </tbody>
+    </table>
+
+    <h3 class="sec amber">Tiga Contoh Hitung</h3>
+    <table class="tbl tight">
+      <thead>
+        <tr><th style="width:26%">Mold (contoh)</th><th class="c">Kedalaman part</th><th class="c">Ruang ambil</th><th class="c">Hasil hitung</th><th class="c">Dipakai</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Gelas 62 mm, part di core, robot</td><td class="c">62 mm</td><td class="c">35 mm</td><td class="c">117 mm</td><td class="c"><b>130 mm</b></td></tr>
+        <tr><td>Box 120 mm, 2 slider, robot</td><td class="c">120 mm</td><td class="c">45 mm</td><td class="c">195 mm</td><td class="c"><b>200 mm</b></td></tr>
+        <tr><td>Tiga plat, celah runner 45 mm, jatuh sendiri</td><td class="c">28 mm</td><td class="c">0 mm</td><td class="c">98 mm</td><td class="c"><b>105 mm</b></td></tr>
+      </tbody>
+    </table>
+    <p style="margin:-4px 0 12px;font-size:12px;color:var(--ink-3)">Angka di atas contoh kerja untuk latihan menghitung — bukan angka mold yang sedang dipasang. Yang harus diukur dari mold Bapak: kedalaman part, tinggi gripper, dan celah runner.</p>
+
+    <h3 class="sec green">Membagi Jarak Itu ke Empat Kolom</h3>
+    <table class="tbl tight">
+      <thead class="green">
+        <tr><th class="c" style="width:7%">Tahap</th><th style="width:17%">Kolom di layar</th><th style="width:26%">Fungsi</th><th class="c">Jarak dari posisi tutup</th><th class="c">Aliran</th><th class="c">Tekanan</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="c">1</td><td><b>Slow</b> (pertama)</td><td>Memutus vakum, melepas part dari cavity tanpa menyeret</td><td class="c">3–8 mm</td><td class="c">10–20%</td><td class="c">25–35 bar</td></tr>
+        <tr><td class="c">2</td><td><b>Mid</b></td><td>Perjalanan utama — di sinilah waktu siklus dihemat</td><td class="c">65–75% total</td><td class="c">40–60%</td><td class="c">40–50 bar</td></tr>
+        <tr><td class="c">3</td><td><b>Quic</b></td><td>Menurunkan kecepatan sebelum berhenti</td><td class="c">85–90% total</td><td class="c">20–30%</td><td class="c">35–45 bar</td></tr>
+        <tr><td class="c">4</td><td><b>Slow</b> (kedua)</td><td>Berhenti tepat di posisi buka, tanpa hentakan</td><td class="c">100%</td><td class="c">8–15%</td><td class="c">25–35 bar</td></tr>
+      </tbody>
+    </table>
+    <p style="margin:-4px 0 12px;font-size:12px;color:var(--ink-3)">Nilai aliran dan tekanan di atas adalah rentang kerja, bukan angka mold tertentu. Angka asli mesin mold no. 12 ada di topik 74.</p>
+
+    <div class="key">
+      <span class="lbl">Cara Memasukkan ke Layar</span>
+      Tabel di atas ditulis sebagai <b>jarak buka dari posisi mold tertutup</b> — cara berpikir yang paling mudah dicocokkan dengan mold. Layar mesin ini memakai kolom <b>Place</b> yang diisi dari ujung buka. Bila urutan yang Bapak buktikan di topik 74 memang menurun, maka <b>Place = buka maksimum − jarak buka</b>. Contoh: buka maksimum 300 mm, jarak 130 mm → Place 170. Tulis konversinya di kertas setting, jangan dihitung ulang di kepala setiap kali.
+    </div>
+
+    <div class="warn">
+      <span class="lbl">Tanda Jarak Buka Terlalu Jauh</span>
+      Siklus bertambah 1–2 detik tanpa sebab, mold terasa bergetar saat berhenti, dan part jatuh memantul di conveyor. Semua itu bukan masalah injeksi — itu jarak buka yang berlebih. Kurangi 20–30 mm lebih dulu, lalu ukur ulang waktunya.
+    </div>
+  </section>
+
+  <!-- ============ 79 EJECTOR ============ -->
+  <section class="topic" id="t79">
+    <div class="tstart">
+    <div class="topic-head">
+      <span class="badge">79</span>
+      <div><h2>Ejector: Enam Jenis, Satu Logika</h2><p class="sub">Satu detik terakhir dari urutan buka — dan penyumbang kerusakan mold terbesar</p></div>
+    </div>
+
+    <p class="lead">Ejector bekerja paling singkat, tetapi paling sering merusak: pin bengkok, part sobek, sleeve menabrak cavity. Penyebabnya hampir selalu sama — ejector diperlakukan sebagai pelengkap, padahal ia bagian dari urutan buka dan terikat pada <b>posisi</b>, bukan hanya pada waktu.</p>
+    </div>
+
+    <h3 class="sec">Enam Jenis Ejector</h3>
+    <table class="tbl tight">
+      <thead>
+        <tr><th style="width:17%">Jenis</th><th style="width:30%">Cara kerja</th><th style="width:26%">Dipakai untuk</th><th>Yang disetel</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><b>Pin (jarum)</b></td><td>Beberapa pin mendorong part di titik tertentu</td><td>Umum — part dengan dinding cukup tebal</td><td>Posisi maju, jumlah langkah, kecepatan</td></tr>
+        <tr><td><b>Sleeve (selubung)</b></td><td>Selubung mendorong keliling part, bukan titik</td><td>Cup dan tutup bulat; bekas dorong tidak boleh terlihat</td><td>Langkah setinggi part, kecepatan rendah</td></tr>
+        <tr><td><b>Stripper plate</b></td><td>Plat penuh mendorong seluruh permukaan part</td><td>Box dalam, part tipis dan lebar</td><td>Langkah panjang, tekanan lebih tinggi, kecepatan rendah</td></tr>
+        <tr><td><b>Blade</b></td><td>Bilah tipis masuk di celah sempit</td><td>Part kecil banyak, area rib sempit</td><td>Posisi presisi; salah 1 mm sudah merusak</td></tr>
+        <tr><td><b>Air (blow)</b></td><td>Udara mendorong part lepas dari core</td><td>Part tipis, permukaan halus, tanpa bekas dorong</td><td>Waktu tiup, tekanan udara, urutan dengan ejector</td></tr>
+        <tr><td><b>Unscrewing</b></td><td>Core berputar keluar dari part berulir</td><td>Part dengan ulir dalam</td><td>Urutan putar sebelum ejector maju</td></tr>
+      </tbody>
+    </table>
+
+    <h3 class="sec amber">Parameter yang Disetel</h3>
+    <table class="tbl tight split">
+      <thead class="amber">
+        <tr><th style="width:26%">Parameter</th><th style="width:36%">Fungsi</th><th class="c" style="width:16%">Nilai awal</th><th>Batas</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><b>Posisi maju</b></td><td>Sejauh mana pin atau sleeve mendorong</td><td class="c">kedalaman part + 3–5 mm</td><td>Tidak boleh melebihi 80% panjang pin</td></tr>
+        <tr><td><b>Posisi mundur</b></td><td>Titik pin kembali</td><td class="c">0 mm</td><td>Wajib 0 mm dan terkonfirmasi</td></tr>
+        <tr><td><b>Kecepatan maju</b></td><td>Kehalusan dorongan</td><td class="c">25–35%</td><td>Di atas 50% part sobek atau terlempar</td></tr>
+        <tr><td><b>Tekanan maju</b></td><td>Tenaga dorong</td><td class="c">30–50 bar</td><td>Terlalu tinggi: part retak, pin membekas</td></tr>
+        <tr><td><b>Jumlah langkah</b></td><td>Berapa kali pin maju–mundur</td><td class="c">1</td><td>3 kali ke atas hanya membuang waktu</td></tr>
+        <tr><td><b>Tunda sebelum maju</b></td><td>Memberi waktu mold benar-benar berhenti</td><td class="c">0–0,5 s</td><td>Terlalu cepat: pin menabrak part yang masih bergerak</td></tr>
+        <tr><td><b>Tunda di depan</b></td><td>Memberi waktu part jatuh sebelum pin mundur</td><td class="c">0,3–0,8 s</td><td>Terlalu pendek: part ikut tertarik kembali</td></tr>
+        <tr><td><b>Kecepatan mundur</b></td><td>Kecepatan pin kembali ke 0</td><td class="c">30–40%</td><td>Terlalu cepat: pin menghantam dudukan</td></tr>
+      </tbody>
+    </table>
+
+    <div class="flow">
+      <span class="node">Buka penuh</span><span class="arr">→</span>
+      <span class="node">Core keluar</span><span class="arr">→</span>
+      <span class="node">Konfirmasi limit</span><span class="arr">→</span>
+      <span class="node">Pin maju</span><span class="arr">→</span>
+      <span class="node">Tunda</span><span class="arr">→</span>
+      <span class="node">Pin mundur 0 mm</span><span class="arr">→</span>
+      <span class="node">Konfirmasi</span><span class="arr">→</span>
+      <span class="node">Tutup</span>
+    </div>
+
+    <div class="note">
+      <span class="lbl">Perlu Konfirmasi — Layar Ejector</span>
+      Halaman <b>EJE./CORE</b> belum sempat difoto saat pengambilan data, sehingga nama baris di layar tidak bisa ditulis apa adanya. Tabel di atas karena itu menyebut <b>fungsi</b>, bukan tulisan layar. Bila Bapak mengirim satu foto halaman itu, nama baris, satuan, dan nilai aslinya bisa dicocokkan — sama seperti topik 73 dan 74.
+    </div>
+
+    <div class="warn">
+      <span class="lbl">Bahaya yang Tidak Bisa Diulang</span>
+      Pin yang masih maju saat mold mulai menutup akan patah, dan ujungnya merusak cavity. Kerugiannya bukan satu pin, tetapi satu mold yang harus turun untuk perbaikan. Karena itu: <b>posisi mundur wajib 0 mm</b>, konfirmasinya wajib terbaca, dan interlock-nya wajib diuji setiap ganti mold — bukan hanya saat pertama kali dipasang.
+    </div>
+
+    <h3 class="sec teal">Lima Aturan Angka</h3>
+    <ol class="steps">
+      <li><b>Maju = kedalaman part + 3–5 mm.</b> Cukup untuk melepas, tidak sampai mendorong berlebih. Untuk sleeve dan stripper, kurangi 2–3 mm dari kedalaman supaya tidak menyentuh cavity.</li>
+      <li><b>Mundur = 0 mm.</b> Bukan 1 mm, bukan “kira-kira”. Bila terpaksa mundur lebih awal karena ada core, pastikan urutannya benar.</li>
+      <li><b>Kecepatan 25–35%.</b> Part yang sobek hampir selalu karena kecepatan, bukan karena tekanan.</li>
+      <li><b>Satu langkah sebagai titik awal.</b> Dua langkah hanya untuk part yang lengket, dan harus dibuktikan dengan percobaan — bukan ditambahkan sebagai kebiasaan.</li>
+      <li><b>Tunda di depan 0,3–0,8 s.</b> Waktu ini yang menentukan part benar-benar jatuh, bukan tertarik kembali oleh pin.</li>
+    </ol>
+  </section>
+
+  <!-- ============ 80 TIGA CONTOH ============ -->
+  <section class="topic" id="t80">
+    <div class="tstart">
+    <div class="topic-head">
+      <span class="badge">80</span>
+      <div><h2>Tiga Contoh Mold: dari Bentuk ke Angka</h2><p class="sub">Cara berpindah dari gambar part ke isian layar, tanpa menebak</p></div>
+    </div>
+
+    <p class="lead">Tiga contoh berikut bukan angka untuk disalin, melainkan <b>cara berpikir</b>: dari ukuran part, ke jarak buka, ke pembagian empat tahap, lalu ke ejector. Setiap contoh ditutup dengan satu hal yang paling mudah salah pada mold jenis itu.</p>
+    </div>
+
+    <h3 class="sec green">Contoh 1 — Gelas, Part Menempel di Core</h3>
+    <table class="tbl tight">
+      <thead><tr><th style="width:30%">Data mold</th><th>Nilai</th></tr></thead>
+      <tbody>
+        <tr><td>Jenis</td><td>Dua plat, 1 cavity, tanpa slider, part di core</td></tr>
+        <tr><td>Kedalaman part / panjang core</td><td>62 mm / 58 mm</td></tr>
+        <tr><td>Pengambilan</td><td>Robot, tinggi gripper 35 mm</td></tr>
+        <tr><td>Ejector</td><td>6 pin, satu langkah</td></tr>
+        <tr><td>Jarak buka</td><td>62 + 35 + 30 = 127 → dipakai <b>130 mm</b></td></tr>
+      </tbody>
+    </table>
+    <table class="tbl tight">
+      <thead class="green"><tr><th style="width:20%">Tahap</th><th class="c">Jarak</th><th class="c">Aliran</th><th class="c">Tekanan</th><th>Catatan</th></tr></thead>
+      <tbody>
+        <tr><td><b>Slow</b> 1</td><td class="c">6 mm</td><td class="c">12%</td><td class="c">30 bar</td><td>Memutus vakum — jangan dipercepat</td></tr>
+        <tr><td><b>Mid</b></td><td class="c">95 mm</td><td class="c">45%</td><td class="c">45 bar</td><td>Perjalanan utama</td></tr>
+        <tr><td><b>Quic</b></td><td class="c">115 mm</td><td class="c">25%</td><td class="c">40 bar</td><td>Menurunkan kecepatan</td></tr>
+        <tr><td><b>Slow</b> 2</td><td class="c">130 mm</td><td class="c">10%</td><td class="c">30 bar</td><td>Berhenti halus di posisi buka</td></tr>
+        <tr><td><b>Ejector</b></td><td class="c">maju 55 mm</td><td class="c">30%</td><td class="c">40 bar</td><td>Tunda di depan 0,4 s; mundur 0 mm</td></tr>
+      </tbody>
+    </table>
+    <p style="margin:-4px 0 12px;font-size:12px;color:var(--ink-3)">Bila Place diisi menurun dari buka maksimum 300 mm: 294 · 205 · 185 · 170.</p>
+    <div class="warn"><span class="lbl">Yang Paling Mudah Salah</span> Tahap 1 dibuat 20 mm “supaya cepat lepas”. Pada gelas, 20 mm pertama itulah yang menarik dinding part sampai memutih. Cukup 6 mm dengan aliran rendah — selebihnya biarkan tahap Mid bekerja.</div>
+
+    <h3 class="sec amber">Contoh 2 — Box Dalam dengan Dua Slider</h3>
+    <table class="tbl tight">
+      <thead><tr><th style="width:30%">Data mold</th><th>Nilai</th></tr></thead>
+      <tbody>
+        <tr><td>Jenis</td><td>Dua plat, 2 slider hidrolik, part di core</td></tr>
+        <tr><td>Kedalaman part</td><td>120 mm</td></tr>
+        <tr><td>Pengambilan</td><td>Robot, tinggi gripper 45 mm</td></tr>
+        <tr><td>Ejector</td><td>Sleeve, dua langkah</td></tr>
+        <tr><td>Jarak buka</td><td>120 + 45 + 30 = 195 → dipakai <b>200 mm</b></td></tr>
+      </tbody>
+    </table>
+    <table class="tbl tight">
+      <thead class="amber"><tr><th style="width:20%">Tahap</th><th class="c">Jarak</th><th class="c">Aliran</th><th class="c">Tekanan</th><th>Catatan</th></tr></thead>
+      <tbody>
+        <tr><td><b>Slow</b> 1</td><td class="c">5 mm</td><td class="c">10%</td><td class="c">25 bar</td><td>Box dalam: vakum paling kuat di sini</td></tr>
+        <tr><td><b>Mid</b></td><td class="c">120 mm</td><td class="c">40%</td><td class="c">45 bar</td><td>Core A/B boleh mulai keluar setelah 130 mm</td></tr>
+        <tr><td><b>Quic</b></td><td class="c">180 mm</td><td class="c">22%</td><td class="c">40 bar</td><td>Slider sudah harus lepas penuh</td></tr>
+        <tr><td><b>Slow</b> 2</td><td class="c">200 mm</td><td class="c">8%</td><td class="c">30 bar</td><td>Berhenti; konfirmasi limit core terbaca</td></tr>
+        <tr><td><b>Ejector</b></td><td class="c">maju 118 mm</td><td class="c">22%</td><td class="c">45 bar</td><td>Dua langkah; tunda 0,6 s; mundur 0 mm</td></tr>
+      </tbody>
+    </table>
+    <p style="margin:-4px 0 12px;font-size:12px;color:var(--ink-3)">Bila Place diisi menurun dari buka maksimum 350 mm: 345 · 230 · 170 · 150.</p>
+    <div class="warn"><span class="lbl">Yang Paling Mudah Salah</span> Sleeve dimajukan 120 mm — sama dengan kedalaman part. Ujung sleeve menyentuh cavity dan meninggalkan bekas cincin. Sisi amannya: <b>2–3 mm lebih pendek</b> dari kedalaman part, lalu pastikan part tetap lepas.</div>
+
+    <h3 class="sec purple">Contoh 3 — Tiga Plat, Runner Terpisah</h3>
+    <table class="tbl tight">
+      <thead><tr><th style="width:30%">Data mold</th><th>Nilai</th></tr></thead>
+      <tbody>
+        <tr><td>Jenis</td><td>Tiga plat, 4 cavity, runner terpisah, latch mekanik</td></tr>
+        <tr><td>Celah runner / kedalaman part</td><td>45 mm / 28 mm</td></tr>
+        <tr><td>Pengambilan</td><td>Part jatuh sendiri, runner jatuh di posisi antara</td></tr>
+        <tr><td>Ejector</td><td>Pin pendek, satu langkah</td></tr>
+        <tr><td>Jarak buka</td><td>45 + 28 + 25 = 98 → dipakai <b>105 mm</b></td></tr>
+      </tbody>
+    </table>
+    <table class="tbl tight">
+      <thead class="purple"><tr><th style="width:20%">Tahap</th><th class="c">Jarak</th><th class="c">Aliran</th><th class="c">Tekanan</th><th>Catatan</th></tr></thead>
+      <tbody>
+        <tr><td><b>Slow</b> 1</td><td class="c">5 mm</td><td class="c">12%</td><td class="c">28 bar</td><td>Lepas awal, sama seperti dua plat</td></tr>
+        <tr><td><b>Mid</b></td><td class="c">40 mm</td><td class="c">40%</td><td class="c">42 bar</td><td>Menuju celah runner</td></tr>
+        <tr><td><b>Posisi antara</b></td><td class="c">45 mm</td><td class="c">15%</td><td class="c">30 bar</td><td>Berhenti, tunda 0,3–0,5 s — runner jatuh</td></tr>
+        <tr><td><b>Lanjut</b></td><td class="c">105 mm</td><td class="c">20%</td><td class="c">35 bar</td><td>Pemisahan plat kedua oleh latch mold</td></tr>
+        <tr><td><b>Ejector</b></td><td class="c">maju 22 mm</td><td class="c">35%</td><td class="c">35 bar</td><td>Pin pendek; mundur 0 mm</td></tr>
+      </tbody>
+    </table>
+    <p style="margin:-4px 0 12px;font-size:12px;color:var(--ink-3)">Bila Place diisi menurun dari buka maksimum 250 mm: 245 · 210 · 205 · 145.</p>
+    <div class="note"><span class="lbl">Perlu Konfirmasi — Tunda di Tengah Buka</span> Contoh 3 membutuhkan mesin berhenti sebentar di posisi antara. Bila MS210A tidak menyediakan tunda di tengah buka, pemisahan plat sepenuhnya bergantung pada latch dan pegas di mold, dan mesin hanya memberi langkah total. Perlu diperiksa pada satu mold tiga plat yang benar-benar ada di lantai sebelum angka ini dipakai.</div>
+
+    <h3 class="sec">Rekap Tiga Contoh</h3>
+    <table class="tbl tight">
+      <thead><tr><th style="width:26%">Aspek</th><th class="c">Gelas</th><th class="c">Box + slider</th><th class="c">Tiga plat</th></tr></thead>
+      <tbody>
+        <tr><td>Jarak buka</td><td class="c">130 mm</td><td class="c">200 mm</td><td class="c">105 mm</td></tr>
+        <tr><td>Jumlah posisi</td><td class="c">2</td><td class="c">2 + core</td><td class="c">3</td></tr>
+        <tr><td>Tahap 1 (lepas)</td><td class="c">6 mm / 12%</td><td class="c">5 mm / 10%</td><td class="c">5 mm / 12%</td></tr>
+        <tr><td>Ejector</td><td class="c">pin 55 mm</td><td class="c">sleeve 118 mm</td><td class="c">pin 22 mm</td></tr>
+        <tr><td>Risiko utama</td><td class="c">part putih</td><td class="c">sleeve membekas</td><td class="c">runner tidak jatuh</td></tr>
+      </tbody>
+    </table>
+
+    <h3 class="sec red">Kesalahan Umum pada Buka dan Eject</h3>
+    <table class="tbl tight">
+      <thead><tr><th style="width:26%">Gejala</th><th style="width:32%">Penyebab</th><th>Perbaikan</th></tr></thead>
+      <tbody>
+        <tr><td>Part memutih / tertarik di area core</td><td>Tahap lepas terlalu cepat atau terlalu jauh</td><td>Turunkan aliran tahap 1 ke 10–15%, pendekkan jaraknya ke 5–6 mm</td></tr>
+        <tr><td>Part tertinggal di cavity, tidak ikut core</td><td>Undercut di cavity, atau tidak ada udara pembantu</td><td>Periksa desain dan saluran udara; jangan diatasi dengan menambah kecepatan</td></tr>
+        <tr><td>Part sobek saat didorong</td><td>Kecepatan ejector terlalu tinggi</td><td>Turunkan ke 20–25%, tambah jumlah pin bila perlu</td></tr>
+        <tr><td>Part ikut tertarik kembali oleh pin</td><td>Tunda di depan terlalu pendek</td><td>Tambah 0,3–0,5 s sebelum pin mundur</td></tr>
+        <tr><td>Pin patah</td><td>Pin belum 0 mm saat mold menutup</td><td>Posisi mundur 0 mm, uji interlock setiap ganti mold</td></tr>
+        <tr><td>Sleeve meninggalkan bekas cincin</td><td>Langkah maju menyentuh cavity</td><td>Kurangi 2–3 mm dari kedalaman part</td></tr>
+        <tr><td>Runner tidak jatuh (tiga plat)</td><td>Celah runner kurang atau tunda tidak ada</td><td>Tambah celah 5 mm; beri tunda 0,3–0,5 s di posisi antara</td></tr>
+        <tr><td>Siklus bertambah tanpa sebab</td><td>Tahap Mid terlalu lambat, atau jarak buka berlebih</td><td>Naikkan aliran Mid — bukan tahap 1; kurangi jarak 20–30 mm</td></tr>
+      </tbody>
+    </table>
+
+    <div class="remember"><span class="star">★</span> Yang membedakan teknisi setting dari operator adalah urutannya: ia tahu <i>mengapa</i> angka itu ada di kolom itu — bukan sekadar mengisi kolom sampai mesin mau jalan.</div>
+  </section>
+
+  <nav class="pager">
+    <a href="11-Lembar-Kerja-dan-Latihan.html"><span class="dir">Sebelumnya</span>Grup 11 — Lembar Kerja &amp; Latihan</a>
+    <a href="index.html" style="text-align:right"><span class="dir">Kembali ke</span>Indeks Materi</a>
+  </nav>
+
+</main>
+<script src="assets/responsif.js"></script>
+</body>
+</html>
