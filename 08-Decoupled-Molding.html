@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grup 08 — Decoupled Molding | Catatan Injection Molding</title>
+<link rel="stylesheet" href="assets/fonts/kalam.css">
+<link rel="stylesheet" href="assets/catatan.css">
+</head>
+<body>
+
+<nav class="topbar">
+  <span class="brand">Catatan Teknisi</span>
+  <span class="sp"></span>
+  <a href="index.html">Indeks</a>
+  <a href="01-Dasar-dan-Siklus-Proses.html">01 Dasar</a>
+  <a href="02-Komponen-Mesin.html">02 Komponen</a>
+  <a href="03-Parameter-Proses.html">03 Parameter</a>
+  <a href="04-Perhitungan-dan-Optimasi.html">04 Hitung</a>
+  <a href="05-Defect-Cacat-Produk.html">05 Defect</a>
+  <a href="06-Process-Window-Scientific-Molding.html">06 Window</a>
+  <a href="07-Kualifikasi-Mesin-Mold.html">07 Kualifikasi</a>
+  <a href="08-Decoupled-Molding.html" class="on">08 Decoupled</a>
+  <a href="09-Panduan-Pemula.html">09 Pemula</a>
+  <a href="10-Glosarium-Istilah.html">10 Istilah</a>
+  <a href="11-Lembar-Kerja-dan-Latihan.html">11 Lembar Kerja</a>
+</nav>
+
+<main class="page">
+
+  <header class="hero">
+    <span class="kicker">Grup 08 · 8 Topik · SAPP PRD IM 202–203</span>
+    <h1><span class="hl">Decoupled</span> Molding</h1>
+    <p class="sub">Cara bekerja yang memisahkan pengisian dari pemadatan. Setiap tahap punya pengendali sendiri, sehingga variasi viskositas tidak lagi mengacaukan berat dan dimensi produk. Grup ini menelusuri tahapnya secara berurutan: melelehkan, mengisi, memadatkan, mendinginkan.</p>
+    <div class="meta">Topik 45–52 · Sumber: SAPP – Injection Decoupled 2 (ID)</div>
+  </header>
+
+  <div class="chips">
+    <a href="#t45">45 Melelehkan resin</a>
+    <a href="#t46">46 RPM &amp; kecepatan keliling</a>
+    <a href="#t47">47 Back pressure</a>
+    <a href="#t48">48 Suhu barrel &amp; uji Tm</a>
+    <a href="#t49">49 Filling: decoupled</a>
+    <a href="#t50">50 Menentukan kecepatan</a>
+    <a href="#t51">51 Packing &amp; holding</a>
+    <a href="#t52">52 Cooling</a>
+  </div>
+
+  <!-- ============ 45 MELTING ============ -->
+  <section class="topic" id="t45">
+    <div class="topic-head">
+      <span class="badge">45</span>
+      <div><h2>Melelehkan Resin</h2><p class="sub">Anatomi screw dan sumber panas yang sebenarnya</p></div>
+    </div>
+
+    <p class="lead">Sebagian besar orang mengira plastik meleleh karena heater band. Kenyataannya, <b>80% panas dihasilkan dari putaran screw</b> — dari gesekan antar lapisan lelehan (shear). Heater band hanya menyiapkan kondisi awal agar gesekan itu bisa terjadi.</p>
+
+    <figure class="pola">
+      <img src="assets/img/tiga-tahap.jpg" alt="Diagram tiga tahap: prepare, inject, pressure">
+      <figcaption><b>Tiga pekerjaan, satu barrel.</b> Menyiapkan lelehan (prepare the melt), menyuntik (inject the melt), lalu memadatkan (pressure the melt). Decoupled molding memisahkan ketiganya supaya bisa diatur sendiri-sendiri.</figcaption>
+    </figure>
+
+    <div class="grid2u">
+      <div>
+        <h3 class="sec blue">Anatomi Screw</h3>
+        <p style="margin:4px 0 8px;color:var(--ink-2)">Pada screw dengan <b>L/D = 20</b>, pembagian ulir umumnya:</p>
+        <table class="tbl tight">
+          <thead><tr><th>Zona</th><th class="c">Ulir</th><th>Fungsi</th></tr></thead>
+          <tbody>
+            <tr><td><b>Feeding zone</b></td><td class="c">10</td><td>Menangkap dan mengantarkan pelet dari throat.</td></tr>
+            <tr><td><b>Compression / transition</b></td><td class="c">5</td><td>Memadatkan dan melelehkan; volume saluran mengecil.</td></tr>
+            <tr><td><b>Metering zone</b></td><td class="c">5</td><td>Menghomogenkan dan menakar lelehan.</td></tr>
+          </tbody>
+        </table>
+        <p style="margin:-4px 0 0;color:var(--ink-2);font-size:13.5px">Hasil yang dituju: <b>resin leleh sempurna, tercampur merata</b>.</p>
+      </div>
+      <div>
+        <h3 class="sec red">Suaian Screw–Barrel</h3>
+        <p style="margin:4px 0 8px;color:var(--ink-2)">Celah antara screw dan dinding barrel (clearance) menentukan seberapa banyak lelehan yang bocor balik. Angka acuan dari <i>Barrel and Screw Handbook</i> (Reiloy USA):</p>
+        <ul class="kv">
+          <li><b>0,2 mm</b> — clearance tipikal untuk kondisi baik.</li>
+          <li><b>0,4 mm</b> — batas atas; di atas ini kebocoran balik mulai berarti.</li>
+        </ul>
+        <div class="note" style="margin-top:8px">
+          <span class="lbl">Kaitan dengan Topik 41</span>
+          Clearance yang membesar adalah penyebab paling umum uji check ring gagal (&gt; 3%). Bila uji gagal, periksa suaian ini sebelum menyalahkan setelan.
+        </div>
+      </div>
+    </div>
+
+    <div class="key">
+      <span class="lbl">Konsekuensi</span>
+      Karena 80% panas berasal dari putaran screw, maka <b>RPM adalah parameter suhu</b>, bukan sekadar parameter kecepatan produksi. Menaikkan RPM menaikkan panas geser — dan itu mengubah viskositas lelehan.
+    </div>
+  </section>
+
+  <!-- ============ 46 RPM ============ -->
+  <section class="topic" id="t46">
+    <div class="topic-head">
+      <span class="badge">46</span>
+      <div><h2>RPM dan Kecepatan Keliling</h2><p class="sub">Mengapa RPM tidak bisa dipindah mentah-mentah antar mesin</p></div>
+    </div>
+
+    <p class="lead">Screw RPM menentukan <b>shear rate maksimum</b> yang dialami material. Aturan praktisnya: <b>RPM harus serendah mungkin tanpa menambah cycle time</b>.</p>
+
+    <div class="grid2">
+      <div>
+        <h3 class="sec green">Manfaat Menurunkan RPM</h3>
+        <ul class="tick">
+          <li>Mengurangi shear rate.</li>
+          <li>Shear material lebih merata.</li>
+          <li>Mengurangi rusaknya fibre pada material dengan penyisip (filler).</li>
+          <li>Keseragaman lelehan lebih baik dan merata.</li>
+        </ul>
+        <div class="warn" style="margin-top:10px">
+          <span class="lbl">Peringatan</span>
+          Perhatikan RPM saat memindahkan job antar mesin. Angka RPM yang sama pada dua mesin dengan diameter screw berbeda menghasilkan kecepatan geser yang berbeda.
+        </div>
+      </div>
+      <div>
+        <h3 class="sec blue">Konsep Kecepatan Keliling</h3>
+        <p style="margin:4px 0;color:var(--ink-2)">Yang menentukan shear bukan putaran, melainkan kecepatan linear di tepi ulir:</p>
+        <div class="formula" style="font-size:15px">
+          v = π × D × n
+        </div>
+        <ul class="dash" style="font-size:13px">
+          <li><b>v</b> — kecepatan keliling (m/menit)</li>
+          <li><b>D</b> — diameter screw (m)</li>
+          <li><b>n</b> — putaran screw (rpm)</li>
+        </ul>
+        <p style="margin:0;color:var(--ink-2);font-size:13.5px">Sehingga: <b>n = v ÷ (π × D)</b>. RPM selalu bergantung pada diameter screw.</p>
+      </div>
+    </div>
+
+    <h3 class="sec red">Studi Kasus 01 — Menghitung RPM</h3>
+    <div class="grid2">
+      <div>
+        <p style="margin:4px 0;color:var(--ink-2);font-size:13.5px"><b>Data:</b> dari tabel ARBURG – <i>Practical Guide to Injection Molding</i>, kecepatan keliling untuk material <b>PMMA</b> adalah <b>4–6 m/menit</b>. Proses akan dijalankan pada mesin dengan <b>diameter screw 45 mm</b>.</p>
+        <p style="margin:6px 0 0;color:var(--ink-2);font-size:13.5px"><b>Pertanyaan:</b> berapa RPM yang harus diset?</p>
+      </div>
+      <div>
+        <div class="formula" style="font-size:13.5px;text-align:left;padding-left:16px">
+          n = v ÷ (π × 0,045)<br>
+          n₁ = 4 ÷ 0,1414 = <b>28,3 rpm</b><br>
+          n₂ = 6 ÷ 0,1414 = <b>42,4 rpm</b><br>
+          <span style="font-family:'Segoe UI',sans-serif;font-size:12px;color:var(--ink-3)">Rentang setelan: 28 – 42 rpm</span>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="sec amber">Studi Kasus 02 — Pindah Mesin</h3>
+    <p style="margin:4px 0;color:var(--ink-2)">Proyek kasus 01 berjalan di mesin JSW180AD-180HB. Karena mesin masuk jadwal perawatan, produksi harus dipindah ke JSW180AD-110HK. Langkahnya: <b>cari diameter screw mesin baru</b>, lalu hitung ulang dengan rumus yang sama — jangan membawa angka RPM dari mesin lama.</p>
+    <div class="remember"><span class="star">★</span> Yang dijaga konstan adalah kecepatan keliling, bukan angka RPM</div>
+  </section>
+
+  <!-- ============ 47 BACK PRESSURE ============ -->
+  <section class="topic" id="t47">
+    <div class="topic-head">
+      <span class="badge">47</span>
+      <div><h2>Back Pressure</h2><p class="sub">Do's and don'ts pada metode decoupled</p></div>
+    </div>
+
+    <p class="lead">Back pressure yang terbaca di mesin adalah <b>tekanan hidrolik</b>, bukan tekanan plastik. Hubungan keduanya ditentukan oleh <b>rasio intensifikasi (Ri)</b>.</p>
+
+    <div class="grid2">
+      <div>
+        <h3 class="sec blue">Rasio Intensifikasi</h3>
+        <div class="formula" style="font-size:14px">
+          P<sub>plastik</sub> = Ri × P<sub>hidrolik</sub>
+        </div>
+        <p style="margin:4px 0;color:var(--ink-2);font-size:13.5px">Contoh pada modul: Ri = 10.</p>
+        <table class="tbl tight" style="max-width:380px">
+          <tbody>
+            <tr><td>Tekanan plastik di dalam barrel</td><td class="c"><b>35 bar</b></td></tr>
+            <tr><td>Tekanan hidrolik</td><td class="c"><b>3,5 bar</b></td></tr>
+            <tr><td>Rasio intensifikasi (Ri)</td><td class="c">10</td></tr>
+          </tbody>
+        </table>
+        <p style="margin:-4px 0 0;color:var(--ink-2);font-size:13px">Inilah sebabnya angka BP di layar (3,5 bar) terlihat kecil: yang bekerja pada plastik sepuluh kali lebih besar.</p>
+      </div>
+      <div>
+        <h3 class="sec red">Aturan Penyetelan</h3>
+        <ul class="kv">
+          <li>Set back pressure <b>sesuai TDS</b>.</li>
+          <li>Bila TDS tidak tersedia, mulai dari <b>3,5–7 bar hidrolik</b> atau <b>35–70 bar tekanan plastik</b>.</li>
+          <li><b>Jangan</b> menggunakan profile setting back pressure.</li>
+          <li><b>Jangan</b> mengubah back pressure untuk mengubah melt temperature.</li>
+          <li>Setelah BP diset, <b>jangan lakukan perubahan apa pun</b>.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 class="sec purple">Efek Menaikkan Back Pressure</h3>
+    <div class="grid2">
+      <div>
+        <h4 class="mini">Yang Membaik</h4>
+        <ul class="tick">
+          <li>Menambah kepadatan material di ujung screw.</li>
+          <li>Mengurangi variasi saat screw recovery.</li>
+          <li>Mengurangi kandungan udara di lelehan plastik.</li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="mini">Yang Memburuk</h4>
+        <ul class="cross">
+          <li>Meningkatkan kerusakan serat penyisip (additive filler).</li>
+          <li>Mengubah keseragaman pencampuran.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="note">
+      <span class="lbl">Mengapa Tidak Boleh Dipakai Menyetel Suhu</span>
+      Back pressure memang menaikkan panas geser, tetapi dengan cara yang tidak terkendali dan tidak merata. Suhu disetel lewat profil barrel (topik 48); back pressure disetel untuk kepadatan dan konsistensi.
+    </div>
+  </section>
+
+  <!-- ============ 48 BARREL TEMP ============ -->
+  <section class="topic" id="t48">
+    <div class="topic-head">
+      <span class="badge">48</span>
+      <div><h2>Profil Suhu Barrel &amp; Uji Suhu Leleh</h2><p class="sub">Setting awal, empat profil, dan metoda 30/30</p></div>
+    </div>
+
+    <figure class="vid">
+      <span class="vidtag">Animasi · Panel Suhu Barrel</span>
+      <video src="assets/video/uji-suhu-barrel.mp4" poster="assets/video/uji-suhu-barrel.jpg" preload="metadata" autoplay loop muted playsinline controls></video>
+      <figcaption>Klip pelatihan tentang pembacaan panel suhu barrel dan metoda pengukuran suhu leleh 30/30.</figcaption>
+    </figure>
+
+    <h3 class="sec blue">Setting Awal Suhu Plastik</h3>
+    <table class="tbl">
+      <thead class="blue"><tr><th style="width:26%">Zona</th><th>Nilai Awal</th></tr></thead>
+      <tbody>
+        <tr><td><b>Feed throat</b></td><td>45 °C</td></tr>
+        <tr><td><b>Rear zone</b></td><td>Suhu TDS + <i>tacking temperature</i></td></tr>
+        <tr><td><b>Mid zone</b></td><td>Rata-rata dari rear dan front</td></tr>
+        <tr><td><b>Front zone</b></td><td>Melt temperature (Tm)</td></tr>
+        <tr><td><b>Nozzle</b></td><td>Melt temperature (Tm)</td></tr>
+        <tr><td><b>Back pressure</b></td><td>Mulai dari 3,5 bar</td></tr>
+        <tr><td><b>Screw RPM</b></td><td>Terendah dari rentang TDS</td></tr>
+      </tbody>
+    </table>
+    <p style="margin:-6px 0 0;color:var(--ink-2);font-size:13.5px"><b>Tuning dilakukan di rear dan mid, bukan di front.</b> Front zone adalah acuan melt temperature — kalau diubah, acuannya hilang.</p>
+
+    <div class="grid2">
+      <div>
+        <h3 class="sec purple">Empat Profil Suhu</h3>
+        <ul class="kv">
+          <li><b>Mendatar (horizontal)</b> — disarankan untuk material yang butuh pemanasan cepat: fast cycle molding, screw stroke panjang, screw dengan deep flight besar. Menjamin seluruh material meleleh merata sebelum injeksi; pada glass-filled dapat mengurangi keausan screw.</li>
+          <li><b>Mendaki (ascending)</b> — paling umum. Sangat disarankan untuk material sensitif panas seperti POM dan PES, serta material flame-retardant seperti PA flame-retardant dan PVC.</li>
+          <li><b>Menurun (descending)</b> — khusus untuk kasus tertentu seperti PA66.</li>
+          <li><b>Mendaki–menurun</b> — umumnya untuk open nozzle, bertujuan mengatasi drooling dengan “menarik” material karena terjadi pembekuan di area lubang nozzle. Tidak disarankan; atasi drooling dengan memilih geometri nozzle yang tepat.</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="sec green">Optimasi Rear Temperature</h3>
+        <p style="margin:4px 0;color:var(--ink-2);font-size:13.5px">Tujuannya: <b>recovery tercepat</b>. Kuncinya membuat plastik merekat pada screw.</p>
+        <ul class="dash" style="font-size:13px">
+          <li>Koefisien gesek sliding PS (21 °C) terhadap permukaan baja berkisar pada suhu 21–288 °C.</li>
+          <li>PS dari Dow Chemical – Styrene 666U menunjukkan <b>penurunan drastis koefisien gesek di atas 190 °C</b>.</li>
+          <li>Akibatnya terjadi kondisi “selip” di area feed zone dekat throat — material tidak ikut terbawa screw.</li>
+          <li>Setting dilakukan dengan kenaikan bertahap setiap 10 °C.</li>
+        </ul>
+        <div class="warn" style="margin-top:8px">
+          <span class="lbl">Jangan Lupa</span>
+          Pastikan <b>cooling pada area throat berfungsi</b>. Tanpa itu, throat ikut panas dan pelet lengket sebelum masuk zona leleh.
+        </div>
+      </div>
+    </div>
+
+    <h3 class="sec red">Uji Suhu Leleh</h3>
+    <div class="grid2">
+      <div>
+        <ul class="tick">
+          <li>Purge dalam siklus berjalan adalah yang terbaik — dapat memakai <b>purge plate</b>.</li>
+          <li>Benamkan pyrometer ke dalam lelehan plastik.</li>
+          <li>Tampung lelehan dalam wadah <b>non-metal</b> agar suhu tetap terjaga.</li>
+          <li>Gunakan <b>metoda 30/30</b>: set seluruh barrel sama sesuai Tm → panaskan front zone +30 °C → benamkan 30 detik.</li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="mini">Bisakah Memakai Sensor Infra Merah?</h4>
+        <p style="margin:4px 0;color:var(--ink-2);font-size:13px">Perlu hati-hati: resin dan pewarna memiliki emisi infra merah pada panjang gelombang berbeda, dan sebagian perangkat tidak dapat mendeteksi suhu secara akurat. Pastikan perangkat sesuai dengan panjang gelombang yang akan diukur.</p>
+        <p style="margin:6px 0 0;color:var(--ink-2);font-size:13px">Perubahan Tm dapat diamati dari viskositas efektif.</p>
+      </div>
+    </div>
+
+    <div class="key">
+      <span class="lbl">Decompresi — Bukan untuk Tampilan Gate</span>
+      Tujuan decompresi hanya dua: <b>menghindari drooling</b> dan <b>memposisikan check ring pada posisi charging</b>. Jarak decompresi = panjang non-return valve. Memakainya untuk mengatur tampilan gate adalah kesalahan yang sering terjadi.
+    </div>
+  </section>
+
+  <!-- ============ 49 FILLING ============ -->
+  <section class="topic" id="t49">
+    <div class="topic-head">
+      <span class="badge">49</span>
+      <div><h2>Pengisian: Konvensional vs Decoupled</h2><p class="sub">Memisahkan kecepatan dari tekanan</p></div>
+    </div>
+
+    <figure class="vid">
+      <span class="vidtag">Animasi · Aliran Plastik dalam Mold</span>
+      <video src="assets/video/aliran-mold.mp4" poster="assets/video/aliran-mold.jpg" preload="metadata" autoplay loop muted playsinline controls></video>
+      <figcaption>Simulasi aliran lelehan di dalam cavity dan pembentukan orientasi molekul pada lapisan dekat dinding.</figcaption>
+    </figure>
+
+    <div class="grid2">
+      <div>
+        <h3 class="sec blue">Prasyarat Pengisian</h3>
+        <ul class="kv">
+          <li>Aliran dapat memenuhi laju alir yang diperlukan.</li>
+          <li>Tekanan tersedia dengan baik.</li>
+          <li><b>Pressure saat fill adalah limiter, bukan variabel.</b></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="sec red">Definisi Decoupled</h3>
+        <p style="margin:4px 0;color:var(--ink-2);font-size:13.5px">Cara mengendalikan kontrol mesin untuk mengatur proses <b>pengisian (fill)</b> dan <b>pemadatan (pack)</b> secara terpisah — pengisian dikendalikan oleh <b>kecepatan</b>, pemadatan oleh <b>tekanan</b>.</p>
+      </div>
+    </div>
+
+    <h3 class="sec">Perbandingan Metode</h3>
+    <table class="tbl">
+      <thead class="red"><tr><th style="width:26%">Aspek</th><th style="width:37%">Konvensional</th><th>Decoupled</th></tr></thead>
+      <tbody>
+        <tr><td><b>Prinsip</b></td><td>Metode klasik tradisional: fill dan pack dilakukan satu tahap.</td><td>Pemisahan proses pengisian (velocity) dengan packing (pressurized).</td></tr>
+        <tr><td><b>Pengendali</b></td><td>Hanya memakai tekanan yang tersedia saat pengisian untuk packing.</td><td>Tekanan dicukupkan untuk pengisian; kecepatan mengatur pengisian.</td></tr>
+        <tr><td><b>Fill time</b></td><td>Berubah bila viskositas berubah.</td><td>Konstan dan stabil meski viskositas efektif berubah.</td></tr>
+        <tr><td><b>Konsistensi produk</b></td><td>Variasi produk mengikuti variasi viskositas.</td><td>Variasi produk berkurang.</td></tr>
+      </tbody>
+    </table>
+
+    <h3 class="sec green">Tujuan Decoupled Molding</h3>
+    <div class="grid3">
+      <div>
+        <ul class="tick" style="font-size:13px">
+          <li>Kecepatan pengisian hanya akibat setelan kecepatan pada mesin.</li>
+          <li>Kecepatan pengisian konstan dan stabil dari waktu ke waktu.</li>
+        </ul>
+      </div>
+      <div>
+        <ul class="tick" style="font-size:13px">
+          <li>Mengurangi variasi produk akibat variasi viskositas efektif.</li>
+          <li>Mencapai kecepatan pengisian tinggi untuk meminimalkan variasi viskositas.</li>
+        </ul>
+      </div>
+      <div>
+        <ul class="tick" style="font-size:13px">
+          <li>Memastikan proses selalu menghasilkan produk yang baik.</li>
+          <li>Mengurangi cycle time yang berkaitan dengan fill time.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 class="sec purple">Strategi Pengaturan</h3>
+    <ol class="steps">
+      <li>Pastikan tekanan hidrolik cukup, setidaknya <b>10% di atas peak pressure</b> (amati pressure aktual atau pressure gauge).</li>
+      <li>Pastikan <b>waktu injeksi (Ti) tidak membatasi fill time</b> — Ti adalah limiter, bukan variabel.</li>
+      <li>Gunakan kontrol kecepatan (V) secara eksklusif untuk mengatur kecepatan injeksi.</li>
+      <li>Setiap perubahan fill rate harus langsung berdampak pada perubahan fill time.</li>
+      <li>Peak pressure tidak boleh melebihi maksimum setelan tekanan.</li>
+      <li>Pisahkan pengisian dan pemadatan: isi sampai <b>95–98% penuh</b> dan belum padat (masih short atau sink).</li>
+    </ol>
+
+    <div class="grid2">
+      <div>
+        <h3 class="sec red">Pengisian Harus pada Laju Terkendali</h3>
+        <ul class="dash">
+          <li>Fill time harus terjaga konstan.</li>
+          <li>Peak pressure harus <b>bervariasi</b> saat viskositas berubah.</li>
+          <li>Kecepatan pengisian: secepat-cepatnya.</li>
+        </ul>
+        <p style="margin:4px 0 0;color:var(--ink-2);font-size:13px">Kadang perlu pengisian lambat, misalnya material untuk lensa (status amorf harus dijaga) dan material sensitif gesekan seperti PVC.</p>
+      </div>
+      <div>
+        <h3 class="sec amber">Berapa Step Profil?</h3>
+        <ul class="star">
+          <li><b>Sederhanakan</b> — semakin sedikit semakin baik. Biasanya <b>1 step sudah cukup</b>.</li>
+          <li>Bila sangat diperlukan, umumnya tidak lebih dari <b>3 step</b>.</li>
+          <li><b>10 step adalah overkill.</b></li>
+          <li>Step dibagi pada jarak langkah yang sama, dan ditentukan dengan konsep “berjalan di belakang”.</li>
+        </ul>
+        <p style="margin:4px 0 0;color:var(--ink-3);font-size:12.5px">Ingat: kita tidak sedang bertualang ke dalam mold.</p>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div>
+        <h3 class="sec teal">Pilihan Mengakhiri Pengisian</h3>
+        <ol class="steps">
+          <li><b>Stroke</b> — prioritas untuk Decouple II.</li>
+          <li>Tekanan di dalam cavity (cavity pressure).</li>
+          <li>Waktu (time).</li>
+          <li>Tekanan injeksi (injection pressure).</li>
+        </ol>
+      </div>
+      <div>
+        <h3 class="sec red">Jangan Flash</h3>
+        <p style="margin:4px 0;color:var(--ink-2);font-size:13.5px">Kecepatan tidak akan mengakibatkan flash pada mold yang baik dan clamping force yang cukup. Yang mengakibatkan flash adalah <b>pengisian seketika yang langsung penuh 100%</b>.</p>
+        <p style="margin:6px 0 0;color:var(--ink-2);font-size:13.5px">Kadang perlu kecepatan awal lebih pelan untuk menghilangkan <b>jetting</b>, atau menghilangkan <b>splay/blush</b> di area gate.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 50 KECEPATAN ============ -->
+  <section class="topic" id="t50">
+    <div class="topic-head">
+      <span class="badge">50</span>
+      <div><h2>Menentukan Kecepatan Injeksi</h2><p class="sub">Rheology curve, linearity, dan pemeriksaan visual</p></div>
+    </div>
+
+    <p class="lead">Kecepatan injeksi tidak dipilih dari perasaan. Tiga faktor penentu: <b>rheology curve</b>, <b>speed linearity</b>, dan <b>fill only stage – visual review</b>.</p>
+
+    <div class="grid2">
+      <div>
+        <h3 class="sec blue">Langkah Penyetelan</h3>
+        <ol class="steps">
+          <li>Set pressure maksimum agar “tenaga” cukup.</li>
+          <li>Set injection timer pada posisi aman, tidak membatasi fill time.</li>
+          <li>Set screw stroke sesuai perhitungan total yang diperlukan.</li>
+          <li>Set posisi VPT sekitar 20% dari total stroke.</li>
+          <li>Set kecepatan injeksi maksimum.</li>
+          <li>Jalankan sampai kondisi semi-oto tercapai, atur VPT sampai fill only 95–98% (short atau sink).</li>
+          <li>Pastikan ulang seluruh limiter tidak membatasi proses.</li>
+          <li>Simpan sampel fill only sebagai referensi visual.</li>
+          <li>Catat actual fill time dan transfer pressure (atau peak pressure).</li>
+        </ol>
+        <p style="margin:0;color:var(--ink-2);font-size:13px">Ulangi langkah 5–9 untuk kecepatan injeksi diturunkan 10% sampai kecepatan terendah.</p>
+      </div>
+      <div>
+        <h3 class="sec red">Viskositas Efektif</h3>
+        <div class="formula" style="font-size:14px">
+          η<sub>eff</sub> = Transfer pressure × Fill time
+        </div>
+        <p style="margin:6px 0;color:var(--ink-2);font-size:13.5px">Satuan: bar·s. Inilah angka yang dibandingkan antar tingkat kecepatan — bukan tekanan saja, bukan waktu saja.</p>
+        <div class="key" style="margin-top:10px">
+          <span class="lbl">Aturan Membaca Kurva</span>
+          <b>Semakin tinggi kecepatan, viskositas semakin stabil.</b> Pilih kecepatan pada bagian kurva yang sudah mendatar, bukan pada bagian yang masih menurun tajam.
+        </div>
+      </div>
+    </div>
+
+    <h3 class="sec amber">Contoh Data Latihan</h3>
+    <table class="tbl tight" style="max-width:720px">
+      <thead><tr><th class="c">Kecepatan</th><th class="c">Fill time (s)</th><th class="c">Transfer pressure (bar)</th><th class="c">Viskositas efektif (bar·s)</th></tr></thead>
+      <tbody>
+        <tr><td class="c">270</td><td class="c">0,09</td><td class="c">1.328</td><td class="c"><b>119,5</b></td></tr>
+        <tr><td class="c">150</td><td class="c">0,12</td><td class="c">1.165</td><td class="c">139,8</td></tr>
+        <tr><td class="c">90</td><td class="c">0,16</td><td class="c">1.004</td><td class="c">160,6</td></tr>
+        <tr><td class="c">60</td><td class="c">0,21</td><td class="c">884</td><td class="c">185,6</td></tr>
+        <tr><td class="c">30</td><td class="c">0,39</td><td class="c">691</td><td class="c">269,5</td></tr>
+      </tbody>
+    </table>
+    <p style="margin:-4px 0 0;color:var(--ink-2);font-size:13.5px">Terlihat jelas: pada kecepatan rendah viskositas efektif melonjak (269,5 bar·s); pada kecepatan tinggi nilainya turun dan mendatar (119,5 bar·s).</p>
+
+    <h3 class="sec green">Pemeriksaan Silang</h3>
+    <ul class="kv">
+      <li>Dari hasil <b>cavity imbalance</b> (topik 40), periksa apakah kecepatan terpilih memiliki keseimbangan yang baik.</li>
+      <li>Dari hasil <b>speed linearity</b> (topik 42), periksa apakah kecepatan tersebut dapat tereksekusi dengan baik.</li>
+      <li>Dari <b>visual review</b> sampel fill only, pastikan tidak ada jetting, splay, atau tanda pengisian yang tidak wajar.</li>
+    </ul>
+
+    <div class="remember"><span class="star">★</span> Kecepatan dipilih dari data, bukan dari kebiasaan</div>
+  </section>
+
+  <!-- ============ 51 PACKING ============ -->
+  <section class="topic" id="t51">
+    <div class="topic-head">
+      <span class="badge">51</span>
+      <div><h2>Packing &amp; Holding</h2><p class="sub">Menyelesaikan pengisian dan memadatkan</p></div>
+    </div>
+
+    <p class="lead">Pengisian dilakukan cepat dan beralih saat posisi screw mencapai <b>95–98% volume cavity</b>. Inersia lelehan berakhir sesaat sebelum penuh — dan pada titik itulah tahap kedua dimulai.</p>
+
+    <div class="grid2">
+      <div>
+        <h3 class="sec blue">Pemahaman Packing</h3>
+        <ul class="kv">
+          <li>Packing terjadi karena <b>tekanan diteruskan dari screw ke cavity melalui lelehan</b>.</li>
+          <li>Packing pressure terdistribusi di cavity <b>hanya jika viskositas efektif dapat dipertahankan konstan</b>.</li>
+          <li>Tahap kedua (holding pressure) dipakai untuk menyelesaikan pengisian dan pemadatan.</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="sec green">Kondisi &amp; Prasyarat</h3>
+        <ul class="tick">
+          <li><b>Cushion harus ada</b> selama proses packing berlangsung.</li>
+          <li>Besaran cushion <b>5–10% dari injection stroke</b>.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 class="sec red">Batasan Packing</h3>
+    <div class="grid2">
+      <div>
+        <ul class="cross">
+          <li>Cavity dan kontrol mesin <b>tidak mampu mendeteksi</b> kapan packing harus berakhir.</li>
+          <li>Packing yang berakhir terlalu cepat mengakibatkan plastik <b>mengalir balik</b>.</li>
+          <li>Alir balik menghasilkan produk yang <b>bahkan lebih buruk</b> daripada tahap fill only.</li>
+        </ul>
+      </div>
+      <div>
+        <div class="note" style="margin-top:0">
+          <span class="lbl">Konsekuensi</span>
+          Karena tidak ada sensor yang memberi tahu “packing sudah cukup”, waktu holding harus ditentukan dari <b>berat produk</b> — bukan dari perasaan bahwa part sudah terlihat penuh.
+        </div>
+      </div>
+    </div>
+
+    <h3 class="sec purple">Terminologi</h3>
+    <table class="tbl tight">
+      <thead class="blue"><tr><th style="width:26%">Istilah</th><th>Makna</th></tr></thead>
+      <tbody>
+        <tr><td><b>Holding pressure</b></td><td>Tekanan yang diberikan selama proses packing.</td></tr>
+        <tr><td><b>Holding time</b></td><td>Waktu yang dialokasikan untuk proses packing. Harus cukup sampai alir balik material tidak terjadi.</td></tr>
+        <tr><td><b>Valve gate</b></td><td>Pastikan <b>close</b> setelah holding berakhir.</td></tr>
+      </tbody>
+    </table>
+
+    <h3 class="sec green">Strategi</h3>
+    <ol class="steps">
+      <li>Holding pressure dimulai dari <b>40% transfer pressure</b>.</li>
+      <li>Cari <b>holding time</b> yang tepat dengan metoda trial/error, dan timbang produk sebagai kontrol hasil — <b>abaikan dulu spec berat produk</b>.</li>
+      <li>Cari <b>holding pressure</b> dengan metoda proporsional input, lalu timbang produk sampai sesuai spec sebagai kontrol hasil.</li>
+      <li>Untuk valve gate, pastikan gate menutup setelah holding berakhir.</li>
+    </ol>
+
+    <div class="key">
+      <span class="lbl">Dua Grafik yang Mengunci Dimensi</span>
+      <ul class="dash" style="margin:0">
+        <li><b>Gate freeze time vs weight</b> — kapan gate membeku dan berhenti menerima material.</li>
+        <li><b>Holding time vs weight</b> — kapan berat produk berhenti bertambah.</li>
+      </ul>
+      Titik di mana kurva berat mendatar adalah holding time minimum yang sah.
+    </div>
+
+    <p style="margin:8px 0 0;color:var(--ink-2);font-size:13.5px">Ketiga nilai ini dicatat dalam <b>SCI-M control sheet</b>: cushion, holding time, dan holding pressure.</p>
+
+    <div class="remember"><span class="star">★</span> Packing berakhir karena gate membeku — bukan karena waktunya habis</div>
+  </section>
+
+  <!-- ============ 52 COOLING ============ -->
+  <section class="topic" id="t52">
+    <div class="topic-head">
+      <span class="badge">52</span>
+      <div><h2>Pendinginan</h2><p class="sub">Cooling — mendinginkan produk sampai layak diejek</p></div>
+    </div>
+
+    <p class="lead">Pendinginan menentukan dua hal sekaligus: <b>dimensi akhir</b> produk dan <b>cycle time</b>. Pada sebagian besar kasus, tahap inilah yang paling lama — karena itu ia juga tempat penghematan waktu terbesar.</p>
+
+    <div class="grid2">
+      <div>
+        <h3 class="sec">Perkiraan Waktu Curing</h3>
+        <div class="formula" style="font-size:13.5px">
+          t = <span class="frac"><span class="n">s²</span><span class="d">π² α</span></span> × ln <span style="font-size:17px">[</span> <span class="frac"><span class="n">8</span><span class="d">π²</span></span> × <span class="frac"><span class="n">(T<sub>M</sub> − T<sub>E</sub>)</span><span class="d">(T<sub>M</sub> − T<sub>W</sub>)</span></span> <span style="font-size:17px">]</span>
+        </div>
+        <ul class="dash" style="font-size:12.5px">
+          <li><b>t</b> — curing time (s)</li>
+          <li><b>s</b> — ketebalan dinding (m)</li>
+          <li><b>α</b> — difusivitas termal plastik (m²/s)</li>
+          <li><b>T<sub>M</sub></b> — melt temperature</li>
+          <li><b>T<sub>W</sub></b> — suhu dinding mold</li>
+          <li><b>T<sub>E</sub></b> — suhu ejeksi</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="sec blue">Rumus Sederhana</h3>
+        <div class="formula" style="font-size:15px">t = C × s<sup>n</sup></div>
+        <p style="margin:6px 0;color:var(--ink-2);font-size:13.5px">dengan <b>s</b> ketebalan dinding dan <b>n</b> ≈ 2. Artinya: waktu curing sebanding dengan <b>kuadrat</b> ketebalan.</p>
+        <div class="warn" style="margin-top:10px">
+          <span class="lbl">Implikasi Praktis</span>
+          Ketebalan dinding dua kali lipat → waktu pendinginan empat kali lipat. Karena itu menyeragamkan ketebalan dinding adalah cara paling murah memangkas cycle time.
+        </div>
+      </div>
+    </div>
+
+    <div class="note">
+      <span class="lbl">Kaitan dengan Grup 04</span>
+      Perhitungan cooling time dengan nilai difusivitas dan konstanta mold per material sudah dibahas pada topik 26. Topik ini menegaskan posisinya di dalam alur decoupled: setelah packing selesai dan gate membeku, pendinginan berjalan sampai part mencapai suhu ejeksi.
+    </div>
+
+    <div class="flow">
+      <span class="node">Melelehkan</span><span class="arr">→</span>
+      <span class="node">Mengisi (velocity)</span><span class="arr">→</span>
+      <span class="node">Memadatkan (pressure)</span><span class="arr">→</span>
+      <span class="node">Mendinginkan</span><span class="arr">→</span>
+      <span class="node">Mengejek</span>
+    </div>
+
+    <div class="remember"><span class="star">★</span> Setiap tahap punya pengendali sendiri — itulah inti decoupled molding</div>
+  </section>
+
+  <nav class="pager">
+    <a href="07-Kualifikasi-Mesin-Mold.html"><span class="dir">Sebelumnya</span>Grup 07 — Kualifikasi Mesin &amp; Mold</a>
+    <a href="index.html" style="text-align:right"><span class="dir">Kembali ke</span>Indeks Materi</a>
+  </nav>
+
+</main>
+</body>
+</html>

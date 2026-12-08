@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grup 05 — Defect / Cacat Produk | Catatan Injection Molding</title>
+<link rel="stylesheet" href="assets/fonts/kalam.css">
+<link rel="stylesheet" href="assets/catatan.css">
+</head>
+<body>
+
+<nav class="topbar">
+  <span class="brand">Catatan Teknisi</span>
+  <span class="sp"></span>
+  <a href="index.html">Indeks</a>
+  <a href="01-Dasar-dan-Siklus-Proses.html">01 Dasar</a>
+  <a href="02-Komponen-Mesin.html">02 Komponen</a>
+  <a href="03-Parameter-Proses.html">03 Parameter</a>
+  <a href="04-Perhitungan-dan-Optimasi.html">04 Hitung</a>
+  <a href="05-Defect-Cacat-Produk.html" class="on">05 Defect</a>
+  <a href="06-Process-Window-Scientific-Molding.html">06 Window</a>
+  <a href="07-Kualifikasi-Mesin-Mold.html">07 Kualifikasi</a>
+  <a href="08-Decoupled-Molding.html">08 Decoupled</a>
+  <a href="09-Panduan-Pemula.html">09 Pemula</a>
+  <a href="10-Glosarium-Istilah.html">10 Istilah</a>
+  <a href="11-Lembar-Kerja-dan-Latihan.html">11 Lembar Kerja</a>
+</nav>
+
+<main class="page">
+
+  <header class="hero">
+    <span class="kicker">Grup 05 · 7 Topik</span>
+    <h1>Defect / <span class="hl">Cacat Produk</span></h1>
+    <p class="sub">Tujuh cacat yang paling sering muncul di lantai produksi. Semua dibahas dengan pola yang sama: apa itu, penyebabnya, bagaimana terjadi, faktor yang mempengaruhi, solusi, pencegahan, contoh kasus, dan pertanyaan wawancara. Pola ini sengaja dibuat seragam agar mudah dipakai saat menelusuri masalah di mesin.</p>
+    <div class="meta">Topik 30–36</div>
+  </header>
+
+  <div class="chips">
+    <a href="#t30">30 Burn mark</a>
+    <a href="#t31">31 Weld line</a>
+    <a href="#t32">32 Sink mark</a>
+    <a href="#t33">33 Air trap</a>
+    <a href="#t34">34 Silver streak</a>
+    <a href="#t35">35 Warpage</a>
+    <a href="#t36">36 Jetting</a>
+  </div>
+
+  <div class="key" style="margin-bottom:26px">
+    <span class="lbl">Cara Membaca Grup Ini</span>
+    Saat menemukan cacat di produksi, jangan langsung mengubah setelan. Urutannya: <b>kenali jenis cacatnya</b> → <b>cek penyebab yang paling mungkin</b> → <b>ubah satu parameter saja</b> → <b>amati hasilnya</b>. Mengubah beberapa parameter sekaligus membuat penyebab sebenarnya tidak pernah ketahuan.
+  </div>
+
+  <!-- ================= 30 BURN MARK ================= -->
+  <section class="topic" id="t30">
+    <div class="topic-head">
+      <span class="badge">30</span>
+      <div><h2>Burn Mark</h2><p class="sub">Bekas gosong hitam kecoklatan pada permukaan part</p></div>
+    </div>
+
+    <p class="lead"><b>Burn mark</b> (disebut juga <i>scorch mark</i>) adalah cacat berupa bintik atau noda coklat gelap sampai hitam pada permukaan part yang dicetak. Terjadi karena material mengalami overheating atau degradasi. Cacat ini melemahkan part dan merusak tampilan.</p>
+
+    <figure class="anim">
+      <svg viewBox="0 0 700 180" role="img" aria-label="Burn mark: udara terkurung terbakar di ujung aliran">
+        <rect x="40" y="18" width="620" height="144" rx="10" fill="#fffefb" stroke="#8d8471" stroke-width="2"/>
+        <path d="M80 90 h330" stroke="#e3b7ae" stroke-width="14" stroke-linecap="round" fill="none"/>
+        <path d="M80 90 h330" stroke="#b8342a" stroke-width="3" stroke-linecap="round" fill="none" class="alir"/>
+        <path d="M410 90 q60 0 96 0" stroke="#e3b7ae" stroke-width="14" stroke-linecap="round" fill="none"/>
+        <ellipse cx="520" cy="90" rx="22" ry="17" fill="#3a2f2a" class="denyut"/>
+        <path d="M512 64 q8 -14 2 -24" stroke="#9a9a9a" stroke-width="2.4" fill="none" stroke-linecap="round" class="naik"/>
+        <path d="M532 66 q-6 -12 0 -22" stroke="#9a9a9a" stroke-width="2.4" fill="none" stroke-linecap="round" class="naik"/>
+        <text x="86" y="140" font-family="Segoe UI" font-size="12" fill="#77705f">lelehan mengalir →</text>
+        <text x="486" y="134" font-family="Segoe UI" font-size="12" font-weight="700" fill="#b8342a">gosong</text>
+        <text x="470" y="42" font-family="Segoe UI" font-size="11.5" fill="#77705f">udara tidak bisa keluar</text>
+        <path d="M516 46 v26" stroke="#b8342a" stroke-width="1.4" stroke-dasharray="4 3"/>
+      </svg>
+      <figcaption>Udara yang terkurung di ujung aliran terkompresi dan terbakar. Gosong hampir selalu muncul di titik yang sama — itu petunjuk bahwa masalahnya di vent, bukan di suhu.</figcaption>
+    </figure>
+
+    <div class="grid2">
+      <div>
+        <h3 class="sec red">Penyebab</h3>
+        <ul class="kv">
+          <li><b>Suhu leleh berlebihan</b> → material terurai karena panas tinggi.</li>
+          <li><b>Waktu tinggal berlebihan</b> → material terlalu lama di barrel dan kepanasan.</li>
+          <li><b>Material terdegradasi / terkontaminasi</b> → material lama atau partikel asing mudah terbakar.</li>
+          <li><b>Venting buruk</b> → udara terperangkap terkompresi dan memanas, membakar material.</li>
+          <li><b>Kotoran atau oli di barrel/screw</b> → oli atau kontaminan terbakar dan meninggalkan bekas.</li>
+          <li><b>Back pressure terlalu tinggi</b> → lebih banyak panas terbentuk akibat gesekan.</li>
+          <li><b>Kecepatan screw terlalu tinggi</b> → panas gesekan lebih besar.</li>
+          <li><b>Material tidak sesuai</b> → memakai material yang tidak cocok untuk prosesnya.</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="sec blue">Bagaimana Terjadi</h3>
+        <ol class="steps">
+          <li>Material masuk ke dalam barrel.</li>
+          <li>Karena suhu tinggi, waktu tinggal lama, atau venting kurang, material atau udara terperangkap terbakar.</li>
+          <li>Gas hasil pembakaran atau material terdegradasi ikut terbawa bersama lelehan.</li>
+          <li>Keluar melalui gate atau vent dan meninggalkan bekas hitam/coklat pada part.</li>
+        </ol>
+        <h3 class="sec purple">Faktor yang Mempengaruhi</h3>
+        <ul class="star">
+          <li>Suhu leleh</li>
+          <li>Waktu tinggal (residence time)</li>
+          <li>Back pressure</li>
+          <li>Kecepatan screw</li>
+          <li>Jenis &amp; mutu material</li>
+          <li>Sistem venting</li>
+          <li>Kebersihan barrel</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 class="sec amber">Efek</h3>
+    <ul class="tick">
+      <li>Tampilan permukaan buruk.</li>
+      <li>Sifat mekanik part melemah.</li>
+      <li>Part berpotensi ditolak (reject).</li>
+      <li>Ketidakpuasan pelanggan.</li>
+      <li>Meningkatkan biaya produksi.</li>
+    </ul>
+
+    <h3 class="sec green">Solusi</h3>
+    <table class="tbl tight">
+      <thead class="blue"><tr><th style="width:26%">Masalah (Penyebab)</th><th style="width:36%">Solusi</th><th>Cara Membantu</th></tr></thead>
+      <tbody>
+        <tr><td>Suhu leleh berlebihan</td><td>Turunkan suhu barrel &amp; nozzle</td><td>Mencegah material terdegradasi</td></tr>
+        <tr><td>Waktu tinggal berlebihan</td><td>Kurangi cycle time / naikkan kecepatan screw</td><td>Material lebih singkat berada di barrel</td></tr>
+        <tr><td>Venting buruk</td><td>Perbaiki venting pada mold</td><td>Udara terperangkap keluar, mencegah pembakaran</td></tr>
+        <tr><td>Barrel/screw kotor</td><td>Bersihkan barrel dan screw secara rutin</td><td>Menghilangkan partikel terbakar &amp; oli</td></tr>
+        <tr><td>Material terkontaminasi</td><td>Gunakan material virgin &amp; kering</td><td>Mencegah degradasi &amp; pembakaran</td></tr>
+        <tr><td>Back pressure tinggi</td><td>Turunkan back pressure</td><td>Panas gesekan lebih sedikit</td></tr>
+        <tr><td>Kecepatan screw tinggi</td><td>Optimalkan kecepatan screw</td><td>Mengurangi gesekan dan panas</td></tr>
+      </tbody>
+    </table>
+
+    <div class="grid2">
+      <div>
+        <h3 class="sec">Pencegahan</h3>
+        <ul class="tick">
+          <li>Setel suhu barrel dengan tepat.</li>
+          <li>Gunakan material yang sesuai dan jaga tetap kering.</li>
+          <li>Bersihkan barrel &amp; screw secara berkala.</li>
+          <li>Pastikan venting mold baik.</li>
+          <li>Jaga back pressure &amp; kecepatan screw yang tepat.</li>
+          <li>Jangan melewati waktu tinggal yang dianjurkan.</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="sec green">Contoh Nyata</h3>
+        <p style="margin:4px 0;color:var(--ink-2);font-size:13.5px">Casing charger ponsel berwarna putih menunjukkan burn mark hitam di dekat area gate.</p>
+        <ul class="dash" style="font-size:13px">
+          <li><b>Penyebab:</b> suhu barrel tinggi dan waktu tinggal berlebihan.</li>
+          <li><b>Solusi:</b> suhu diturunkan 15 °C, venting diperbaiki, barrel dibersihkan.</li>
+          <li><b>Hasil:</b> burn mark hilang dan mutu permukaan membaik.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="quote"><b>Tanya:</b> Apa itu burn mark, apa penyebabnya, dan bagaimana mencegahnya?<br>
+      <b>Jawab:</b> Burn mark adalah cacat akibat overheating atau degradasi material. Terjadi karena suhu leleh tinggi, waktu tinggal lama, venting buruk, barrel kotor, back pressure tinggi, atau kecepatan screw tinggi. Dapat dicegah dengan pengendalian suhu yang tepat, venting baik, barrel bersih, dan material kering.</div>
+
+    <div class="remember"><span class="star">★</span> Material tepat + Suhu tepat + Venting baik + Mesin bersih = Part bermutu</div>
+  </section>
+
+  <!-- ================= 31 WELD LINE ================= -->
+  <section class="topic" id="t31">
+    <div class="topic-head">
+      <span class="badge">31</span>
+      <div><h2>Weld Line</h2><p class="sub">Garis pertemuan dua aliran lelehan</p></div>
+    </div>
+
+    <p class="lead"><b>Weld line</b> (disebut juga <i>knit line</i>) adalah garis atau tanda pada permukaan part di tempat dua atau lebih aliran plastik cair bertemu dan menyatu. Terjadi ketika lelehan mengalir melewati penghalang atau melalui beberapa jalur lalu bertemu kembali. Tidak selalu cacat, tetapi dapat melemahkan part dan mempengaruhi tampilan.</p>
+
+    <figure class="anim">
+      <svg viewBox="0 0 700 180" role="img" aria-label="Weld line: pertemuan dua front aliran">
+        <rect x="40" y="18" width="620" height="144" rx="10" fill="#fffefb" stroke="#8d8471" stroke-width="2"/>
+        <path d="M90 48 q120 40 210 42" stroke="#b7cdec" stroke-width="12" fill="none" stroke-linecap="round"/>
+        <path d="M90 132 q120 -40 210 -42" stroke="#b7cdec" stroke-width="12" fill="none" stroke-linecap="round"/>
+        <path d="M300 90 q90 0 190 0" stroke="#b7cdec" stroke-width="12" fill="none" stroke-linecap="round"/>
+        <path d="M90 48 q120 40 210 42" stroke="#1b4fa0" stroke-width="2.6" fill="none" stroke-linecap="round" class="alir"/>
+        <path d="M90 132 q120 -40 210 -42" stroke="#1b4fa0" stroke-width="2.6" fill="none" stroke-linecap="round" class="alir"/>
+        <path d="M300 58 q6 16 0 32 q-6 16 0 32" stroke="#b8342a" stroke-width="3" fill="none" class="denyut"/>
+        <text x="312" y="42" font-family="Segoe UI" font-size="12" font-weight="700" fill="#b8342a">weld line</text>
+        <text x="100" y="164" font-family="Segoe UI" font-size="11.5" fill="#77705f">dua front aliran bertemu</text>
+      </svg>
+      <figcaption>Dua aliran bertemu dan menyatu di satu garis. Garis itu selalu jadi titik terlemah part — karena itu posisinya ditentukan desain gate, bukan hanya setelan.</figcaption>
+    </figure>
+
+    <div class="grid2">
+      <div>
+        <h3 class="sec red">Penyebab</h3>
+        <ul class="kv">
+          <li><b>Banyak front aliran</b> → lelehan menempuh jalur berbeda lalu bertemu.</li>
+          <li><b>Aliran melewati penghalang</b> → lubang, insert, rib, boss.</li>
+          <li><b>Geometri part kompleks</b> → sudut tajam, bagian tebal, bentuk rumit.</li>
+          <li><b>Lokasi gate tidak tepat</b> → gate ditempatkan untuk pengisian, bukan untuk titik pertemuan.</li>
+          <li><b>Suhu leleh rendah</b> → front aliran tidak menyatu dengan baik.</li>
+          <li><b>Kecepatan injeksi rendah</b> → energi tidak cukup agar front menyatu.</li>
+          <li><b>Holding pressure rendah</b> → tekanan di titik pertemuan kurang, ikatan lemah.</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="sec blue">Bagaimana Terjadi</h3>
+        <ol class="steps">
+          <li>Plastik cair disuntikkan ke rongga mold.</li>
+          <li>Lelehan terbelah menjadi dua atau lebih front aliran karena geometri atau penghalang.</li>
+          <li>Front-front tersebut menempuh jalur berbeda.</li>
+          <li>Front bertemu kembali dan menyatu, membentuk weld line.</li>
+        </ol>
+        <h3 class="sec purple">Faktor yang Mempengaruhi</h3>
+        <ul class="star">
+          <li>Desain part (rib, boss, lubang, perubahan ketebalan)</li>
+          <li>Lokasi &amp; tipe gate</li>
+          <li>Suhu leleh</li>
+          <li>Kecepatan injeksi</li>
+          <li>Holding pressure &amp; waktu</li>
+          <li>Suhu mold</li>
+          <li>Jenis material</li>
+          <li>Panjang jalur aliran</li>
+          <li>Ventilasi</li>
+          <li>Aditif &amp; filler</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 class="sec amber">Efek</h3>
+    <ul class="tick">
+      <li>Garis terlihat pada permukaan (cacat tampilan).</li>
+      <li>Titik lemah pada part, menurunkan kekuatan.</li>
+      <li>Dapat menyebabkan kegagalan saat diberi beban atau benturan.</li>
+      <li>Dapat menimbulkan kebocoran pada aplikasi bertekanan.</li>
+      <li>Mempengaruhi mutu produk dan kepuasan pelanggan.</li>
+    </ul>
+
+    <h3 class="sec green">Solusi</h3>
+    <table class="tbl tight">
+      <thead class="blue"><tr><th style="width:26%">Masalah (Penyebab)</th><th style="width:36%">Solusi</th><th>Cara Membantu</th></tr></thead>
+      <tbody>
+        <tr><td>Banyak front aliran</td><td>Ubah lokasi gate</td><td>Mengurangi titik pertemuan aliran</td></tr>
+        <tr><td>Aliran melewati penghalang</td><td>Modifikasi desain part</td><td>Memperbaiki jalur aliran</td></tr>
+        <tr><td>Suhu leleh rendah</td><td>Naikkan suhu leleh</td><td>Penyatuan front aliran lebih baik</td></tr>
+        <tr><td>Kecepatan injeksi rendah</td><td>Naikkan kecepatan injeksi</td><td>Front bertemu lebih cepat &amp; menyatu baik</td></tr>
+        <tr><td>Holding pressure rendah</td><td>Naikkan holding pressure &amp; waktu</td><td>Memperbaiki ikatan di area weld</td></tr>
+        <tr><td>Gate tidak tepat</td><td>Gunakan multi gate atau fan gate</td><td>Aliran seimbang, weld line berkurang</td></tr>
+        <tr><td>Venting buruk</td><td>Sediakan venting yang baik</td><td>Udara keluar, aliran membaik</td></tr>
+      </tbody>
+    </table>
+
+    <div class="grid2">
+      <div>
+        <h3 class="sec">Pencegahan</h3>
+        <ul class="tick">
+          <li>Tempatkan gate dekat pusat aliran.</li>
+          <li>Gunakan sistem runner &amp; gate yang seimbang.</li>
+          <li>Jaga suhu leleh &amp; suhu mold optimal.</li>
+          <li>Gunakan kecepatan injeksi &amp; holding pressure yang tepat.</li>
+          <li>Hindari sudut tajam dan perubahan ketebalan mendadak.</li>
+          <li>Pastikan venting mold baik.</li>
+          <li>Gunakan material dengan sifat alir yang baik.</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="sec green">Contoh Nyata</h3>
+        <p style="margin:4px 0;color:var(--ink-2);font-size:13.5px">Sandaran kursi plastik memiliki desain berlubang di tengah; weld line muncul di kedua sisi lubang.</p>
+        <ul class="dash" style="font-size:13px">
+          <li><b>Penyebab:</b> front aliran terbelah di sekitar lubang lalu bertemu kembali.</li>
+          <li><b>Solusi:</b> ubah lokasi gate atau gunakan 2 gate agar aliran seimbang.</li>
+          <li><b>Hasil:</b> weld line berkurang dan kekuatan meningkat.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="quote"><b>Tanya:</b> Apa itu weld line, mengapa terjadi, dan bagaimana menguranginya?<br>
+      <b>Jawab:</b> Weld line adalah garis yang terbentuk ketika dua atau lebih front lelehan bertemu dan menyatu. Terjadi karena jalur aliran banyak, ada penghalang, atau kondisi proses kurang tepat. Dapat dikurangi dengan lokasi gate yang tepat, menaikkan suhu leleh, kecepatan injeksi, holding pressure, serta memperbaiki desain mold dan venting.</div>
+
+    <div class="remember"><span class="star">★</span> Desain baik + Gate tepat + Proses tepat = Part kuat tanpa weld line</div>
+  </section>
+
+  <!-- ================= 32 SINK MARK ================= -->
+  <section class="topic" id="t32">
+    <div class="topic-head">
+      <span class="badge">32</span>
+      <div><h2>Sink Mark</h2><p class="sub">Cekungan pada permukaan part</p></div>
+    </div>
+
+    <p class="lead"><b>Sink mark</b> adalah cacat permukaan berupa cekungan atau lekukan pada permukaan part. Terjadi ketika material bagian dalam menyusut saat pendinginan dan tidak ada cukup material yang dipadatkan untuk mengompensasi penyusutan tersebut. Tidak mempengaruhi fungsi part, tetapi merusak tampilan.</p>
+
+    <figure class="anim">
+      <svg viewBox="0 0 700 180" role="img" aria-label="Sink mark: penyusutan di bagian tebal">
+        <rect x="40" y="18" width="620" height="144" rx="10" fill="#fffefb" stroke="#8d8471" stroke-width="2"/>
+        <path d="M120 60 h200 q26 0 26 20 v30 h-226 z" fill="#f0ece0" stroke="#8d8471" stroke-width="2"/>
+        <path d="M346 60 h180 v50 h-180 z" fill="#e6e0cf" stroke="#8d8471" stroke-width="2"/>
+        <path d="M346 60 q40 10 90 10 q50 0 90 -10" fill="none" stroke="#b8342a" stroke-width="2.6"/>
+        <ellipse cx="436" cy="64" rx="26" ry="7" fill="#fffefb" stroke="#b8342a" stroke-width="2" class="denyut"/>
+        <path d="M436 30 v18" stroke="#1b4fa0" stroke-width="3" stroke-linecap="round" class="maju"/>
+        <path d="M430 36 l6 8 l6 -8" fill="none" stroke="#1b4fa0" stroke-width="3" stroke-linecap="round"/>
+        <text x="380" y="104" font-family="Segoe UI" font-size="11.5" fill="#77705f">bagian tebal</text>
+        <text x="404" y="46" font-family="Segoe UI" font-size="12" font-weight="700" fill="#b8342a">sink</text>
+        <text x="120" y="150" font-family="Segoe UI" font-size="11.5" fill="#77705f">dinding tipis</text>
+      </svg>
+      <figcaption>Material menyusut di bagian yang paling tebal, lalu permukaannya tertarik ke dalam. Menambah holding hanya menutupi gejalanya sampai batas tertentu.</figcaption>
+    </figure>
+
+    <div class="grid2">
+      <div>
+        <h3 class="sec red">Penyebab</h3>
+        <ul class="kv">
+          <li><b>Packing / holding pressure tidak cukup</b> → tekanan tidak cukup mengompensasi shrinkage.</li>
+          <li><b>Waktu holding kurang</b> → gate membeku sebelum material cukup terpadatkan.</li>
+          <li><b>Dinding terlalu tebal</b> → lebih banyak material, lebih lama mendingin, lebih banyak menyusut.</li>
+          <li><b>Suhu leleh tinggi</b> → penyusutan berlebihan saat pendinginan.</li>
+          <li><b>Suhu mold rendah</b> → permukaan cepat membeku, material dalam menyusut lebih banyak.</li>
+          <li><b>Area datar luas</b> → lebih mudah terlihat cekung.</li>
+          <li><b>Lokasi gate tidak tepat</b> → aliran tidak merata, packing tidak efektif.</li>
+          <li><b>Material dengan shrinkage tinggi</b> → cenderung lebih mudah sink.</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="sec blue">Bagaimana Terjadi</h3>
+        <ol class="steps">
+          <li>Plastik cair disuntikkan ke rongga mold.</li>
+          <li>Tekanan packing diberikan untuk mengompensasi shrinkage.</li>
+          <li>Gate membeku dan menghentikan aliran material.</li>
+          <li>Material di bagian dalam terus mendingin dan menyusut.</li>
+          <li>Penyusutan tidak terkompensasi dan muncul cekungan (sink mark) di permukaan.</li>
+        </ol>
+        <h3 class="sec purple">Faktor yang Mempengaruhi</h3>
+        <ul class="star">
+          <li>Ketebalan dinding (lebih tebal → lebih mudah sink)</li>
+          <li>Geometri part (rib, boss, area datar)</li>
+          <li>Jenis material (persentase shrinkage)</li>
+          <li>Kondisi proses (suhu, tekanan, waktu)</li>
+          <li>Ukuran &amp; lokasi gate</li>
+          <li>Waktu &amp; efisiensi pendinginan</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 class="sec amber">Efek</h3>
+    <ul class="tick">
+      <li>Tampilan / mutu permukaan buruk.</li>
+      <li>Produk ditolak pelanggan.</li>
+      <li>Tampilan jelek meskipun part kuat.</li>
+      <li>Dapat mengganggu kesesuaian perakitan (part kritis).</li>
+      <li>Biaya tambahan akibat rework / scrap.</li>
+    </ul>
+
+    <h3 class="sec green">Solusi</h3>
+    <table class="tbl tight">
+      <thead class="blue"><tr><th style="width:26%">Masalah (Penyebab)</th><th style="width:36%">Solusi</th><th>Cara Membantu</th></tr></thead>
+      <tbody>
+        <tr><td>Packing pressure kurang</td><td>Naikkan holding pressure</td><td>Mengompensasi lebih banyak shrinkage</td></tr>
+        <tr><td>Waktu holding pendek</td><td>Naikkan holding time</td><td>Lebih banyak material terpadatkan</td></tr>
+        <tr><td>Dinding tebal</td><td>Kurangi ketebalan dinding (seragam)</td><td>Material lebih sedikit, penyusutan lebih kecil</td></tr>
+        <tr><td>Suhu leleh tinggi</td><td>Turunkan suhu leleh</td><td>Mengurangi shrinkage</td></tr>
+        <tr><td>Suhu mold rendah</td><td>Naikkan suhu mold</td><td>Memperlambat pendinginan, mengurangi shrinkage</td></tr>
+        <tr><td>Area datar luas</td><td>Tambah rib / coring / ubah desain</td><td>Mengurangi ketebalan area datar</td></tr>
+        <tr><td>Lokasi gate tidak tepat</td><td>Perbaiki ukuran &amp; lokasi gate</td><td>Aliran &amp; packing lebih baik</td></tr>
+        <tr><td>Shrinkage material tinggi</td><td>Gunakan material low shrinkage</td><td>Material menyusut lebih sedikit</td></tr>
+      </tbody>
+    </table>
+
+    <div class="grid2">
+      <div>
+        <h3 class="sec">Pencegahan</h3>
+        <ul class="tick">
+          <li>Gunakan holding pressure &amp; waktu yang tepat.</li>
+          <li>Jaga ketebalan dinding seragam.</li>
+          <li>Gunakan ukuran &amp; lokasi gate yang tepat.</li>
+          <li>Optimalkan suhu mold dan suhu leleh.</li>
+          <li>Pastikan sistem pendinginan baik.</li>
+          <li>Gunakan material dengan shrinkage rendah.</li>
+          <li>Desain dengan rib / coring pada bagian tebal.</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="sec green">Contoh Nyata</h3>
+        <p style="margin:4px 0;color:var(--ink-2);font-size:13.5px">Tutup kotak plastik menunjukkan sink mark pada permukaan atas.</p>
+        <ul class="dash" style="font-size:13px">
+          <li><b>Penyebab:</b> dinding tebal dan holding pressure rendah.</li>
+          <li><b>Solusi:</b> holding pressure dinaikkan 20%, holding time dinaikkan 30%, suhu mold dioptimalkan.</li>
+          <li><b>Hasil:</b> sink mark berkurang dan mutu permukaan membaik.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="quote"><b>Tanya:</b> Apa itu sink mark dan bagaimana cara mengatasinya?<br>
+      <b>Jawab:</b> Sink mark adalah cekungan pada permukaan part akibat penyusutan material di bagian dalam saat pendinginan, ketika material yang dipadatkan tidak cukup. Solusinya: naikkan holding pressure dan holding time, seragamkan ketebalan dinding, optimalkan suhu leleh dan suhu mold, perbaiki gate, dan gunakan material dengan shrinkage rendah.</div>
+
+    <div class="remember"><span class="star">★</span> Material tepat + Proses tepat + Desain tepat = Part sempurna</div>
+  </section>
+
+  <!-- ================= 33 AIR TRAP ================= -->
+  <section class="topic" id="t33">
+    <div class="topic-head">
+      <span class="badge">33</span>
+      <div><h2>Air Trap</h2><p class="sub">Udara terperangkap di dalam rongga mold</p></div>
+    </div>
+
+    <p class="lead"><b>Air trap</b> (disebut juga <i>air pocket</i>) adalah cacat yang disebabkan udara atau gas terperangkap di dalam rongga mold selama pengisian. Udara yang terperangkap terkompresi dan menghalangi pengisian yang sempurna, meninggalkan rongga (void) atau bekas gosong. Cacat ini mempengaruhi tampilan sekaligus kekuatan part.</p>
+
+    <figure class="anim">
+      <svg viewBox="0 0 700 180" role="img" aria-label="Air trap: udara terkurung di sudut tertutup">
+        <rect x="40" y="18" width="620" height="144" rx="10" fill="#fffefb" stroke="#8d8471" stroke-width="2"/>
+        <path d="M110 46 h150 v40 h140 v54 h-290 z" fill="#f0ece0" stroke="#8d8471" stroke-width="2"/>
+        <circle cx="404" cy="132" r="13" fill="#eaf1fb" stroke="#1b4fa0" stroke-width="2" class="denyut"/>
+        <circle cx="428" cy="126" r="8" fill="#eaf1fb" stroke="#1b4fa0" stroke-width="2" class="denyut"/>
+        <path d="M300 100 q40 -20 80 0" fill="none" stroke="#1b4fa0" stroke-width="2" stroke-dasharray="6 6" class="alir"/>
+        <text x="360" y="94" font-family="Segoe UI" font-size="12" font-weight="700" fill="#1b4fa0">udara terkurung</text>
+        <text x="110" y="164" font-family="Segoe UI" font-size="11.5" fill="#77705f">sudut tertutup tanpa vent</text>
+      </svg>
+      <figcaption>Di sudut yang tidak punya jalan keluar, udara terkurung. Bila terkompresi cukup kuat, ia berubah menjadi gosong — dan gejalanya mirip burn mark.</figcaption>
+    </figure>
+
+    <div class="grid2">
+      <div>
+        <h3 class="sec red">Penyebab</h3>
+        <ul class="kv">
+          <li><b>Venting tidak tepat</b> → udara tidak dapat keluar dari cavity.</li>
+          <li><b>Geometri part kompleks</b> → rib dalam, boss, kantong membentuk area perangkap.</li>
+          <li><b>Kecepatan injeksi tinggi</b> → udara terkompresi dan terperangkap.</li>
+          <li><b>Lokasi gate tidak tepat</b> → aliran bertemu dan memerangkap udara di sudut.</li>
+          <li><b>Suhu mold rendah</b> → lelehan membeku lebih awal dan memerangkap udara.</li>
+          <li><b>Material terkontaminasi</b> → gas mudah menguap dilepaskan saat pengisian.</li>
+          <li><b>Back pressure berlebihan</b> → lebih banyak udara ikut masuk ke lelehan.</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="sec blue">Bagaimana Terjadi</h3>
+        <ol class="steps">
+          <li>Plastik cair disuntikkan ke rongga mold.</li>
+          <li>Saat lelehan mengalir, udara di dalam cavity tidak punya jalur keluar.</li>
+          <li>Udara terkompresi oleh front lelehan yang maju.</li>
+          <li>Udara terperangkap tetap di cavity dan membentuk cacat (air pocket atau burn mark).</li>
+        </ol>
+        <h3 class="sec purple">Faktor yang Mempengaruhi</h3>
+        <ul class="star">
+          <li>Desain part (sudut, cavity dalam, rib, boss)</li>
+          <li>Ukuran &amp; lokasi gate</li>
+          <li>Sistem venting</li>
+          <li>Kecepatan injeksi</li>
+          <li>Suhu mold</li>
+          <li>Suhu leleh</li>
+          <li>Back pressure</li>
+          <li>Jenis material</li>
+          <li>Ketebalan dinding</li>
+          <li>Aditif &amp; kandungan kelembapan</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 class="sec amber">Efek</h3>
+    <ul class="tick">
+      <li>Cacat tampilan (burn mark / bintik gelap).</li>
+      <li>Titik lemah pada part.</li>
+      <li>Void menurunkan kekuatan dan daya tahan.</li>
+      <li>Dapat menyebabkan short shot.</li>
+      <li>Meningkatkan reject dan biaya.</li>
+    </ul>
+
+    <h3 class="sec green">Solusi</h3>
+    <table class="tbl tight">
+      <thead class="blue"><tr><th style="width:26%">Masalah (Penyebab)</th><th style="width:36%">Solusi</th><th>Cara Membantu</th></tr></thead>
+      <tbody>
+        <tr><td>Venting tidak tepat</td><td>Sediakan vent yang tepat di area pengisian terakhir</td><td>Udara dapat keluar dari cavity</td></tr>
+        <tr><td>Geometri part kompleks</td><td>Modifikasi desain, tambah radius / draft</td><td>Aliran membaik &amp; area perangkap berkurang</td></tr>
+        <tr><td>Kecepatan injeksi tinggi</td><td>Turunkan kecepatan injeksi</td><td>Mencegah udara terperangkap</td></tr>
+        <tr><td>Lokasi gate tidak tepat</td><td>Ubah lokasi gate atau perbesar gate</td><td>Aliran seimbang, udara bisa keluar</td></tr>
+        <tr><td>Suhu mold rendah</td><td>Naikkan suhu mold</td><td>Lelehan lebih lama cair, udara bisa keluar</td></tr>
+        <tr><td>Material terkontaminasi / lembap</td><td>Gunakan material kering &amp; virgin</td><td>Mencegah pelepasan gas</td></tr>
+        <tr><td>Back pressure berlebihan</td><td>Turunkan back pressure</td><td>Mengurangi udara masuk ke lelehan</td></tr>
+      </tbody>
+    </table>
+
+    <div class="grid2">
+      <div>
+        <h3 class="sec">Pencegahan</h3>
+        <ul class="tick">
+          <li>Sediakan venting yang cukup dan tepat.</li>
+          <li>Gunakan kecepatan injeksi optimal.</li>
+          <li>Jaga suhu leleh &amp; suhu mold yang tepat.</li>
+          <li>Rancang jalur aliran yang seimbang.</li>
+          <li>Gunakan ukuran &amp; lokasi gate yang tepat.</li>
+          <li>Jaga material kering dan bersih.</li>
+          <li>Hindari sudut tajam dan perubahan ketebalan mendadak.</li>
+          <li>Jaga back pressure optimal.</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="sec green">Contoh Nyata</h3>
+        <p style="margin:4px 0;color:var(--ink-2);font-size:13.5px">Body charger ponsel menunjukkan burn mark di area rib.</p>
+        <ul class="dash" style="font-size:13px">
+          <li><b>Penyebab:</b> udara terperangkap di sudut rib karena venting kurang dan kecepatan injeksi tinggi.</li>
+          <li><b>Solusi:</b> tambah vent di ujung rib dan turunkan kecepatan injeksi 15%.</li>
+          <li><b>Hasil:</b> air trap hilang dan burn mark tidak lagi muncul.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="quote"><b>Tanya:</b> Apa itu air trap, apa penyebabnya, dan bagaimana mencegahnya?<br>
+      <b>Jawab:</b> Air trap adalah cacat akibat udara terperangkap di dalam cavity saat pengisian. Penyebabnya venting kurang, geometri kompleks, kecepatan injeksi tinggi, suhu mold rendah, lokasi gate tidak tepat, dan sejenisnya. Pencegahannya: venting tepat, parameter proses optimal, aliran seimbang, dan desain mold yang baik.</div>
+
+    <div class="remember"><span class="star">★</span> Venting baik + Gate tepat + Proses optimal = Part sempurna</div>
+  </section>
+
+  <!-- ================= 34 SILVER STREAK ================= -->
+  <section class="topic" id="t34">
+    <div class="topic-head">
+      <span class="badge">34</span>
+      <div><h2>Silver Streak</h2><p class="sub">Garis keperakan pada permukaan part</p></div>
+    </div>
+
+    <p class="lead"><b>Silver streak</b> (disebut juga <i>flow mark</i>) adalah garis atau goresan keperakan-abu mengkilap pada permukaan part. Terjadi karena variasi aliran atau orientasi material selama pengisian. Ini cacat tampilan dan tidak mempengaruhi fungsi, tetapi menurunkan mutu part.</p>
+
+    <figure class="anim">
+      <svg viewBox="0 0 700 180" role="img" aria-label="Silver streak: jejak uap air searah aliran">
+        <rect x="40" y="18" width="620" height="144" rx="10" fill="#fffefb" stroke="#8d8471" stroke-width="2"/>
+        <path d="M120 40 h440 q20 0 20 20 v60 q0 20 -20 20 h-440 z" fill="#f4f1e6" stroke="#8d8471" stroke-width="2"/>
+        <g stroke="#9aa7b5" stroke-width="2.4" fill="none" class="alir">
+          <path d="M150 66 h300"/><path d="M150 84 h380"/><path d="M150 102 h340"/><path d="M150 120 h280"/>
+        </g>
+        <circle cx="126" cy="52" r="6" fill="#cfd8e6" stroke="#1b4fa0" stroke-width="1.6" class="denyut"/>
+        <circle cx="140" cy="44" r="4" fill="#cfd8e6" stroke="#1b4fa0" stroke-width="1.6" class="denyut"/>
+        <text x="150" y="160" font-family="Segoe UI" font-size="11.5" fill="#77705f">garis keperakan searah aliran</text>
+        <text x="112" y="40" font-family="Segoe UI" font-size="11.5" font-weight="700" fill="#1b4fa0">uap air</text>
+      </svg>
+      <figcaption>Uap air ikut terbawa bersama lelehan dan meninggalkan jejak garis. Sumbernya hampir selalu material yang belum cukup kering — bukan suhu yang kurang tinggi.</figcaption>
+    </figure>
+
+    <div class="grid2">
+      <div>
+        <h3 class="sec red">Penyebab</h3>
+        <ul class="kv">
+          <li><b>Kecepatan injeksi tinggi</b> → aliran turbulen menciptakan orientasi pada lelehan.</li>
+          <li><b>Suhu leleh tinggi</b> → lelehan terlalu cair dan alirannya tidak merata.</li>
+          <li><b>Suhu mold rendah</b> → pemadatan cepat menyebabkan aliran tidak merata.</li>
+          <li><b>Desain gate tidak tepat</b> → aliran melewati jalur sempit atau gate terlalu kecil.</li>
+          <li><b>Variasi ketebalan dinding</b> → pendinginan dan aliran tidak seragam.</li>
+          <li><b>Material terkontaminasi / regrind</b> → partikel asing atau kelembapan mempengaruhi aliran.</li>
+          <li><b>Back pressure berlebihan</b> → udara terperangkap atau degradasi lelehan menimbulkan flow mark.</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="sec blue">Bagaimana Terjadi</h3>
+        <ol class="steps">
+          <li>Plastik cair disuntikkan ke rongga mold.</li>
+          <li>Karena kecepatan tinggi, suhu tinggi, atau aliran yang tidak tepat, lelehan mengalir tidak merata / turbulen.</li>
+          <li>Molekul terorientasi mengikuti arah aliran.</li>
+          <li>Saat cahaya memantul dari permukaan yang terorientasi, garis keperakan terlihat.</li>
+        </ol>
+        <h3 class="sec purple">Faktor yang Mempengaruhi</h3>
+        <ul class="star">
+          <li>Kecepatan injeksi</li>
+          <li>Suhu leleh</li>
+          <li>Suhu mold</li>
+          <li>Ukuran &amp; lokasi gate</li>
+          <li>Ketebalan dinding</li>
+          <li>Jenis material</li>
+          <li>Back pressure</li>
+          <li>Kelembapan material</li>
+          <li>Aditif &amp; filler</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 class="sec amber">Efek</h3>
+    <ul class="tick">
+      <li>Tampilan / estetika buruk.</li>
+      <li>Menunjukkan aliran yang tidak seimbang di mold.</li>
+      <li>Dapat menunjukkan pengendalian proses yang kurang baik.</li>
+      <li>Ketidakpuasan pelanggan.</li>
+      <li>Dapat menurunkan nilai produk di pasar.</li>
+    </ul>
+
+    <h3 class="sec green">Solusi</h3>
+    <table class="tbl tight">
+      <thead class="blue"><tr><th style="width:26%">Masalah (Penyebab)</th><th style="width:36%">Solusi</th><th>Cara Membantu</th></tr></thead>
+      <tbody>
+        <tr><td>Kecepatan injeksi tinggi</td><td>Turunkan kecepatan injeksi</td><td>Aliran halus dan merata</td></tr>
+        <tr><td>Suhu leleh tinggi</td><td>Optimalkan suhu leleh</td><td>Mengurangi turbulensi aliran</td></tr>
+        <tr><td>Suhu mold rendah</td><td>Naikkan suhu mold</td><td>Memperbaiki aliran</td></tr>
+        <tr><td>Desain gate tidak tepat</td><td>Perbesar gate &amp; perbaiki lokasinya</td><td>Aliran seimbang</td></tr>
+        <tr><td>Variasi ketebalan dinding</td><td>Seragamkan ketebalan dinding</td><td>Pendinginan &amp; aliran lebih seragam</td></tr>
+        <tr><td>Material terkontaminasi / regrind</td><td>Gunakan material virgin &amp; kering</td><td>Aliran lelehan lebih halus</td></tr>
+        <tr><td>Back pressure berlebihan</td><td>Optimalkan back pressure</td><td>Mengurangi degradasi &amp; udara</td></tr>
+      </tbody>
+    </table>
+
+    <div class="grid2">
+      <div>
+        <h3 class="sec">Pencegahan</h3>
+        <ul class="tick">
+          <li>Gunakan kecepatan injeksi optimal.</li>
+          <li>Jaga suhu leleh &amp; suhu mold yang tepat.</li>
+          <li>Rancang ukuran &amp; lokasi gate yang tepat.</li>
+          <li>Jaga ketebalan dinding seragam.</li>
+          <li>Gunakan material virgin bermutu.</li>
+          <li>Jaga material tetap kering sebelum molding.</li>
+          <li>Optimalkan back pressure.</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="sec green">Contoh Nyata</h3>
+        <p style="margin:4px 0;color:var(--ink-2);font-size:13.5px">Panel interior otomotif menunjukkan silver streak.</p>
+        <ul class="dash" style="font-size:13px">
+          <li><b>Penyebab:</b> kecepatan injeksi tinggi dan suhu mold rendah.</li>
+          <li><b>Solusi:</b> kecepatan injeksi diturunkan 20% dan suhu mold dinaikkan 10 °C.</li>
+          <li><b>Hasil:</b> silver streak hilang dan mutu permukaan membaik.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="quote"><b>Tanya:</b> Apa itu silver streak, apa penyebabnya, dan bagaimana mencegahnya?<br>
+      <b>Jawab:</b> Silver streak adalah garis keperakan pada permukaan part akibat variasi aliran atau orientasi lelehan. Penyebabnya kecepatan injeksi tinggi, suhu leleh tinggi, suhu mold rendah, desain gate kurang tepat, variasi ketebalan dinding, dan material terkontaminasi. Pencegahannya: optimasi parameter proses, desain gate tepat, ketebalan seragam, dan material bermutu.</div>
+
+    <div class="remember"><span class="star">★</span> Material tepat + Proses tepat + Desain mold tepat = Part sempurna</div>
+  </section>
+
+  <!-- ================= 35 WARPAGE ================= -->
+  <section class="topic" id="t35">
+    <div class="topic-head">
+      <span class="badge">35</span>
+      <div><h2>Warpage</h2><p class="sub">Part melengkung atau berubah bentuk setelah ejeksi</p></div>
+    </div>
+
+    <p class="lead"><b>Warpage</b> adalah cacat ketika part yang dicetak mengalami distorsi atau melengkung dari bentuk aslinya setelah ejeksi. Terjadi karena penyusutan yang tidak merata dan tegangan internal yang tidak seimbang selama pendinginan. Cacat ini mempengaruhi ketelitian dimensi, tampilan, dan kesesuaian part.</p>
+
+    <figure class="anim">
+      <svg viewBox="0 0 700 180" role="img" aria-label="Warpage: part melengkung setelah dingin">
+        <rect x="40" y="18" width="620" height="144" rx="10" fill="#fffefb" stroke="#8d8471" stroke-width="2"/>
+        <line x1="120" y1="96" x2="580" y2="96" stroke="#c9c0a8" stroke-width="2" stroke-dasharray="7 6"/>
+        <path d="M120 96 q230 -44 460 0" fill="none" stroke="#b8342a" stroke-width="10" stroke-linecap="round" opacity=".25"/>
+        <path d="M120 96 q230 -44 460 0" fill="none" stroke="#b8342a" stroke-width="3" stroke-linecap="round"/>
+        <path d="M350 74 v-20" stroke="#1b4fa0" stroke-width="2.6" stroke-linecap="round"/>
+        <text x="356" y="60" font-family="Segoe UI" font-size="12" font-weight="700" fill="#1b4fa0">melengkung</text>
+        <text x="120" y="132" font-family="Segoe UI" font-size="11.5" fill="#77705f">bentuk seharusnya (garis putus-putus)</text>
+      </svg>
+      <figcaption>Part keluar dari mold dalam keadaan lurus, lalu melengkung setelah dingin. Penyebabnya perbedaan pendinginan antar sisi — bukan masalah ejektor.</figcaption>
+    </figure>
+
+    <div class="grid2">
+      <div>
+        <h3 class="sec red">Penyebab</h3>
+        <ul class="kv">
+          <li><b>Pendinginan tidak merata</b> → bagian tebal mendingin lebih lambat dari bagian tipis.</li>
+          <li><b>Ketebalan dinding tidak seragam</b> → laju penyusutan berbeda.</li>
+          <li><b>Desain part tidak tepat</b> → sudut tajam, rib, boss, bagian tipis.</li>
+          <li><b>Lokasi gate tidak tepat</b> → aliran dan tekanan packing tidak seimbang.</li>
+          <li><b>Tegangan sisa tinggi</b> → tegangan terkunci akibat pendinginan tidak merata.</li>
+          <li><b>Suhu leleh tinggi</b> → penyusutan berlebihan.</li>
+          <li><b>Kelembapan dalam material</b> → degradasi dan aliran buruk yang menimbulkan tegangan.</li>
+          <li><b>Parameter proses tidak tepat</b> → kecepatan injeksi, back pressure, dan lain-lain.</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="sec blue">Bagaimana Terjadi</h3>
+        <ol class="steps">
+          <li>Plastik cair mengisi rongga mold.</li>
+          <li>Part mulai mendingin dari permukaan mold.</li>
+          <li>Pendinginan tidak merata menyebabkan penyusutan berbeda di berbagai area.</li>
+          <li>Tegangan internal terbentuk dan part melengkung setelah ejeksi.</li>
+        </ol>
+        <h3 class="sec purple">Faktor yang Mempengaruhi</h3>
+        <ul class="star">
+          <li>Desain part (rib, boss, variasi ketebalan)</li>
+          <li>Ketebalan dinding</li>
+          <li>Waktu &amp; laju pendinginan</li>
+          <li>Ukuran &amp; lokasi gate</li>
+          <li>Suhu leleh</li>
+          <li>Suhu mold</li>
+          <li>Kecepatan injeksi</li>
+          <li>Tekanan &amp; waktu packing</li>
+          <li>Jenis material</li>
+          <li>Aditif &amp; kandungan filler</li>
+          <li>Desain mold &amp; venting</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 class="sec amber">Efek</h3>
+    <ul class="tick">
+      <li>Dimensi tidak akurat dan kesesuaian part buruk.</li>
+      <li>Timbul celah saat perakitan.</li>
+      <li>Kontak permukaan buruk.</li>
+      <li>Reject dan rework meningkat.</li>
+      <li>Mempengaruhi performa dan keandalan produk.</li>
+    </ul>
+
+    <h3 class="sec green">Solusi</h3>
+    <table class="tbl tight">
+      <thead class="blue"><tr><th style="width:26%">Masalah (Penyebab)</th><th style="width:36%">Solusi</th><th>Cara Membantu</th></tr></thead>
+      <tbody>
+        <tr><td>Pendinginan tidak merata</td><td>Pastikan pendinginan merata</td><td>Mengurangi perbedaan penyusutan</td></tr>
+        <tr><td>Ketebalan dinding tidak seragam</td><td>Seragamkan ketebalan dinding</td><td>Pendinginan &amp; penyusutan lebih merata</td></tr>
+        <tr><td>Desain part tidak tepat</td><td>Tambah fillet, hindari sudut tajam, gunakan rib dengan benar</td><td>Mengurangi konsentrasi tegangan</td></tr>
+        <tr><td>Lokasi gate tidak tepat</td><td>Optimalkan lokasi gate</td><td>Aliran &amp; packing seimbang</td></tr>
+        <tr><td>Suhu leleh tinggi</td><td>Turunkan suhu leleh</td><td>Mengurangi penyusutan dan tegangan</td></tr>
+        <tr><td>Kecepatan injeksi tinggi</td><td>Turunkan kecepatan injeksi</td><td>Aliran &amp; packing lebih halus</td></tr>
+        <tr><td>Packing pressure tinggi</td><td>Optimalkan packing pressure &amp; waktu</td><td>Packing tepat tanpa tegangan</td></tr>
+        <tr><td>Suhu mold tinggi</td><td>Turunkan suhu mold</td><td>Memperbaiki laju pendinginan</td></tr>
+        <tr><td>Kelembapan material</td><td>Keringkan material dengan benar</td><td>Mencegah defect dan tegangan</td></tr>
+      </tbody>
+    </table>
+
+    <div class="grid2">
+      <div>
+        <h3 class="sec">Pencegahan</h3>
+        <ul class="tick">
+          <li>Rancang part dengan ketebalan dinding seragam.</li>
+          <li>Gunakan rib yang tepat dan tambahkan fillet.</li>
+          <li>Optimalkan ukuran &amp; lokasi gate.</li>
+          <li>Pastikan pendinginan seimbang dan merata.</li>
+          <li>Jaga suhu leleh &amp; suhu mold yang tepat.</li>
+          <li>Gunakan kecepatan &amp; tekanan injeksi yang sesuai.</li>
+          <li>Keringkan material sebelum molding.</li>
+          <li>Gunakan bahan baku bermutu.</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="sec green">Contoh Nyata</h3>
+        <p style="margin:4px 0;color:var(--ink-2);font-size:13.5px">Cover persegi tipis melengkung setelah ejeksi.</p>
+        <ul class="dash" style="font-size:13px">
+          <li><b>Penyebab:</b> pendinginan tidak merata akibat ketebalan dinding tidak seragam dan lokasi gate kurang tepat.</li>
+          <li><b>Solusi:</b> ketebalan dinding diseragamkan, lokasi gate diubah, pendinginan dioptimalkan, suhu leleh diturunkan.</li>
+          <li><b>Hasil:</b> warpage berkurang dan stabilitas dimensi membaik.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="quote"><b>Tanya:</b> Apa itu warpage, apa penyebabnya, dan bagaimana mencegahnya?<br>
+      <b>Jawab:</b> Warpage adalah distorsi atau lengkungnya part dari bentuk aslinya. Penyebabnya pendinginan tidak merata, ketebalan dinding tidak seragam, desain part kurang tepat, lokasi gate salah, suhu leleh tinggi, parameter proses tidak tepat, dan kelembapan material. Pencegahannya: desain part tepat, pendinginan merata, parameter proses optimal, lokasi gate tepat, dan material kering.</div>
+
+    <div class="remember"><span class="star">★</span> Desain seragam + Aliran seimbang + Pendinginan tepat + Proses optimal = Tanpa warpage</div>
+  </section>
+
+  <!-- ================= 36 JETTING ================= -->
+  <section class="topic" id="t36">
+    <div class="topic-head">
+      <span class="badge">36</span>
+      <div><h2>Jetting</h2><p class="sub">Semburan lelehan yang membentuk garis bergelombang</p></div>
+    </div>
+
+    <p class="lead"><b>Jetting</b> adalah cacat ketika plastik cair berkecepatan tinggi pecah menjadi aliran-aliran kecil (jet) saat masuk ke rongga mold. Jet ini menghantam permukaan mold dan menimbulkan garis bergelombang, riak, atau bekas seperti ular. Umumnya cacat tampilan, tetapi pada kasus berat dapat mempengaruhi mutu part.</p>
+
+    <figure class="anim">
+      <svg viewBox="0 0 700 180" role="img" aria-label="Jetting: semburan lelehan dari gate">
+        <rect x="40" y="18" width="620" height="144" rx="10" fill="#fffefb" stroke="#8d8471" stroke-width="2"/>
+        <rect x="70" y="76" width="40" height="28" rx="4" fill="#e3b7ae" stroke="#8d8471" stroke-width="2"/>
+        <path d="M110 90 q40 0 50 -34 q8 -26 34 -10 q22 14 8 40 q-12 22 12 32 q30 12 60 -6 q30 -18 60 4 q30 22 66 6" fill="none" stroke="#b8342a" stroke-width="8" stroke-linecap="round" opacity=".25"/>
+        <path d="M110 90 q40 0 50 -34 q8 -26 34 -10 q22 14 8 40 q-12 22 12 32 q30 12 60 -6 q30 -18 60 4 q30 22 66 6" fill="none" stroke="#b8342a" stroke-width="2.6" stroke-linecap="round" class="alir"/>
+        <text x="76" y="132" font-family="Segoe UI" font-size="11.5" fill="#77705f">gate</text>
+        <text x="300" y="44" font-family="Segoe UI" font-size="12" font-weight="700" fill="#b8342a">jetting</text>
+        <text x="300" y="150" font-family="Segoe UI" font-size="11.5" fill="#77705f">lelehan menyemprot lurus sebelum menyebar</text>
+      </svg>
+      <figcaption>Lelehan keluar dari gate sebagai semburan lurus, membeku di tengah jalan, lalu aliran berikutnya menabraknya dan membentuk gelombang. Kecepatan awal terlalu tinggi, atau gate terlalu kecil.</figcaption>
+    </figure>
+
+    <div class="grid2">
+      <div>
+        <h3 class="sec red">Penyebab</h3>
+        <ul class="kv">
+          <li><b>Kecepatan injeksi sangat tinggi</b> → lelehan pecah dan membentuk jet.</li>
+          <li><b>Suhu leleh rendah</b> → lelehan kurang cair dan pecah menjadi aliran.</li>
+          <li><b>Gate terlalu kecil</b> → kecepatan tinggi melalui gate kecil menimbulkan jetting.</li>
+          <li><b>Dinding tipis / sudut tajam</b> → aliran terpisah dan membentuk jet.</li>
+          <li><b>Panjang aliran besar</b> → gesekan dan kecepatan tinggi membuat lelehan pecah.</li>
+          <li><b>Lokasi gate tidak tepat</b> → jalur aliran tidak seimbang menaikkan kecenderungan jetting.</li>
+          <li><b>Material dingin / kelembapan</b> → aliran buruk, lelehan terhenti, dan timbul bekas permukaan.</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="sec blue">Bagaimana Terjadi</h3>
+        <ol class="steps">
+          <li>Plastik cair disuntikkan melalui gate.</li>
+          <li>Jika kecepatan injeksi terlalu tinggi, front lelehan bergerak sangat cepat.</li>
+          <li>Lelehan pecah menjadi banyak aliran kecil (jet) akibat turbulensi.</li>
+          <li>Jet menghantam dinding mold dan memadat di permukaan.</li>
+          <li>Setelah ejeksi, bekas jetting terlihat pada part.</li>
+        </ol>
+        <h3 class="sec purple">Faktor yang Mempengaruhi</h3>
+        <ul class="star">
+          <li>Kecepatan injeksi</li>
+          <li>Suhu leleh</li>
+          <li>Suhu mold</li>
+          <li>Ukuran &amp; tipe gate</li>
+          <li>Lokasi gate</li>
+          <li>Panjang aliran</li>
+          <li>Ketebalan dinding</li>
+          <li>Jenis material</li>
+          <li>Ventilasi</li>
+          <li>Aditif &amp; filler</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 class="sec amber">Efek</h3>
+    <ul class="tick">
+      <li>Tampilan permukaan buruk (garis bergelombang / riak).</li>
+      <li>Bekas seperti ular atau flow mark terlihat jelas.</li>
+      <li>Dapat menimbulkan titik lemah.</li>
+      <li>Memerlukan rework atau reject.</li>
+      <li>Mempengaruhi mutu produk dan kepuasan pelanggan.</li>
+    </ul>
+
+    <h3 class="sec green">Solusi</h3>
+    <table class="tbl tight">
+      <thead class="blue"><tr><th style="width:26%">Masalah (Penyebab)</th><th style="width:36%">Solusi</th><th>Cara Membantu</th></tr></thead>
+      <tbody>
+        <tr><td>Kecepatan injeksi sangat tinggi</td><td>Turunkan kecepatan injeksi</td><td>Lelehan mengalir halus, turbulensi berkurang</td></tr>
+        <tr><td>Suhu leleh rendah</td><td>Naikkan suhu leleh</td><td>Lelehan lebih cair, jetting berkurang</td></tr>
+        <tr><td>Gate terlalu kecil</td><td>Perbesar gate</td><td>Kecepatan lebih rendah, aliran lebih halus</td></tr>
+        <tr><td>Dinding tipis / sudut tajam</td><td>Naikkan ketebalan dinding, tambahkan radius</td><td>Jalur aliran halus, turbulensi berkurang</td></tr>
+        <tr><td>Panjang aliran besar</td><td>Gunakan multi gate atau pindahkan gate</td><td>Mengurangi panjang aliran &amp; kecepatan</td></tr>
+        <tr><td>Lokasi gate tidak tepat</td><td>Optimalkan lokasi gate</td><td>Aliran seimbang, jet berkurang</td></tr>
+        <tr><td>Kelembapan material</td><td>Pengeringan material yang benar</td><td>Aliran dan mutu permukaan lebih baik</td></tr>
+      </tbody>
+    </table>
+
+    <div class="grid2">
+      <div>
+        <h3 class="sec">Pencegahan</h3>
+        <ul class="tick">
+          <li>Gunakan kecepatan injeksi optimal.</li>
+          <li>Jaga suhu leleh &amp; suhu mold yang tepat.</li>
+          <li>Gunakan ukuran gate yang memadai dan lokasi yang tepat.</li>
+          <li>Hindari sudut tajam, gunakan radius.</li>
+          <li>Jaga ketebalan dinding seragam.</li>
+          <li>Pastikan venting baik.</li>
+          <li>Gunakan material bermutu dan kering.</li>
+          <li>Optimalkan parameter proses.</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="sec green">Contoh Nyata</h3>
+        <p style="margin:4px 0;color:var(--ink-2);font-size:13.5px">Cover charger ponsel menunjukkan garis bergelombang pada permukaan.</p>
+        <ul class="dash" style="font-size:13px">
+          <li><b>Penyebab:</b> kecepatan injeksi sangat tinggi dan gate terlalu kecil.</li>
+          <li><b>Solusi:</b> kecepatan injeksi diturunkan 25%, gate diperbesar, suhu leleh dinaikkan 10 °C.</li>
+          <li><b>Hasil:</b> bekas jetting hilang dan mutu permukaan membaik.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="quote"><b>Tanya:</b> Apa itu jetting, apa penyebabnya, dan bagaimana menguranginya?<br>
+      <b>Jawab:</b> Jetting adalah cacat ketika lelehan berkecepatan tinggi pecah menjadi aliran kecil saat masuk cavity dan menghantam dinding mold, menimbulkan garis bergelombang atau bekas seperti ular. Penyebabnya kecepatan injeksi tinggi, suhu leleh rendah, gate kecil, dinding tipis, panjang aliran besar, dan lokasi gate kurang tepat. Solusinya: optimasi kecepatan injeksi, naikkan suhu leleh, perbesar gate, seragamkan ketebalan dinding, perbaiki venting, dan keringkan material.</div>
+
+    <div class="remember"><span class="star">★</span> Kecepatan tepat + Suhu tepat + Gate tepat + Desain baik = Tanpa jetting</div>
+  </section>
+
+  <nav class="pager">
+    <a href="04-Perhitungan-dan-Optimasi.html"><span class="dir">Sebelumnya</span>Grup 04 — Perhitungan &amp; Optimasi</a>
+    <a href="06-Process-Window-Scientific-Molding.html" style="text-align:right"><span class="dir">Berikutnya</span>Grup 06 — Process Window</a>
+  </nav>
+
+</main>
+</body>
+</html>

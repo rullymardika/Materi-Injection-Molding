@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grup 06 — Process Window &amp; Scientific Molding | Catatan Injection Molding</title>
+<link rel="stylesheet" href="assets/fonts/kalam.css">
+<link rel="stylesheet" href="assets/catatan.css">
+</head>
+<body>
+
+<nav class="topbar">
+  <span class="brand">Catatan Teknisi</span>
+  <span class="sp"></span>
+  <a href="index.html">Indeks</a>
+  <a href="01-Dasar-dan-Siklus-Proses.html">01 Dasar</a>
+  <a href="02-Komponen-Mesin.html">02 Komponen</a>
+  <a href="03-Parameter-Proses.html">03 Parameter</a>
+  <a href="04-Perhitungan-dan-Optimasi.html">04 Hitung</a>
+  <a href="05-Defect-Cacat-Produk.html">05 Defect</a>
+  <a href="06-Process-Window-Scientific-Molding.html" class="on">06 Window</a>
+  <a href="07-Kualifikasi-Mesin-Mold.html">07 Kualifikasi</a>
+  <a href="08-Decoupled-Molding.html">08 Decoupled</a>
+  <a href="09-Panduan-Pemula.html">09 Pemula</a>
+  <a href="10-Glosarium-Istilah.html">10 Istilah</a>
+  <a href="11-Lembar-Kerja-dan-Latihan.html">11 Lembar Kerja</a>
+</nav>
+
+<main class="page">
+
+  <header class="hero">
+    <span class="kicker">Grup 06 · 1 Topik</span>
+    <h1>Process Window &amp; <span class="hl">Scientific Molding</span></h1>
+    <p class="sub">Penutup dari seluruh rangkaian. Setelah semua parameter dipahami, pertanyaan terakhirnya: berapa batas aman proses ini? Process window menjawabnya, dan scientific molding adalah cara menetapkannya berdasarkan data — bukan perkiraan.</p>
+    <div class="meta">Topik 37</div>
+  </header>
+
+  <section class="topic" id="t37">
+    <div class="topic-head">
+      <span class="badge">37</span>
+      <div><h2>Process Window &amp; Scientific Molding</h2><p class="sub">Batas aman proses dan cara bekerja berbasis data</p></div>
+    </div>
+
+    <div class="grid2u">
+      <div>
+        <h3 class="sec blue">Apa Itu Process Window</h3>
+        <p style="margin:6px 0;color:var(--ink-2)"><b>Process window</b> adalah rentang parameter proses di mana mesin dapat berjalan dan tetap menghasilkan part bermutu secara konsisten.</p>
+
+    <figure class="anim">
+      <svg viewBox="0 0 700 200" role="img" aria-label="Deret short shot: rongga terisi bertahap sampai penuh">
+        <rect x="1" y="1" width="698" height="198" rx="8" fill="#fffefb" stroke="#8d8471" stroke-width="1.6"/>
+        <text x="26" y="26" font-family="Segoe UI" font-size="9" letter-spacing=".6" fill="#77705f">SATU SETELAN, EMPAT SHOT — RONGGA TERISI BERTAHAP</text>
+
+        <g>
+          <rect x="40" y="62" width="120" height="74" rx="4" fill="#f4f1e6" stroke="#8d8471" stroke-width="1.6"/>
+          <rect x="42" y="95" width="116" height="39" fill="#d9a441" opacity=".62" class="isi-y"/>
+          <text x="100" y="158" font-family="Segoe UI" font-size="11" font-weight="700" fill="#77705f" text-anchor="middle">55%</text>
+          <text x="100" y="176" font-family="Segoe UI" font-size="10" fill="#a09a8a" text-anchor="middle">shot 1</text>
+        </g>
+        <g>
+          <rect x="200" y="62" width="120" height="74" rx="4" fill="#f4f1e6" stroke="#8d8471" stroke-width="1.6"/>
+          <rect x="202" y="78" width="116" height="56" fill="#d9a441" opacity=".62" class="isi-y" style="animation-delay:.9s"/>
+          <text x="260" y="158" font-family="Segoe UI" font-size="11" font-weight="700" fill="#77705f" text-anchor="middle">78%</text>
+          <text x="260" y="176" font-family="Segoe UI" font-size="10" fill="#a09a8a" text-anchor="middle">shot 2</text>
+        </g>
+        <g>
+          <rect x="360" y="62" width="120" height="74" rx="4" fill="#f4f1e6" stroke="#8d8471" stroke-width="1.6"/>
+          <rect x="362" y="67" width="116" height="67" fill="#d9a441" opacity=".62" class="isi-y" style="animation-delay:1.8s"/>
+          <text x="420" y="158" font-family="Segoe UI" font-size="11" font-weight="700" fill="#77705f" text-anchor="middle">94%</text>
+          <text x="420" y="176" font-family="Segoe UI" font-size="10" fill="#a09a8a" text-anchor="middle">shot 3</text>
+        </g>
+        <g>
+          <rect x="520" y="62" width="120" height="74" rx="4" fill="#f4f1e6" stroke="#8d8471" stroke-width="1.6"/>
+          <rect x="522" y="64" width="116" height="70" fill="#1b7a4b" opacity=".5" class="isi-y" style="animation-delay:2.7s"/>
+          <text x="580" y="158" font-family="Segoe UI" font-size="11" font-weight="700" fill="#1b7a4b" text-anchor="middle">100%</text>
+          <text x="580" y="176" font-family="Segoe UI" font-size="10" fill="#a09a8a" text-anchor="middle">shot 4 — penuh</text>
+        </g>
+
+        <path d="M170 99 h18" stroke="#8d8471" stroke-width="1.4" class="alir"/>
+        <path d="M330 99 h18" stroke="#8d8471" stroke-width="1.4" class="alir" style="animation-delay:.5s"/>
+        <path d="M490 99 h18" stroke="#8d8471" stroke-width="1.4" class="alir" style="animation-delay:1s"/>
+      </svg>
+      <figcaption>Process window tidak dicari dengan menebak setelan, tetapi dengan menaikkan shot size sedikit demi sedikit sampai rongga tepat penuh. Shot terakhir sebelum penuh itulah batas bawah pengisian — semua penyetelan lain diukur dari titik itu.</figcaption>
+    </figure>
+        <p style="margin:6px 0;color:var(--ink-2)">Di dalam window ini → part OK. Di luar window ini → defect terjadi.</p>
+        <h3 class="sec green">Mengapa Penting</h3>
+        <ul class="tick">
+          <li>Menjamin mutu dan konsistensi part.</li>
+          <li>Mengurangi defect dan reject.</li>
+          <li>Membantu produksi yang stabil.</li>
+          <li>Berguna untuk setup job baru dan troubleshooting.</li>
+          <li>Membantu menjalankan proses dengan yakin.</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="sec purple">Diagram Process Window</h3>
+        <figure class="fig" style="margin-top:4px">
+          <svg viewBox="0 0 380 260" role="img" aria-label="Diagram process window: area tengah aman, tepi adalah zona defect">
+            <rect x="56" y="20" width="300" height="200" fill="#fdeceb" stroke="#b8342a" stroke-width="1" stroke-dasharray="5 4"/>
+            <rect x="112" y="62" width="188" height="116" fill="#e9f5ee" stroke="#1d6f4a" stroke-width="2"/>
+            <rect x="140" y="86" width="132" height="68" fill="#fff" stroke="#1d6f4a" stroke-width="1" stroke-dasharray="4 3"/>
+            <text x="206" y="118" text-anchor="middle" font-family="Segoe UI, Arial" font-size="11" font-weight="700" fill="#1d6f4a">PROCESS</text>
+            <text x="206" y="132" text-anchor="middle" font-family="Segoe UI, Arial" font-size="11" font-weight="700" fill="#1d6f4a">WINDOW</text>
+            <text x="206" y="150" text-anchor="middle" font-family="Segoe UI, Arial" font-size="9" fill="#77705f">zona aman / stabil</text>
+            <text x="206" y="36" text-anchor="middle" font-family="Segoe UI, Arial" font-size="9" fill="#b8342a">Defect / tidak stabil</text>
+            <text x="206" y="212" text-anchor="middle" font-family="Segoe UI, Arial" font-size="9" fill="#b8342a">Defect / tidak stabil</text>
+            <text x="40" y="130" text-anchor="middle" font-family="Segoe UI, Arial" font-size="9" fill="#b8342a" transform="rotate(-90 40 130)">Defect</text>
+            <text x="344" y="130" text-anchor="middle" font-family="Segoe UI, Arial" font-size="9" fill="#b8342a" transform="rotate(90 344 130)">Defect</text>
+            <!-- axes -->
+            <line x1="56" y1="220" x2="356" y2="220" stroke="#242424" stroke-width="1.4"/>
+            <line x1="56" y1="220" x2="56" y2="20" stroke="#242424" stroke-width="1.4"/>
+            <text x="206" y="240" text-anchor="middle" font-family="Segoe UI, Arial" font-size="9.5" fill="#4d4d4d">Parameter lain (contoh: suhu leleh)</text>
+            <text x="18" y="120" text-anchor="middle" font-family="Segoe UI, Arial" font-size="9.5" fill="#4d4d4d" transform="rotate(-90 18 120)">Parameter (contoh: tekanan injeksi)</text>
+            <!-- center marker -->
+            <circle cx="206" cy="120" r="3" fill="#b8342a"/>
+            <text x="206" y="176" text-anchor="middle" font-family="Segoe UI, Arial" font-size="8.5" fill="#77705f">titik tengah = paling stabil</text>
+          </svg>
+          <figcaption>Bentuk dan ukuran window tergantung material, desain part, desain mold, mesin, dan setelan proses.</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <h3 class="sec">Parameter Proses Kunci (yang Umum Dikendalikan)</h3>
+    <div class="grid3">
+      <div>
+        <ul class="star">
+          <li>Suhu leleh</li>
+          <li>Suhu mold</li>
+          <li>Tekanan / kecepatan injeksi</li>
+        </ul>
+      </div>
+      <div>
+        <ul class="star">
+          <li>Posisi V/P changeover</li>
+          <li>Holding pressure</li>
+          <li>Holding time</li>
+        </ul>
+      </div>
+      <div>
+        <ul class="star">
+          <li>Cooling time</li>
+          <li>Back pressure</li>
+          <li>Screw RPM / plasticizing time</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 class="sec green">Scientific Molding — Apa Artinya?</h3>
+    <p style="margin:6px 0 12px;color:var(--ink-2)"><b>Scientific molding</b> berarti memahami proses secara ilmiah: mengendalikan variabel, mengumpulkan data nyata, dan mengambil keputusan berdasarkan fakta — bukan dugaan.</p>
+
+    <div class="grid2">
+      <div>
+        <h4 class="mini">Prinsip Kunci</h4>
+        <ul class="kv">
+          <li>Pahami proses dan variabelnya.</li>
+          <li>Ubah satu parameter pada satu waktu.</li>
+          <li>Jalankan trial dan kumpulkan data.</li>
+          <li>Analisa hasilnya.</li>
+          <li>Tetapkan kondisi terbaik (titik tengah window).</li>
+          <li>Standarkan dan dokumentasikan.</li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="mini">Manfaat</h4>
+        <ul class="tick">
+          <li>Setup lebih cepat.</li>
+          <li>Lebih sedikit trial and error.</li>
+          <li>Mutu konsisten.</li>
+          <li>Rework dan reject lebih sedikit.</li>
+          <li>Umur mold &amp; mesin lebih panjang.</li>
+          <li>Produktivitas lebih baik dan penghematan biaya.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 class="sec red">Cara Menetapkan Process Window</h3>
+    <ol class="steps">
+      <li>Tetapkan semua parameter sesuai rekomendasi material dan mesin.</li>
+      <li>Pilih satu parameter kritis (contoh: tekanan injeksi).</li>
+      <li>Jalankan trial dan catat hasilnya (OK / NG).</li>
+      <li>Naikkan parameter secara bertahap sampai defect mulai muncul.</li>
+      <li>Turunkan parameter secara bertahap sampai defect mulai muncul.</li>
+      <li>Catat batas minimum dan maksimum → inilah window-nya.</li>
+      <li>Ulangi untuk parameter kritis lainnya.</li>
+      <li>Gabungkan semua window untuk mendapatkan process window keseluruhan yang aman.</li>
+    </ol>
+
+    <h3 class="sec purple">Contoh — Window Tekanan Injeksi</h3>
+    <div class="grid2">
+      <div>
+        <table class="tbl tight">
+          <thead><tr><th class="c">Tekanan Injeksi (bar)</th><th class="c">Hasil</th></tr></thead>
+          <tbody>
+            <tr><td class="c">700</td><td class="c hl-r">Short shot (NG)</td></tr>
+            <tr><td class="c">800</td><td class="c hl-r">Short shot (NG)</td></tr>
+            <tr><td class="c">900</td><td class="c hl-g">OK</td></tr>
+            <tr><td class="c">1000</td><td class="c hl-g">OK</td></tr>
+            <tr><td class="c">1100</td><td class="c hl-g">OK (terbaik)</td></tr>
+            <tr><td class="c">1200</td><td class="c hl-r">Flash mulai (NG)</td></tr>
+            <tr><td class="c">1300</td><td class="c hl-r">Flash (NG)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <div class="key" style="margin-top:14px">
+          <span class="lbl">Kesimpulan</span>
+          Process window untuk tekanan injeksi adalah <b>900 – 1100 bar</b>. Kondisi terbaik berada di sekitar <b>1000 – 1100 bar</b>.
+        </div>
+        <div class="remember" style="margin-top:10px"><span class="star">★</span> Aturan emas: tetap di tengah window agar hasil terbaik dan stabil</div>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div>
+        <h3 class="sec amber">Faktor yang Mempengaruhi Process Window</h3>
+        <ul class="star">
+          <li>Grade material &amp; variasi lot</li>
+          <li>Desain part (ketebalan, rib, lokasi gate)</li>
+          <li>Desain mold &amp; efisiensi pendinginan</li>
+          <li>Kondisi &amp; kemampuan mesin</li>
+          <li>Kondisi lingkungan (suhu / kelembapan)</li>
+          <li>Keterampilan &amp; pengalaman operator</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="sec teal">Tips Scientific Molding</h3>
+        <ul class="tick">
+          <li>Selalu mulai dari setelan yang dianjurkan.</li>
+          <li>Ubah satu parameter pada satu waktu dan amati.</li>
+          <li>Gunakan data sheet, manual mesin, dan teori molding.</li>
+          <li>Catat semua trial dan simpan dokumentasi yang rapi.</li>
+          <li>Selalu jalankan proses di tengah process window.</li>
+          <li>Lakukan review dan perbaikan berkelanjutan.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="flow" style="margin-top:20px">
+      <span class="node">Pahami</span><span class="arr">→</span>
+      <span class="node">Kendalikan</span><span class="arr">→</span>
+      <span class="node">Ukur</span><span class="arr">→</span>
+      <span class="node">Analisa</span><span class="arr">→</span>
+      <span class="node">Optimalkan</span><span class="arr">→</span>
+      <span class="node">Mutu stabil</span>
+    </div>
+
+    <div class="remember"><span class="star">★</span> Scientific molding hari ini, part sempurna setiap hari</div>
+  </section>
+
+  <h3 class="sec red" style="margin-top:34px">Rangkuman Enam Grup</h3>
+  <table class="tbl">
+    <thead class="blue"><tr><th style="width:10%">Grup</th><th style="width:26%">Isi</th><th>Pertanyaan yang Dijawab</th></tr></thead>
+    <tbody>
+      <tr><td><b>01</b></td><td>Dasar &amp; siklus proses</td><td>Apa yang sebenarnya dikerjakan mesin, dan dalam urutan apa?</td></tr>
+      <tr><td><b>02</b></td><td>Komponen mesin</td><td>Bagian mana yang menangani material, dan apa masalah khasnya?</td></tr>
+      <tr><td><b>03</b></td><td>Parameter proses</td><td>Parameter apa yang disetel, dan apa efek masing-masing?</td></tr>
+      <tr><td><b>04</b></td><td>Perhitungan &amp; optimasi</td><td>Berapa nilai awalnya, dan bagaimana memangkas cycle time?</td></tr>
+      <tr><td><b>05</b></td><td>Defect / cacat produk</td><td>Kalau hasilnya cacat, apa penyebab dan solusinya?</td></tr>
+      <tr><td><b>06</b></td><td>Process window</td><td>Berapa batas aman proses, dan bagaimana menetapkannya?</td></tr>
+    </tbody>
+  </table>
+
+  <nav class="pager">
+    <a href="05-Defect-Cacat-Produk.html"><span class="dir">Sebelumnya</span>Grup 05 — Defect / Cacat Produk</a>
+    <a href="index.html" style="text-align:right"><span class="dir">Kembali ke</span>Indeks Materi</a>
+  </nav>
+
+</main>
+</body>
+</html>

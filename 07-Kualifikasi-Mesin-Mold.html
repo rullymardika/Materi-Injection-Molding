@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grup 07 — Kualifikasi Mesin &amp; Mold (SAPP) | Catatan Injection Molding</title>
+<link rel="stylesheet" href="assets/fonts/kalam.css">
+<link rel="stylesheet" href="assets/catatan.css">
+</head>
+<body>
+
+<nav class="topbar">
+  <span class="brand">Catatan Teknisi</span>
+  <span class="sp"></span>
+  <a href="index.html">Indeks</a>
+  <a href="01-Dasar-dan-Siklus-Proses.html">01 Dasar</a>
+  <a href="02-Komponen-Mesin.html">02 Komponen</a>
+  <a href="03-Parameter-Proses.html">03 Parameter</a>
+  <a href="04-Perhitungan-dan-Optimasi.html">04 Hitung</a>
+  <a href="05-Defect-Cacat-Produk.html">05 Defect</a>
+  <a href="06-Process-Window-Scientific-Molding.html">06 Window</a>
+  <a href="07-Kualifikasi-Mesin-Mold.html" class="on">07 Kualifikasi</a>
+  <a href="08-Decoupled-Molding.html">08 Decoupled</a>
+  <a href="09-Panduan-Pemula.html">09 Pemula</a>
+  <a href="10-Glosarium-Istilah.html">10 Istilah</a>
+  <a href="11-Lembar-Kerja-dan-Latihan.html">11 Lembar Kerja</a>
+</nav>
+
+<main class="page">
+
+  <header class="hero">
+    <span class="kicker">Grup 07 · 7 Topik · SAPP PRD IM 202–203</span>
+    <h1>Kualifikasi <span class="hl">Mesin &amp; Mold</span></h1>
+    <p class="sub">Sebelum proses disetel, mesin dan mold harus dibuktikan dulu kelayakannya. Grup ini memuat protokol kualifikasi teknis: uji keseimbangan cavity, uji non-return valve, uji linearitas kecepatan, dan uji sensitivitas beban — semuanya dengan angka ambang yang jelas, bukan penilaian “kelihatannya sudah bagus”.</p>
+    <div class="meta">Topik 38–44 · Sumber: SAPP – Injection Decoupled 2 (ID)</div>
+  </header>
+
+  <div class="note" style="margin-bottom:26px">
+    <span class="lbl">Tentang Grup Ini</span>
+    Materi ini berasal dari modul <b>Scientific Approach in Plastic Processing (SAPP) – Injection Decoupled 2</b>, yang disunting ulang dari modul Decouple 2 untuk Mold Engineer (RJG, USA). Pendekatannya berbeda dari grup 01–06: bukan menjelaskan komponen, tetapi <b>membuktikan dengan angka</b> bahwa mesin dan mold layak dipakai sebelum proses dioptimalkan.
+  </div>
+
+  <div class="chips">
+    <a href="#t38">38 Fondasi M³</a>
+    <a href="#t39">39 Protokol kualifikasi</a>
+    <a href="#t40">40 Cavity imbalance</a>
+    <a href="#t41">41 Check ring</a>
+    <a href="#t42">42 Velocity linearity</a>
+    <a href="#t43">43 Load sensitivity</a>
+    <a href="#t44">44 Membaca TDS</a>
+  </div>
+
+  <!-- ============ 38 FONDASI ============ -->
+  <section class="topic" id="t38">
+    <div class="topic-head">
+      <span class="badge">38</span>
+      <div><h2>Fondasi: M³ dan Lima Tahap Proses</h2><p class="sub">Mengapa keputusan harus berbasis data, bukan hafalan setelan</p></div>
+    </div>
+
+    <p class="lead">Modul SAPP dibuka dengan satu pernyataan: <b>setiap orang mampu mengoperasikan mesin injeksi</b> — termasuk operator baru. Syaratnya bukan bakat, melainkan dua hal: <b>basis data</b> dan <b>alasan logis</b> di balik setiap tindakan.</p>
+
+    <div class="grid2">
+      <div>
+        <h3 class="sec red">Masalah yang Sering Terjadi</h3>
+        <ul class="kv">
+          <li><b>Kesalahan umum</b> terjadi karena kurangnya pengetahuan, bukan karena mesinnya rusak.</li>
+          <li><b>Pengetahuan tidak disepakati</b> — setiap orang punya versi sendiri.</li>
+          <li><b>Cara kerja tidak pernah diperbarui</b> — setelan lama diwariskan tanpa alasan.</li>
+          <li><b>Tidak ada alasan logis</b> ketika sebuah nilai diubah.</li>
+        </ul>
+        <div class="key" style="margin-top:10px">
+          <span class="lbl">Jawabannya</span>
+          Adakah cara yang dapat digunakan semua orang? <b>Ya — basis data.</b> Prinsip ilmiah dalam injection molding: setiap keputusan punya data pendukung, dan setiap perubahan bisa diulang orang lain.
+        </div>
+      </div>
+      <div>
+        <h3 class="sec blue">Syarat Minimum Memulai Proses</h3>
+        <p style="margin:4px 0 8px;color:var(--ink-2)">Sebelum satu angka pun disetel, tiga hal ini harus ada:</p>
+        <div class="flow" style="display:grid;grid-template-columns:1fr;gap:8px">
+          <span class="node" style="text-align:center;padding:10px"><b>M</b> — MOLD (cetakan)</span>
+          <span class="node" style="text-align:center;padding:10px"><b>M</b> — MESIN (mesin injeksi)</span>
+          <span class="node" style="text-align:center;padding:10px"><b>M</b> — MATERIAL (+ PROSES)</span>
+        </div>
+        <p style="margin:10px 0 0;color:var(--ink-2);font-size:13.5px">Ketiganya disebut <b>M³</b>. Bila salah satu tidak layak, parameter sebagus apa pun tidak akan menolong.</p>
+      </div>
+    </div>
+
+    <div class="quote">Kesuksesan proses injection molding = pemahaman menyeluruh mulai dari desain sampai produk akhir, dan pemahaman bahwa yang kita buat adalah <b>produk</b>, bukan tooling.</div>
+
+    <h3 class="sec purple">Lima Tahap Proses &amp; Siapa yang Bertanggung Jawab</h3>
+    <table class="tbl">
+      <thead class="blue">
+        <tr><th style="width:16%">Tahap</th><th style="width:30%">Penanggung Jawab</th><th>Kontribusi terhadap Mutu</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><b>1. Distribusi</b></td><td>Mold maker</td><td>Menentukan apakah lelehan bisa sampai ke seluruh cavity secara seimbang. Bila distribusi salah, semua tahap berikutnya bekerja di atas kesalahan.</td></tr>
+        <tr><td><b>2. Pengisian</b></td><td>Molder</td><td>Berperan <b>80%</b> pada kualitas tampilan.</td></tr>
+        <tr><td><b>3. Pemadatan</b></td><td>Molder</td><td>Berperan <b>80%</b> pada konsistensi ukuran.</td></tr>
+        <tr><td><b>4. Pendinginan</b></td><td>Mold maker + molder</td><td>Berperan <b>20%</b> pada ukuran dan tampilan, tetapi besar pada fast cycle molding / single digit cycle time.</td></tr>
+        <tr><td><b>5. Ejection</b></td><td>Mold maker</td><td><b>0%</b> pada ukuran dan tampilan — dengan catatan perencanaan ejeksi tidak boleh berdampak pada keduanya.</td></tr>
+      </tbody>
+    </table>
+    <p style="margin:-6px 0 0;font-size:12px;color:var(--ink-3)">Angka persentase mengikuti urutan pada lembar sumber. Poin utamanya: pengisian dan pemadatan adalah dua tahap yang paling menentukan, dan keduanya ada di tangan molder.</p>
+
+    <h3 class="sec amber">Empat Variabel Utama Plastik</h3>
+    <p style="margin:4px 0 10px;color:var(--ink-2)">Seluruh proses pada dasarnya hanya memainkan empat besaran. Yang bisa diukur di mesin adalah selisih masuk–keluar:</p>
+    <div class="grid2">
+      <div>
+        <ul class="kv">
+          <li><b>Suhu</b> — diukur sebagai ΔT masuk/keluar (barrel → lelehan → mold).</li>
+          <li><b>Tekanan</b> — diukur sebagai ΔP masuk/keluar (nozzle → cavity).</li>
+          <li><b>Laju alir</b> — kecepatan lelehan mengisi cavity.</li>
+          <li><b>Waktu</b> — terutama waktu pendinginan sampai part mampu diejek (suhu ejeksi).</li>
+        </ul>
+      </div>
+      <div>
+        <div class="note" style="margin-top:0">
+          <span class="lbl">Cara Membacanya</span>
+          Bila part bermasalah, jangan bertanya “parameter mana yang harus diubah”, tetapi “variabel mana yang berubah”. ΔP yang melebar berarti hambatan aliran naik; ΔT yang melebar berarti perpindahan panas tidak konsisten; suhu ejeksi yang bergeser berarti pendinginan berubah.
+        </div>
+      </div>
+    </div>
+
+    <div class="remember"><span class="star">★</span> Setiap orang bisa — asalkan bekerja dengan basis data dan alasan yang logis</div>
+  </section>
+
+  <!-- ============ 39 PROTOKOL ============ -->
+  <section class="topic" id="t39">
+    <div class="topic-head">
+      <span class="badge">39</span>
+      <div><h2>Protokol Kualifikasi Teknis</h2><p class="sub">Empat uji sebelum proses dioptimalkan</p></div>
+    </div>
+
+    <p class="lead">Mold dan mesin harus <b>lolos protokol kualifikasi teknis</b> (<i>must passed technical qualification protocol</i>) sebelum dipakai untuk decoupled molding. Tanpa ini, optimasi proses hanya memperbaiki gejala di atas peralatan yang memang tidak layak.</p>
+
+    <table class="tbl">
+      <thead class="blue">
+        <tr><th style="width:26%">Uji</th><th style="width:14%">Objek</th><th style="width:16%">Ambang</th><th>Yang Dibuktikan</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><b>Cavity Imbalance Test</b></td><td>Mold</td><td class="c"><b>&lt; 6%</b></td><td>Semua cavity terisi seimbang pada berbagai kecepatan injeksi.</td></tr>
+        <tr><td><b>Dynamic Check Ring Test</b></td><td>Mesin</td><td class="c"><b>&lt; 3%</b></td><td>Non-return valve tidak bocor; shot size konsisten antar siklus.</td></tr>
+        <tr><td><b>Injection Velocity Linearity Test</b></td><td>Mesin</td><td class="c">Deviasi kecil</td><td>Kecepatan yang diinput benar-benar tereksekusi oleh mesin.</td></tr>
+        <tr><td><b>Load Sensitivity Test</b></td><td>Mesin</td><td class="c"><b>&lt; 14% / kbar</b></td><td>Mesin tetap mencapai fill time yang sama meski beban aliran berubah.</td></tr>
+      </tbody>
+    </table>
+
+    <div class="grid2">
+      <div>
+        <h3 class="sec green">Urutan Pengerjaan yang Masuk Akal</h3>
+        <ol class="steps">
+          <li><b>Mold dulu</b> — cavity imbalance. Kalau mold tidak seimbang, data mesin tidak berarti.</li>
+          <li><b>Mesin: kebocoran</b> — check ring. Kebocoran NRV membuat semua pengukuran berat menjadi palsu.</li>
+          <li><b>Mesin: kepatuhan</b> — velocity linearity. Memastikan angka kecepatan di layar sama dengan kenyataan.</li>
+          <li><b>Mesin: tenaga</b> — load sensitivity. Memastikan mesin mampu menjaga laju saat hambatan naik.</li>
+          <li><b>Material</b> — baca TDS. Menentukan titik awal suhu, tekanan, dan RPM.</li>
+        </ol>
+      </div>
+      <div>
+        <h3 class="sec red">Mengapa Harus Berurutan</h3>
+        <ul class="dash">
+          <li>Uji cavity imbalance memakai mesin; bila mesin bocor, hasilnya cacat ukur.</li>
+          <li>Uji check ring memakai mold; bila mold tidak seimbang, berat per shot tetap bervariasi.</li>
+          <li>Uji linearitas butuh kondisi bebas hambatan yang konsisten.</li>
+          <li>Uji sensitivitas beban membandingkan dua kondisi (dengan mold dan tanpa mold).</li>
+        </ul>
+        <div class="ok" style="margin-top:10px">
+          <span class="lbl">Hasil Akhir</span>
+          Nilai <b>kelayakan mesin</b> dan <b>kelayakan mold</b> — dua angka yang menjadi dasar apakah proses boleh dioptimalkan atau peralatan harus diperbaiki lebih dulu.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 40 CAVITY IMBALANCE ============ -->
+  <section class="topic" id="t40">
+    <div class="topic-head">
+      <span class="badge">40</span>
+      <div><h2>Uji Ketidakseimbangan Pengisian Cavity</h2><p class="sub">Cavity Imbalance Test — ambang &lt; 6%</p></div>
+    </div>
+
+    <p class="lead">Tujuan uji ini adalah <b>mengukur tingkat ketidakseimbangan pengisian cavity pada mold</b>. Mold yang tidak seimbang mengisi satu cavity lebih dulu dan lebih penuh daripada yang lain; pada produksi, ini muncul sebagai berat part yang berbeda antar cavity dan dimensi yang tidak konsisten.</p>
+
+    <figure class="anim">
+      <svg viewBox="0 0 700 210" role="img" aria-label="Dua cavity terisi tidak seimbang">
+        <rect x="1" y="1" width="698" height="208" rx="8" fill="#fffefb" stroke="#8d8471" stroke-width="1.6"/>
+        <text x="26" y="26" font-family="Segoe UI" font-size="10" letter-spacing="1.4" fill="#77705f">SATU SPRUE, DUA CAVITY — ISI TIDAK SAMA</text>
+
+        <rect x="336" y="40" width="28" height="16" fill="#b8342a" opacity=".5" stroke="#8d8471" stroke-width="1.2"/>
+        <path d="M350 56 v14 h-166 v12" stroke="#b8342a" stroke-width="7" fill="none" opacity=".45"/>
+        <path d="M350 56 v14 h166 v12" stroke="#b8342a" stroke-width="7" fill="none" opacity=".45"/>
+
+        <rect x="118" y="84" width="132" height="82" rx="4" fill="#f4f1e6" stroke="#8d8471" stroke-width="1.6"/>
+        <rect x="120" y="86" width="128" height="78" fill="#d9a441" opacity=".55" class="isi-y"/>
+        <rect x="450" y="84" width="132" height="82" rx="4" fill="#f4f1e6" stroke="#8d8471" stroke-width="1.6"/>
+        <rect x="452" y="93" width="128" height="71" fill="#d9a441" opacity=".55" class="isi-y" style="animation-delay:.4s"/>
+        <path d="M452 93 h128" stroke="#b8342a" stroke-width="2" stroke-dasharray="5 4"/>
+
+        <text x="184" y="186" font-family="Segoe UI" font-size="11.5" font-weight="700" fill="#77705f" text-anchor="middle">12,4 g — penuh</text>
+        <text x="516" y="186" font-family="Segoe UI" font-size="11.5" font-weight="700" fill="#b8342a" text-anchor="middle">11,4 g — kurang 8,1%</text>
+        <text x="350" y="200" font-family="Segoe UI" font-size="10.5" fill="#b8342a" text-anchor="middle">ambang &lt; 6% → mold ini belum lulus</text>
+      </svg>
+      <figcaption>Selisih berat antar cavity menandakan aliran yang tidak seimbang: runner, gate, atau pendinginan berbeda. Part dari cavity yang lebih lambat akan selalu kurang padat — bukan karena setelan tekanan, tetapi karena mold-nya.</figcaption>
+    </figure>
+
+    <div class="grid2">
+      <div>
+        <h3 class="sec blue">Langkah Pengujian</h3>
+        <ol class="steps">
+          <li>Set <b>injection timer limiter</b> pada kondisi bebas, misalnya 10–15 detik.</li>
+          <li>Set <b>pressure limiter</b> maksimal agar mesin punya cukup tekanan.</li>
+          <li>Set <b>injection velocity</b> pada kondisi maksimal 100%.</li>
+          <li>Lakukan pengisian <b>fill only</b> sampai ada cavity pertama yang hampir penuh.</li>
+          <li>Timbang produk <b>per cavity</b>.</li>
+          <li>Catat injection speed yang diset dan berat produknya.</li>
+          <li>Kurangi injection speed sebesar 10% dari sebelumnya.</li>
+          <li>Ulangi untuk <b>10 tingkat</b> injection velocity.</li>
+        </ol>
+      </div>
+      <div>
+        <h3 class="sec red">Perhitungan</h3>
+        <div class="formula" style="font-size:15px">
+          Variasi = <span class="frac"><span class="n">(Terberat − Teringan)</span><span class="d">Rata-rata berat cavity</span></span> × 100%
+        </div>
+        <p style="margin:6px 0;color:var(--ink-2);font-size:13.5px">Nilai variasi harus <b>&lt; 6%</b>. Bila lebih, mold dinyatakan tidak balance dan harus diperbaiki sebelum dipakai.</p>
+        <div class="note" style="margin-top:8px">
+          <span class="lbl">Mengapa 10 Tingkat Kecepatan</span>
+          Ketidakseimbangan bukan satu angka tunggal. Pada kecepatan rendah mold bisa tampak seimbang, pada kecepatan tinggi justru menyimpang. Karena itu diuji pada seluruh rentang, lalu diambil nilai terburuknya.
+        </div>
+      </div>
+    </div>
+
+    <h3 class="sec amber">Contoh Hasil Latihan</h3>
+    <table class="tbl tight" style="max-width:700px">
+      <thead><tr><th style="width:34%">Kondisi</th><th style="width:22%">Selisih berat (terberat − teringan)</th><th>Putusan</th></tr></thead>
+      <tbody>
+        <tr><td>Mold sebelum perbaikan</td><td class="c">hingga <b>16,95 g</b></td><td class="hl-r">Tidak balance — harus diperbaiki</td></tr>
+        <tr><td>Mold setelah perbaikan</td><td class="c">maksimum <b>5,43 g</b></td><td class="hl-g">Sudah balance — dapat digunakan</td></tr>
+      </tbody>
+    </table>
+    <p style="margin:-6px 0 0;font-size:12px;color:var(--ink-3)">Angka diambil dari lembar latihan pada modul. Nilai variasi (%) dihitung dari selisih dibagi rata-rata berat cavity.</p>
+
+    <div class="key">
+      <span class="lbl">Pesan Praktis</span>
+      Uji ini murni urusan mold, bukan setelan mesin. Bila hasilnya gagal, jangan menambal dengan menaikkan tekanan — yang perlu diperbaiki adalah saluran distribusi (runner, gate, atau pendinginan) di dalam mold.
+    </div>
+  </section>
+
+  <!-- ============ 41 CHECK RING ============ -->
+  <section class="topic" id="t41">
+    <div class="topic-head">
+      <span class="badge">41</span>
+      <div><h2>Uji Non-Return Valve (Check Ring)</h2><p class="sub">Dynamic Check Ring Test — ambang &lt; 3%</p></div>
+    </div>
+
+    <p class="lead">Kesempurnaan suaian <b>non-return valve (NRV) terhadap barrel</b> menentukan konsistensi produk di setiap siklus. Bila NRV bocor, sebagian lelehan mengalir balik saat injeksi, sehingga jumlah material yang masuk ke cavity berubah-ubah dari siklus ke siklus.</p>
+
+    <figure class="pola">
+      <img src="assets/img/check-valve.png" alt="Diagram non-return valve: posisi terbuka saat screw berputar dan tertutup saat injeksi">
+      <figcaption><b>Di mana letak check ring.</b> Perhatikan elemen bergaris di ujung screw, tepat sebelum nozzle — itulah non-return valve. Skema ini juga memperlihatkan rangkaian hidroliknya: pompa, pengatur tekanan (SET PRESSURE), dan pressure switch (PSL) yang menentukan berapa tekanan yang benar-benar sampai ke lelehan.</figcaption>
+    </figure>
+
+    <div class="grid2">
+      <div>
+        <h3 class="sec blue">Langkah Pengujian</h3>
+        <ol class="steps">
+          <li>Set injection timer limiter pada kondisi bebas, misal 10–15 detik.</li>
+          <li>Set pressure limiter maksimal.</li>
+          <li>Set injection velocity maksimal 100%.</li>
+          <li>Lakukan pengisian fill only sampai cavity pertama hampir penuh.</li>
+          <li>Timbang produk <b>keseluruhan termasuk runner</b>.</li>
+          <li>Catat berat produk.</li>
+          <li>Ulangi <b>10 kali</b> pada injection velocity yang sama, catat semuanya.</li>
+        </ol>
+      </div>
+      <div>
+        <h3 class="sec red">Perhitungan</h3>
+        <div class="formula" style="font-size:15px">
+          Variasi = <span class="frac"><span class="n">(Terberat − Teringan)</span><span class="d">Rata-rata berat</span></span> × 100%
+        </div>
+        <p style="margin:6px 0;color:var(--ink-2);font-size:13.5px">Ambang: <b>&lt; 3%</b>. Di atas itu, NRV dianggap tidak layak dan harus diperiksa atau diganti.</p>
+        <div class="note" style="margin-top:8px">
+          <span class="lbl">Mengapa 10 Kali pada Kecepatan Sama</span>
+          Variabel yang diuji hanya satu: konsistensi. Dengan kecepatan tetap, satu-satunya penyebab berat berubah adalah kebocoran NRV (atau check ring yang tidak menutup sempurna).
+        </div>
+      </div>
+    </div>
+
+    <h3 class="sec green">Contoh Validasi</h3>
+    <table class="tbl tight" style="max-width:640px">
+      <thead><tr><th>Pengukuran</th><th class="c">1</th><th class="c">2</th><th class="c">3</th><th class="c">4</th><th class="c">5</th><th class="c">6</th><th class="c">7</th><th class="c">8</th><th class="c">9</th><th class="c">10</th></tr></thead>
+      <tbody>
+        <tr><td>Berat (g)</td><td class="c">9,02</td><td class="c">8,94</td><td class="c">8,99</td><td class="c">8,95</td><td class="c">9,04</td><td class="c">8,91</td><td class="c">8,95</td><td class="c">8,99</td><td class="c">9,00</td><td class="c">8,97</td></tr>
+      </tbody>
+    </table>
+    <p style="margin:-4px 0 12px;color:var(--ink-2);font-size:13.5px">Selisih terberat–teringan = 9,04 − 8,91 = 0,13 g; rata-rata ≈ 8,976 g → variasi <b>1,44%</b> → <b class="hl-g">valid</b>.</p>
+
+    <div class="remember"><span class="star">★</span> NRV yang baik = shot size konsisten = produk konsisten setiap siklus</div>
+  </section>
+
+  <!-- ============ 42 VELOCITY LINEARITY ============ -->
+  <section class="topic" id="t42">
+    <div class="topic-head">
+      <span class="badge">42</span>
+      <div><h2>Uji Linearitas Kecepatan Injeksi</h2><p class="sub">Injection Velocity Linearity Test</p></div>
+    </div>
+
+    <p class="lead">Tujuan uji ini adalah <b>menguji kesesuaian antara injection velocity yang diinput dengan yang benar-benar terjadi</b>. Bila mesin tidak linear, angka kecepatan di layar hanya ilusi: profil yang disusun di atasnya tidak akan pernah tereksekusi seperti rencana.</p>
+
+    <div class="grid2">
+      <div>
+        <h3 class="sec blue">Langkah Pengujian</h3>
+        <ol class="steps">
+          <li>Set injection timer limiter pada kondisi bebas, misal 10–15 detik.</li>
+          <li>Set pressure limiter maksimal agar tekanan cukup.</li>
+          <li>Set injection velocity maksimal 100%.</li>
+          <li>Lakukan fill only sampai cavity pertama hampir penuh.</li>
+          <li>Catat injection velocity yang diset dan fill time aktual.</li>
+          <li>Kurangi injection velocity 10% dari sebelumnya.</li>
+          <li>Ulangi sampai 10 tingkat injection velocity.</li>
+        </ol>
+      </div>
+      <div>
+        <h3 class="sec red">Perhitungan</h3>
+        <div class="formula" style="font-size:15px">
+          Deviasi = <span class="frac"><span class="n">(Harapan fill time − Aktual fill time)</span><span class="d">Fill time</span></span> × 100%
+        </div>
+        <ul class="dash" style="font-size:13px">
+          <li><b>Ideal untuk stroke 65%</b> dari shot capacity.</li>
+          <li><b>Acceptable shot size 20–80%</b> dari shot capacity.</li>
+          <li>Di luar rentang itu, fill time tidak lagi menggambarkan kemampuan mesin yang sebenarnya.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="warn">
+      <span class="lbl">Cara Membaca Hasil</span>
+      Pada mesin yang sehat, penurunan kecepatan 10% menghasilkan kenaikan fill time yang sebanding dan teratur. Bila fill time melonjak tidak proporsional pada tingkat tertentu — seperti pada contoh di modul, deviasi mencapai puluhan hingga ratusan persen — mesin tidak mampu mengeksekusi kecepatan yang diminta, biasanya karena keterbatasan pompa, valve, atau tekanan yang tidak cukup.
+    </div>
+
+    <div class="grid2">
+      <div>
+        <h3 class="sec green">Yang Harus Dicatat</h3>
+        <ul class="tick">
+          <li>Injection velocity yang diset.</li>
+          <li>Fill time aktual.</li>
+          <li>Deviasi hasil hitung.</li>
+          <li>Identitas mold yang sedang berjalan.</li>
+          <li>Jumlah cavity aktif.</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="sec purple">Kaitannya dengan Topik Lain</h3>
+        <ul class="dash">
+          <li>Hasil uji ini dipakai sebagai <b>data pendukung</b> saat memilih kecepatan injeksi pada topik 50.</li>
+          <li>Bersama cavity imbalance, keduanya menentukan apakah kecepatan terpilih benar-benar bisa dipakai.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 43 LOAD SENSITIVITY ============ -->
+  <section class="topic" id="t43">
+    <div class="topic-head">
+      <span class="badge">43</span>
+      <div><h2>Uji Sensitivitas terhadap Beban</h2><p class="sub">Load Sensitivity Test — ambang &lt; 14% per kbar</p></div>
+    </div>
+
+    <p class="lead">Uji ini mengukur <b>seberapa sensitif mesin terhadap perubahan beban</b>. Mesin yang baik tetap mencapai fill time yang sama meski hambatan aliran berubah. Mesin yang sensitif akan melambat begitu hambatan naik — dan itu berarti setiap perubahan viskositas material langsung mengubah pengisian.</p>
+
+    <figure class="anim">
+      <svg viewBox="0 0 700 200" role="img" aria-label="Grafik sensitivitas beban: fill time terhadap tekanan">
+        <rect x="1" y="1" width="698" height="198" rx="8" fill="#fffefb" stroke="#8d8471" stroke-width="1.6"/>
+        <text x="26" y="26" font-family="Segoe UI" font-size="10" letter-spacing="1.4" fill="#77705f">FILL TIME TERHADAP PERUBAHAN TEKANAN</text>
+
+        <line x1="90" y1="150" x2="620" y2="150" stroke="#c9c0a8" stroke-width="1.4"/>
+        <line x1="90" y1="150" x2="90" y2="48" stroke="#c9c0a8" stroke-width="1.4"/>
+        <text x="92" y="170" font-family="Segoe UI" font-size="10.5" fill="#77705f" text-anchor="start">tekanan injeksi (kbar) →</text>
+        <text x="78" y="54" font-family="Segoe UI" font-size="10.5" fill="#77705f" text-anchor="end">fill time</text>
+
+        <rect x="90" y="76" width="530" height="12" fill="#1b7a4b" opacity=".1"/>
+        <line x1="90" y1="82" x2="620" y2="82" stroke="#1b7a4b" stroke-width="1" stroke-dasharray="4 4"/>
+
+        <path d="M120 92 L560 98" stroke="#1b7a4b" stroke-width="2.6" fill="none"/>
+        <text x="566" y="94" font-family="Segoe UI" font-size="10.5" font-weight="700" fill="#1b7a4b">mesin sehat</text>
+
+        <path d="M120 84 L560 142" stroke="#b8342a" stroke-width="2.6" fill="none"/>
+        <text x="566" y="148" font-family="Segoe UI" font-size="10.5" font-weight="700" fill="#b8342a">mesin sensitif</text>
+
+        <circle cx="120" cy="84" r="4" fill="#b8342a"/>
+        <circle cx="560" cy="142" r="4" fill="#b8342a"/>
+        <text x="120" y="72" font-family="Segoe UI" font-size="10" fill="#77705f" text-anchor="middle">0,13 kbar</text>
+        <text x="560" y="158" font-family="Segoe UI" font-size="10" fill="#b8342a" text-anchor="middle">1,79% lebih lama</text>
+      </svg>
+      <figcaption>Pada mesin yang sehat, menaikkan tekanan sedikit tidak banyak mengubah fill time — garisnya hampir datar. Pada mesin yang sensitif, fill time melonjak. Kemiringan garis inilah yang diukur: batasnya di bawah 14% perubahan fill time per kbar.</figcaption>
+    </figure>
+
+    <div class="grid2">
+      <div>
+        <h3 class="sec blue">Langkah Pengujian</h3>
+        <ol class="steps">
+          <li>Set injection timer limiter pada kondisi bebas, misal 15 detik.</li>
+          <li>Set pressure limiter maksimal.</li>
+          <li>Set injection velocity maksimal 100%.</li>
+          <li>Fill only sampai cavity pertama hampir penuh.</li>
+          <li><b>Dengan mold</b> → catat peak pressure dan fill time.</li>
+          <li><b>Tanpa mold + purge plate</b> → catat peak pressure dan fill time.</li>
+        </ol>
+      </div>
+      <div>
+        <h3 class="sec red">Perhitungan</h3>
+        <div class="formula" style="font-size:13.5px">
+          Sensitivitas = <span class="frac"><span class="n">Selisih fill time (%)</span><span class="d">Selisih tekanan (kbar)</span></span>
+        </div>
+        <ul class="dash" style="font-size:13px">
+          <li>Selisih tekanan (kbar) = (Peak pressure dengan mold − tanpa mold) ÷ 10.000</li>
+          <li>Ambang: <b>&lt; 14% per kbar</b></li>
+          <li>Nilai ini adalah refleksi tenaga dan sirkuit mesin.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 class="sec green">Contoh Perhitungan</h3>
+    <div class="grid2">
+      <div>
+        <ul class="dash" style="font-size:13px;margin:0">
+          <li>Fill time dengan mold = 0,56 s</li>
+          <li>Fill time tanpa mold = 0,55 s</li>
+          <li>Peak pressure dengan mold = 1.682 (×10⁻² kbar)</li>
+          <li>Peak pressure tanpa mold = 352 (×10⁻² kbar)</li>
+        </ul>
+      </div>
+      <div>
+        <ul class="dash" style="font-size:13px;margin:0">
+          <li>Selisih fill time = (0,56 − 0,55) / 0,56 × 100 = <b>1,79%</b></li>
+          <li>Selisih tekanan = (1.682 − 352) / 10.000 = <b>0,13 kbar</b></li>
+          <li>Sensitivitas = 1,79 / 0,13 = <b>13,46% per kbar</b></li>
+          <li>Putusan: <b class="hl-g">normal</b> (di bawah 14%)</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 class="sec amber">Logika Beban — Dua Contoh Kasus</h3>
+    <table class="tbl tight">
+      <thead class="blue"><tr><th style="width:22%">Kasus</th><th style="width:39%">Gejala</th><th>Kesimpulan</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><b>Kasus 01</b></td>
+          <td>Fill time berubah cukup besar saat diberi beban mold.</td>
+          <td>Mesin bermasalah: fill time seharusnya tetap dapat dicapai meski aliran material mengalami hambat alir.</td>
+        </tr>
+        <tr>
+          <td><b>Kasus 02</b></td>
+          <td>Fill time tampak baik, tetapi tekanan tanpa hambatan alir masih sangat tinggi.</td>
+          <td>Mesin bermasalah: tekanan tanpa hambat alir seharusnya jauh lebih rendah. Fill time yang bagus bisa menutupi masalah tekanan.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="key">
+      <span class="lbl">Inti Pemahaman</span>
+      Dua angka harus dibaca bersama: <b>fill time</b> dan <b>pressure</b>. Fill time yang konsisten tanpa penurunan tekanan yang wajar berarti mesin memaksa terlalu keras — dan itu akan muncul sebagai keausan serta panas berlebih.
+    </div>
+  </section>
+
+  <!-- ============ 44 TDS ============ -->
+  <section class="topic" id="t44">
+    <div class="topic-head">
+      <span class="badge">44</span>
+      <div><h2>Membaca TDS: MFR vs Viskositas</h2><p class="sub">Technical Data Sheet — mengenali bahan bakar Anda</p></div>
+    </div>
+
+    <p class="lead"><b>TDS</b> (Technical Data Sheet) adalah titik awal semua setelan. Prinsipnya sederhana: <b>kenali bahan bakar Anda</b>. Tanpa membaca TDS, suhu, tekanan, dan RPM hanya hasil meniru mesin lain.</p>
+
+    <div class="grid2">
+      <div>
+        <h3 class="sec blue">Dari Monomer ke Polimer</h3>
+        <ul class="dash">
+          <li><b>Molekul</b> — struktur kimia tersusun dari atom. Contoh: air (H₂O), etilena (C₂H₄).</li>
+          <li><b>Polimer</b> — struktur tersusun dari molekul pendek yang disebut monomer, dirangkai berulang menjadi rantai panjang (polietilena).</li>
+          <li>Panjang rantai menentukan perilaku leleh: rantai lebih panjang → lebih sulit mengalir.</li>
+        </ul>
+        <div class="note" style="margin-top:8px">
+          <span class="lbl">Konsekuensi Praktis</span>
+          Dua material dengan nama sama tetapi grade berbeda bisa berperilaku sangat berbeda di mesin. Karena itu TDS dibaca per grade, bukan per jenis.
+        </div>
+      </div>
+      <div>
+        <h3 class="sec red">Dua Istilah yang Sering Tertukar</h3>
+        <table class="tbl tight">
+          <thead><tr><th style="width:34%">Istilah</th><th>Makna</th></tr></thead>
+          <tbody>
+            <tr><td><b>Viskositas</b></td><td><b>Hambat alir.</b> Semakin tinggi viskositas, semakin sulit material mengalir.</td></tr>
+            <tr><td><b>MFR</b> (Melt Flow Rate)</td><td><b>Mampu alir.</b> Semakin tinggi MFR, semakin mudah material mengalir.</td></tr>
+          </tbody>
+        </table>
+        <p style="margin:-4px 0 0;color:var(--ink-2);font-size:13.5px">Keduanya berlawanan arah: MFR tinggi = viskositas rendah.</p>
+      </div>
+    </div>
+
+    <div class="grid3">
+      <div>
+        <h4 class="mini">Yang Dibaca di TDS</h4>
+        <ul class="dash">
+          <li>Viskositas / MFR</li>
+          <li>Suhu leleh (melt temperature)</li>
+          <li>Suhu leleh vs Tg</li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="mini">Sifat Mekanik</h4>
+        <ul class="dash">
+          <li>Tensile strength (stress–strain)</li>
+          <li>Flexural strength</li>
+          <li>Flexural modulus</li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="mini">Catatan Pengujian</h4>
+        <p style="margin:0;font-size:12.5px;color:var(--ink-2)">ASTM D790: uji dihentikan pada defleksi 5% atau saat spesimen patah. ISO 178: dihentikan saat patah; bila tidak patah, dilaporkan tegangan pada defleksi 3,5%.</p>
+      </div>
+    </div>
+
+    <div class="key">
+      <span class="lbl">Flexural Modulus &amp; Kekakuan</span>
+      Flexural modulus menggambarkan <b>kemampuan material menekuk</b> — ukuran kekakuan atau ketahanan terhadap pembengkokan saat gaya diberikan tegak lurus terhadap sisi panjang spesimen (three point bend test). Nilainya adalah kemiringan bagian lurus awal kurva stress–strain, dihitung dari perubahan tegangan dibagi perubahan regangan.
+    </div>
+
+    <h3 class="sec amber">Studi Kasus: “Pertempuran Para Penjual Material”</h3>
+    <div class="grid2">
+      <div>
+        <p style="margin:4px 0;color:var(--ink-2);font-size:13.5px"><b>Kasus:</b> Produk “S” memiliki geometri dengan rasio L/t rendah, sehingga perlu material yang lebih mampu alir. Dua supplier masing-masing mengklaim materialnya lebih mampu alir dibanding pesaingnya. Tentukan material yang sesuai.</p>
+      </div>
+      <div>
+        <h4 class="mini">Cara Menjawab</h4>
+        <ol class="steps">
+          <li>Bandingkan <b>MFR</b> kedua grade pada kondisi uji yang sama.</li>
+          <li>Bandingkan <b>viskositas</b> pada rentang shear rate proses.</li>
+          <li>Periksa suhu leleh yang dianjurkan — klaim “lebih encer” sering hanya berarti “disarankan lebih panas”.</li>
+          <li>Putuskan berdasarkan angka, bukan klaim penjual.</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="remember"><span class="star">★</span> Setelan yang benar dimulai dari TDS yang dibaca benar</div>
+  </section>
+
+  <nav class="pager">
+    <a href="06-Process-Window-Scientific-Molding.html"><span class="dir">Sebelumnya</span>Grup 06 — Process Window</a>
+    <a href="08-Decoupled-Molding.html" style="text-align:right"><span class="dir">Berikutnya</span>Grup 08 — Decoupled Molding</a>
+  </nav>
+
+</main>
+</body>
+</html>

@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grup 09 — Panduan Pemula: Dari Nol Sampai Part Jadi | Catatan Injection Molding</title>
+<link rel="stylesheet" href="assets/fonts/kalam.css">
+<link rel="stylesheet" href="assets/catatan.css">
+</head>
+<body>
+
+<nav class="topbar">
+  <span class="brand">Catatan Teknisi</span>
+  <span class="sp"></span>
+  <a href="index.html">Indeks</a>
+  <a href="01-Dasar-dan-Siklus-Proses.html">01 Dasar</a>
+  <a href="02-Komponen-Mesin.html">02 Komponen</a>
+  <a href="03-Parameter-Proses.html">03 Parameter</a>
+  <a href="04-Perhitungan-dan-Optimasi.html">04 Hitung</a>
+  <a href="05-Defect-Cacat-Produk.html">05 Defect</a>
+  <a href="06-Process-Window-Scientific-Molding.html">06 Window</a>
+  <a href="07-Kualifikasi-Mesin-Mold.html">07 Kualifikasi</a>
+  <a href="08-Decoupled-Molding.html">08 Decoupled</a>
+  <a href="09-Panduan-Pemula.html" class="on">09 Pemula</a>
+  <a href="10-Glosarium-Istilah.html">10 Istilah</a>
+  <a href="11-Lembar-Kerja-dan-Latihan.html">11 Lembar Kerja</a>
+</nav>
+
+<main class="page">
+
+  <header class="hero">
+    <span class="kicker">Grup 09 · 8 Topik · Untuk yang Belum Pernah Pegang Mesin</span>
+    <h1>Panduan <span class="hl">Pemula</span></h1>
+    <p class="sub">Grup 01–08 ditulis untuk teknisi: isinya sudah mengandaikan pembaca tahu mana platen, mana nozzle, dan apa itu shot. Grup ini mengisi kekosongan itu — urutan belajar dari nol, lalu urutan kerja yang benar: memasang mold ke mesin, menyetel parameter, melakukan trial, sampai mengeluarkan part jadi yang layak produksi.</p>
+    <div class="meta">Topik 53–60 · Boleh dibaca lebih dulu sebelum grup lain</div>
+  </header>
+
+  <div class="note" style="margin-bottom:26px">
+    <span class="lbl">Cara Memakai Grup Ini</span>
+    Baca <b>berurutan</b>. Setiap topik mengandaikan topik sebelumnya sudah dipahami. Kalau ada istilah yang belum jelas, buka <a href="10-Glosarium-Istilah.html" style="color:var(--blue)">Grup 10 — Glosarium Istilah</a>: setiap istilah di sana dijelaskan artinya, fungsinya, dan contoh angkanya. Jangan langsung melompat ke Grup 03 hanya karena ingin cepat bisa menyetel — urutannya dibuat karena memang ada alasannya.
+  </div>
+
+  <h3 class="sec red">Peta Belajar: Apa Dulu yang Harus Dipelajari</h3>
+
+  <p class="lead">Urutan di bawah ini disusun dari yang paling murah dipelajari sampai yang paling mahal risikonya. Kesalahan di tahap awal hanya membuat bingung; kesalahan di tahap akhir bisa merusak mold atau melukai orang.</p>
+
+  <div class="road">
+    <div class="step">
+      <div class="lvl">Tahap 0<br><span style="font-size:9px;letter-spacing:0">1–2 hari</span></div>
+      <div>
+        <h4>Keselamatan &amp; kenali mesin</h4>
+        <p>Sebelum menyentuh apa pun: tahu di mana tombol emergency stop, batas area clamp, dan bagian mana yang panas. Lalu hafalkan bagian mesin dari luar saja — tanpa membongkar, tanpa menyetel.</p>
+        <div class="ref">Baca: <a href="#t53">Topik 53</a> · <a href="#t54">Topik 54</a> · <a href="01-Dasar-dan-Siklus-Proses.html">Grup 01</a></div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="lvl">Tahap 1<br><span style="font-size:9px;letter-spacing:0">minggu 1</span></div>
+      <div>
+        <h4>Paham apa yang terjadi di dalam mesin</h4>
+        <p>Enam tahap siklus dan fungsi tiap komponen. Ini fondasi: tanpa ini, semua angka parameter hanya hafalan yang tidak bisa ditelusuri.</p>
+        <div class="ref">Baca: <a href="01-Dasar-dan-Siklus-Proses.html">Grup 01</a> · <a href="02-Komponen-Mesin.html">Grup 02</a></div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="lvl">Tahap 2<br><span style="font-size:9px;letter-spacing:0">minggu 2–3</span></div>
+      <div>
+        <h4>Parameter inti — jangan semua sekaligus</h4>
+        <p>Mulai dari 7 parameter yang paling sering disentuh: shot size, kecepatan injeksi, tekanan injeksi, V/P changeover, holding pressure, holding time, cooling time. Sisanya menyusul setelah tujuh ini terasa masuk akal.</p>
+        <div class="ref">Baca: <a href="03-Parameter-Proses.html#t13">Grup 03 topik 13</a> · <a href="03-Parameter-Proses.html#t15">15</a> · <a href="03-Parameter-Proses.html#t17">17</a> · <a href="03-Parameter-Proses.html#t18">18</a> · <a href="03-Parameter-Proses.html#t19">19</a></div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="lvl">Tahap 3<br><span style="font-size:9px;letter-spacing:0">minggu 4</span></div>
+      <div>
+        <h4>Hitung, lalu kenali cacat</h4>
+        <p>Empat rumus (shot size, tekanan, gaya klem, waktu pendinginan) dipakai untuk menetapkan titik awal — bukan menebak. Setelah itu baru belajar membaca cacat: setiap cacat adalah pesan tentang parameter mana yang salah.</p>
+        <div class="ref">Baca: <a href="04-Perhitungan-dan-Optimasi.html">Grup 04</a> · <a href="05-Defect-Cacat-Produk.html">Grup 05</a></div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="lvl">Tahap 4<br><span style="font-size:9px;letter-spacing:0">bulan 2</span></div>
+      <div>
+        <h4>Bekerja dengan angka, bukan perasaan</h4>
+        <p>Process window, uji kualifikasi mesin dan mold, lalu decoupled molding. Di tahap ini pekerjaan berubah dari “mencoba sampai jadi” menjadi “membuktikan bahwa setelan ini memang benar”.</p>
+        <div class="ref">Baca: <a href="06-Process-Window-Scientific-Molding.html">Grup 06</a> · <a href="07-Kualifikasi-Mesin-Mold.html">Grup 07</a> · <a href="08-Decoupled-Molding.html">Grup 08</a></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ok">
+    <span class="lbl">Kalau Waktunya Cuma Satu Hari</span>
+    Baca Topik 53 dan 54 (keselamatan dan bagian mesin), lalu Topik 57 dan 58 (setelan awal dan trial). Empat topik itu sudah cukup untuk mendampingi teknisi tanpa membahayakan diri sendiri. Sisanya menyusul di hari kerja berikutnya.
+  </div>
+
+  <div class="chips">
+    <a href="#t53">53 Keselamatan</a>
+    <a href="#t54">54 Kenali mesin</a>
+    <a href="#t55">55 Kenali mold</a>
+    <a href="#t56">56 Pasang mold</a>
+    <a href="#t57">57 Setelan awal</a>
+    <a href="#t58">58 Trial pertama</a>
+    <a href="#t59">59 Baca part</a>
+    <a href="#t60">60 Serah terima</a>
+  </div>
+
+  <!-- ============ 53 KESELAMATAN ============ -->
+  <section class="topic" id="t53">
+    <div class="topic-head">
+      <span class="badge">53</span>
+      <div><h2>Keselamatan Dulu, Baru Mesin</h2><p class="sub">Enam aturan yang tidak boleh dilanggar, bahkan oleh yang sudah 20 tahun bekerja</p></div>
+    </div>
+
+    <p class="lead">Hal pertama yang diajarkan di area injection molding bukan cara mencetak part, melainkan cara tidak terluka. Alasannya sederhana: mesin ini menghasilkan gaya yang jauh lebih besar daripada yang bisa ditahan manusia.</p>
+
+    <figure class="pola">
+      <img src="assets/img/operator-guard.jpg" alt="Operator bekerja di balik pelindung mesin">
+      <figcaption><b>Perhatikan pelindung di depan operator.</b> Pintu safety itu bukan aksesori: ia memblokir gerakan mold saat terbuka. Kebiasaan pertama yang harus dibangun adalah menutupnya, bukan mematikannya.</figcaption>
+    </figure>
+
+    <div class="warn">
+      <span class="lbl">Angka yang Perlu Direnungkan</span>
+      Mesin 150 ton menghasilkan gaya klem sekitar <b>150.000 kgf</b> — setara berat 150 mobil. Mold menutup dalam hitungan sepersekian detik. Tidak ada reaksi manusia yang cukup cepat, dan tidak ada tangan yang cukup kuat. Karena itu keselamatan di sini bukan soal kehati-hatian, tetapi soal <b>prosedur</b>.
+    </div>
+
+    <div class="grid2">
+      <div>
+        <h3 class="sec red">Enam Aturan Wajib</h3>
+        <ol class="steps">
+          <li><b>Jangan pernah masuk ke ruang antara dua platen</b> selama mesin dalam mode aktif — termasuk saat mold sedang terbuka dan mesin terlihat “diam”.</li>
+          <li><b>Selalu tutup safety gate</b> sebelum menjalankan siklus. Mesin modern memblokir gerakan bila gate terbuka; mesin lama belum tentu.</li>
+          <li><b>Matikan energi (LOTO)</b> sebelum memasang, melepas, atau menyentuh mold. Jangan hanya mengandalkan tombol stop.</li>
+          <li><b>Anggap semua permukaan logam panas.</b> Barrel 200–280 °C, mold 40–90 °C. Sarung tangan kain biasa tidak cukup untuk lelehan plastik.</li>
+          <li><b>Dua orang saat handling mold.</b> Satu mengoperasikan crane, satu memandu posisi. Mold 300 kg tidak bisa ditahan tangan.</li>
+          <li><b>Jangan pernah mengubah setelan “supaya cepat jadi”</b> tanpa memahami akibatnya — terutama tekanan klem dan mold protect.</li>
+        </ol>
+      </div>
+      <div>
+        <h3 class="sec blue">Risiko Nyata dan Pencegahannya</h3>
+        <table class="tbl tight">
+          <thead><tr><th>Risiko</th><th>Penyebab</th><th>Pencegahan</th></tr></thead>
+          <tbody>
+            <tr><td>Terjepit platen</td><td>Masuk area mold saat mesin aktif</td><td>Safety gate + LOTO</td></tr>
+            <tr><td>Luka bakar</td><td>Lelehan menyembur saat purge</td><td>Sarung tangan tahan panas, arah purge menjauhi badan</td></tr>
+            <tr><td>Mold jatuh</td><td>Sling salah titik, clamp kurang</td><td>Cek titik angkat, kencangkan 4 titik</td></tr>
+            <tr><td>Tersetrum</td><td>Panel terbuka, kabel heater rusak</td><td>Jangan buka panel, laporkan kabel telanjang</td></tr>
+            <tr><td>Tertimpa mold saat bongkar</td><td>Baut dilepas semua sebelum crane siap</td><td>Crane terpasang &amp; tegang sebelum baut dibuka</td></tr>
+          </tbody>
+        </table>
+        <div class="note" style="margin-top:8px">
+          <span class="lbl">Apa Itu LOTO</span>
+          <b>Lock Out – Tag Out</b>: energi dimatikan, dikunci, dan diberi label nama Anda. Selama kunci itu ada, tidak ada orang lain yang boleh menyalakan mesin. Ini standar, bukan formalitas.
+        </div>
+      </div>
+    </div>
+
+    <h3 class="sec green">Perlengkapan yang Harus Ada di Badan</h3>
+    <div class="grid3">
+      <div>
+        <ul class="tick" style="margin:0">
+          <li>Sepatu safety</li>
+          <li>Kacamata pelindung</li>
+          <li>Sarung tangan tahan panas</li>
+        </ul>
+      </div>
+      <div>
+        <ul class="tick" style="margin:0">
+          <li>Helm bila ada crane</li>
+          <li>Pakaian tidak longgar</li>
+          <li>Rambut tidak terurai</li>
+        </ul>
+      </div>
+      <div>
+        <ul class="tick" style="margin:0">
+          <li>Kunci L / tool set</li>
+          <li>Pyrometer</li>
+          <li>Mistar &amp; caliper</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="remember"><span class="star">★</span> Teknisi yang baik bukan yang paling cepat, tetapi yang pulang dengan tangan utuh</div>
+  </section>
+
+  <!-- ============ 54 KENALI MESIN ============ -->
+  <section class="topic" id="t54">
+    <div class="topic-head">
+      <span class="badge">54</span>
+      <div><h2>Kenali Mesin dalam 15 Menit</h2><p class="sub">Dua unit, satu panel, dan latihan tanpa material</p></div>
+    </div>
+
+    <p class="lead">Mesin injeksi sebenarnya hanya terdiri dari <b>dua unit</b> yang saling berhadapan. Semua bagian lain adalah pendukung salah satu dari keduanya. Kalau dua unit ini sudah jelas, membaca mesin apa pun — merek apa pun — akan mudah.</p>
+
+    <figure class="pola">
+      <img src="assets/img/mesin-foto.jpg" alt="Foto mesin injection molding">
+      <figcaption><b>Satu mesin, dua unit.</b> Dari sudut ini: unit clamping di kiri, unit injeksi di kanan, hopper di atas, dan panel kontrol di depan. Coba tunjuk kesebelas bagian pada mesin yang Anda hadapi hari ini.</figcaption>
+    </figure>
+
+    <figure class="fig">
+      <svg viewBox="0 0 700 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Skema dua unit mesin injection molding">
+        <rect x="0" y="0" width="700" height="280" fill="#fffefb"/>
+
+        <!-- tie bars (digambar lebih dulu agar berada di belakang) -->
+        <line x1="152" y1="80" x2="268" y2="80" stroke="#242424" stroke-width="3"/>
+        <line x1="152" y1="206" x2="268" y2="206" stroke="#242424" stroke-width="3"/>
+
+        <!-- clamping unit -->
+        <rect x="92" y="118" width="26" height="52" fill="#9a9a9a" stroke="#242424" stroke-width="1.3"/>
+        <rect x="118" y="86" width="18" height="124" fill="#8f8f8f" stroke="#242424" stroke-width="1.3"/>
+        <rect x="152" y="78" width="30" height="132" fill="#c9c9c9" stroke="#242424" stroke-width="1.3"/>
+        <rect x="182" y="92" width="34" height="102" fill="#4f8a4f" stroke="#242424" stroke-width="1.3"/>
+        <rect x="216" y="92" width="32" height="102" fill="#6fa96f" stroke="#242424" stroke-width="1.3"/>
+        <rect x="248" y="78" width="22" height="132" fill="#e2e2e2" stroke="#242424" stroke-width="1.3"/>
+
+        <!-- injection unit -->
+        <polygon points="270,112 300,104 300,146 270,138" fill="#b8342a" stroke="#242424" stroke-width="1.2"/>
+        <rect x="300" y="100" width="300" height="50" rx="6" fill="#e8e4d6" stroke="#242424" stroke-width="1.6"/>
+        <line x1="314" y1="125" x2="588" y2="125" stroke="#9a9a9a" stroke-width="2" stroke-dasharray="6 5"/>
+        <rect x="380" y="96" width="10" height="58" fill="#f2c14e" stroke="#242424" stroke-width="1"/>
+        <rect x="400" y="96" width="10" height="58" fill="#f2c14e" stroke="#242424" stroke-width="1"/>
+        <rect x="420" y="96" width="10" height="58" fill="#f2c14e" stroke="#242424" stroke-width="1"/>
+        <rect x="440" y="96" width="10" height="58" fill="#f2c14e" stroke="#242424" stroke-width="1"/>
+        <polygon points="470,40 520,40 508,80 482,80" fill="#cfd8e6" stroke="#242424" stroke-width="1.4"/>
+        <rect x="482" y="80" width="26" height="20" fill="#cfd8e6" stroke="#242424" stroke-width="1.4"/>
+
+        <!-- base -->
+        <rect x="40" y="210" width="620" height="12" rx="3" fill="#4d4d4d"/>
+
+        <!-- labels -->
+        <text x="495" y="30" font-family="Segoe UI" font-size="11" fill="#242424" text-anchor="middle">Hopper</text>
+        <text x="286" y="164" font-family="Segoe UI" font-size="11" fill="#242424" text-anchor="middle">Nozzle</text>
+        <text x="415" y="88" font-family="Segoe UI" font-size="10" fill="#a8720b" text-anchor="middle">Heater band</text>
+        <text x="215" y="72" font-family="Segoe UI" font-size="11" fill="#242424" text-anchor="middle">Mold</text>
+        <text x="560" y="88" font-family="Segoe UI" font-size="10.5" fill="#77705f" text-anchor="middle">Barrel</text>
+        <text x="606" y="128" font-family="Segoe UI" font-size="10" fill="#77705f" text-anchor="start">Screw</text>
+
+        <!-- captions -->
+        <text x="170" y="246" font-family="Segoe UI" font-size="12" font-weight="700" fill="#1b4fa0" text-anchor="middle">UNIT CLAMPING</text>
+        <text x="170" y="262" font-family="Segoe UI" font-size="10.5" fill="#77705f" text-anchor="middle">membuka &amp; menutup mold</text>
+        <text x="470" y="246" font-family="Segoe UI" font-size="12" font-weight="700" fill="#b8342a" text-anchor="middle">UNIT INJEKSI</text>
+        <text x="470" y="262" font-family="Segoe UI" font-size="10.5" fill="#77705f" text-anchor="middle">melelehkan &amp; menyuntik</text>
+      </svg>
+      <figcaption>Kiri: unit clamping — tugasnya hanya membuka, menutup, dan menahan mold. Kanan: unit injeksi — tugasnya melelehkan, mencampur, dan mendorong lelehan. Keduanya bertemu di nozzle yang menempel pada sprue bush mold.</figcaption>
+    </figure>
+
+    <div class="grid2">
+      <div>
+        <h3 class="sec blue">Panel yang Wajib Dikenali</h3>
+        <table class="tbl tight">
+          <thead><tr><th>Tombol / Layar</th><th>Fungsi</th></tr></thead>
+          <tbody>
+            <tr><td><b>Mold open / close</b></td><td>Membuka &amp; menutup mold secara manual</td></tr>
+            <tr><td><b>Mold protect</b></td><td>Menutup dengan tekanan rendah agar mold tidak rusak bila ada benda terselip</td></tr>
+            <tr><td><b>Ejector</b></td><td>Mendorong part keluar dari mold</td></tr>
+            <tr><td><b>Injection</b></td><td>Mendorong screw maju untuk mengisi mold</td></tr>
+            <tr><td><b>Screw recovery</b></td><td>Memutar screw untuk menyiapkan shot berikutnya</td></tr>
+            <tr><td><b>Purge</b></td><td>Membuang lelehan lama / kotor</td></tr>
+            <tr><td><b>Emergency stop</b></td><td>Menghentikan semua gerakan seketika</td></tr>
+            <tr><td><b>Mode</b></td><td>Manual · Semi-auto · Auto</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <h3 class="sec green">Latihan Pertama: Dry Cycle</h3>
+        <p style="margin:4px 0;color:var(--ink-2);font-size:13.5px">Tanpa material, tanpa mold terpasang (atau mold terpasang tapi tanpa injeksi):</p>
+        <ol class="steps">
+          <li>Tekan <b>mold close</b> pelan, amati platen bergerak.</li>
+          <li>Tekan <b>mold open</b>, amati urutannya.</li>
+          <li>Jalankan <b>ejector maju–mundur</b>.</li>
+          <li>Ulangi 10 kali sambil menyebut nama tiap bagian yang bergerak.</li>
+        </ol>
+        <div class="ok" style="margin-top:10px">
+          <span class="lbl">Target</span>
+          Bisa menunjuk dan menamai 10 bagian mesin tanpa melihat catatan: platen, tie bar, mold, nozzle, barrel, heater band, hopper, ejector, panel, emergency stop.
+        </div>
+      </div>
+    </div>
+
+    <div class="key">
+      <span class="lbl">Yang Sering Salah Dipahami Pemula</span>
+      <ul class="star" style="margin:0">
+        <li>Mengira <b>tekanan injeksi</b> yang disetel di layar adalah tekanan yang masuk ke mold. Bukan — layar menampilkan tekanan hidrolik; tekanan plastik = tekanan hidrolik × rasio intensifikasi. Lihat <a href="03-Parameter-Proses.html#t16" style="color:var(--blue)">Grup 03 topik 16</a>.</li>
+        <li>Mengira <b>suhu barrel</b> sama dengan suhu lelehan. Bukan — suhu sebenarnya diukur dengan pyrometer (topik 20).</li>
+        <li>Mengira <b>mold menutup</b> berarti siap injeksi. Harus ada <b>clamp force</b> yang menahan, kalau tidak mold akan terbuka saat injeksi.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ 55 KENALI MOLD ============ -->
+  <section class="topic" id="t55">
+    <div class="topic-head">
+      <span class="badge">55</span>
+      <div><h2>Kenali Mold Sebelum Dipasang</h2><p class="sub">Tujuh hal yang harus dicek sebelum mold naik ke mesin</p></div>
+    </div>
+
+    <p class="lead">Mold yang salah pasang bisa merusak mold, mesin, atau keduanya — dan biayanya jauh lebih besar daripada waktu yang dihemat karena tidak mengecek. Pemeriksaan di bawah ini memakan waktu 10 menit.</p>
+
+    <figure class="pola">
+      <img src="assets/img/mold-tangan.png" alt="Ilustrasi mold dan arah pengisian">
+      <figcaption><b>Yang dimaksud “mold” itu ini.</b> Bukan mesinnya — melainkan blok yang dipasang di antara dua platen, tempat lelehan masuk dan part terbentuk. Semua pemeriksaan di topik ini dilakukan pada benda ini.</figcaption>
+    </figure>
+
+    <div class="grid2u">
+      <div>
+        <h3 class="sec">Bagian Mold yang Perlu Dikenali</h3>
+        <ul class="kv">
+          <li><b>Cavity</b> — rongga pembentuk bagian luar produk.</li>
+          <li><b>Core</b> — bagian yang membentuk sisi dalam (lubang, dinding dalam).</li>
+          <li><b>Sprue bush</b> — tempat nozzle bersentuhan; lelehan masuk lewat sini.</li>
+          <li><b>Runner &amp; gate</b> — saluran dan pintu masuk lelehan ke cavity.</li>
+          <li><b>Ejector pin</b> — pin yang mendorong part keluar.</li>
+          <li><b>Water line</b> — saluran air pendingin di dalam mold.</li>
+          <li><b>Locating ring</b> — cincin yang memusatkan mold terhadap nozzle.</li>
+          <li><b>Clamp slot</b> — alur tempat baut klem mengunci mold ke platen.</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="sec red">Data yang Harus Dicatat dari Mold</h3>
+        <table class="tbl tight">
+          <tbody>
+            <tr><td>Nomor / nama mold</td><td><b>wajib</b></td></tr>
+            <tr><td>Jumlah cavity</td><td><b>wajib</b></td></tr>
+            <tr><td>Material yang dirancang</td><td><b>wajib</b></td></tr>
+            <tr><td>Tinggi mold (mm)</td><td>untuk daylight</td></tr>
+            <tr><td>Berat mold (kg)</td><td>untuk crane</td></tr>
+            <tr><td>Radius sprue bush</td><td>cocok dengan nozzle</td></tr>
+            <tr><td>Posisi &amp; ukuran water line</td><td>in / out</td></tr>
+            <tr><td>Jenis ejector</td><td>pin / sleeve / stripper</td></tr>
+          </tbody>
+        </table>
+        <div class="warn" style="margin-top:8px">
+          <span class="lbl">Peringatan</span>
+          Mold tanpa penandaan nomor dan jumlah cavity adalah sumber kesalahan yang mahal: part tercampur, setelan tertukar, dan riwayat proses hilang.
+        </div>
+      </div>
+    </div>
+
+    <h3 class="sec amber">Cek Cepat Sebelum Mold Naik</h3>
+    <div class="grid3">
+      <div>
+        <ul class="tick" style="margin:0">
+          <li>Permukaan mold bersih</li>
+          <li>Tidak ada karat / sisa part</li>
+          <li>Water line tidak tersumbat</li>
+        </ul>
+      </div>
+      <div>
+        <ul class="tick" style="margin:0">
+          <li>Locating ring terpasang</li>
+          <li>Sprue bush tidak aus</li>
+          <li>Ejector pin tidak bengkok</li>
+        </ul>
+      </div>
+      <div>
+        <ul class="tick" style="margin:0">
+          <li>Baut clamp lengkap</li>
+          <li>Sling &amp; shackle layak</li>
+          <li>Berat mold &lt; kapasitas crane</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 56 PASANG MOLD ============ -->
+  <section class="topic" id="t56">
+    <div class="topic-head">
+      <span class="badge">56</span>
+      <div><h2>Memasang Mold ke Mesin</h2><p class="sub">Dua belas langkah, satu urutan, tidak boleh dibalik</p></div>
+    </div>
+
+    <p class="lead">Urutan di bawah ini adalah urutan yang aman. Membalik urutan — misalnya menyambung selang air sebelum mold terkunci — adalah cara paling umum membuat mold jatuh atau selang putus.</p>
+
+    <figure class="pola">
+      <img src="assets/img/operator.jpg" alt="Operator di depan panel mesin">
+      <figcaption><b>Pemasangan adalah pekerjaan dua orang.</b> Satu mengoperasikan crane, satu memandu posisi dan mengencangkan baut. Bila hanya satu orang, mold besar berisiko jatuh atau tidak duduk rata.</figcaption>
+    </figure>
+
+    <h3 class="sec red">Urutan Pemasangan</h3>
+    <ol class="steps">
+      <li><b>Matikan energi dan kunci (LOTO).</b> Tutup valve udara/hidrolik bila ada.</li>
+      <li><b>Bersihkan kedua platen</b> dari sisa plastik, oli, dan karat. Permukaan kotor membuat mold tidak duduk rata.</li>
+      <li><b>Setel jarak platen</b> (mold thickness / daylight) agar sesuai tinggi mold. Jangan memaksa mold masuk dengan tekanan klem.</li>
+      <li><b>Pasang sling pada titik angkat mold</b> (bukan pada ejector pin atau selang). Pastikan shackle terpasang benar.</li>
+      <li><b>Angkat mold</b> perlahan, sejajarkan dengan platen tetap (fixed platen).</li>
+      <li><b>Masukkan locating ring</b> ke lubang platen tetap sampai duduk.</li>
+      <li><b>Kencangkan baut klem 4 titik</b> — pola menyilang, bertahap: kencangkan ringan semua, lalu kuatkan bertahap. Jangan mengencangkan satu titik sampai penuh sebelum yang lain.</li>
+      <li><b>Turunkan crane</b> sedikit agar berat mold sebagian ditahan mesin, lalu kencangkan final.</li>
+      <li><b>Lepas sling</b> setelah semua baut terpasang dan diperiksa.</li>
+      <li><b>Sambungkan selang air</b>: perhatikan arah <i>in</i> dan <i>out</i>. Tertukar tidak selalu merusak, tetapi membuat aliran tidak sesuai desain dan menimbulkan hot spot.</li>
+      <li><b>Sambungkan limit switch / sensor safety</b> mold (bila ada). Tanpa ini, mesin bisa menganggap mold selalu tertutup.</li>
+      <li><b>Uji gerak manual</b>: buka–tutup pelan dengan mode manual, tekanan rendah. Amati apakah ada suara tidak wajar, mold tidak sejajar, atau selang tertarik.</li>
+    </ol>
+
+    <div class="grid2">
+      <div>
+        <h3 class="sec blue">Setelan Mold Protect</h3>
+        <p style="margin:4px 0;color:var(--ink-2);font-size:13.5px"><b>Mold protect</b> adalah penutupan bertekanan rendah sebelum mold benar-benar rapat. Fungsinya: bila ada part tertinggal atau pin ejector belum mundur, mold berhenti — bukan menghancurkan dirinya sendiri.</p>
+        <ul class="star">
+          <li>Tekanan rendah: sekitar <b>5–15%</b> dari tekanan klem normal.</li>
+          <li>Posisi mulai mold protect: beberapa mm sebelum mold menyentuh.</li>
+          <li>Setelah mold menyentuh, baru naik ke tekanan klem penuh.</li>
+          <li>Jangan mematikan mold protect demi mempercepat siklus.</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="sec red">Kesalahan yang Merusak Mold</h3>
+        <ul class="cross">
+          <li>Baut klem hanya 2 titik, atau tidak dikencangkan menyilang.</li>
+          <li>Mold dipaksa masuk dengan tekanan klem.</li>
+          <li>Selang air tersambung sebelum mold terkunci — mold bergerak dan selang putus.</li>
+          <li>Mold protect dimatikan atau diset terlalu tinggi.</li>
+          <li>Ejector stroke diset lebih panjang dari desain → pin menembus cavity.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="ok">
+      <span class="lbl">Checklist Selesai Pasang</span>
+      4 baut klem kencang · sling sudah lepas · selang air terpasang benar dan tidak bocor · limit switch tersambung · mold protect aktif · gerak buka–tutup halus · ejector bergerak penuh tanpa menyentuh cavity.
+    </div>
+  </section>
+
+  <!-- ============ 57 SETELAN AWAL ============ -->
+  <section class="topic" id="t57">
+    <div class="topic-head">
+      <span class="badge">57</span>
+      <div><h2>Setelan Awal Sebelum Injeksi Pertama</h2><p class="sub">Urutan menyetel: panas dulu, baru aliran, baru tekanan</p></div>
+    </div>
+
+    <p class="lead">Prinsipnya satu: <b>suhu lebih dulu, karena suhu menentukan segalanya</b>. Menyetel tekanan sebelum suhu stabil sama dengan mengukur sesuatu yang masih berubah.</p>
+
+    <h3 class="sec blue">Urutan yang Benar</h3>
+    <div class="flow">
+      <span class="node">1. Suhu barrel</span><span class="arr">→</span>
+      <span class="node">2. Soaking</span><span class="arr">→</span>
+      <span class="node">3. Purge</span><span class="arr">→</span>
+      <span class="node">4. Suhu mold</span><span class="arr">→</span>
+      <span class="node">5. Shot size</span><span class="arr">→</span>
+      <span class="node">6. Kecepatan</span><span class="arr">→</span>
+      <span class="node">7. Tekanan</span>
+    </div>
+
+    <div class="grid2">
+      <div>
+        <h3 class="sec">Setelan Awal yang Konservatif</h3>
+        <table class="tbl tight">
+          <thead><tr><th>Parameter</th><th>Titik awal</th></tr></thead>
+          <tbody>
+            <tr><td>Suhu barrel</td><td>Rentang tengah dari TDS material</td></tr>
+            <tr><td>Soaking time</td><td>20–30 menit setelah suhu tercapai</td></tr>
+            <tr><td>Suhu mold</td><td>Rentang tengah dari TDS</td></tr>
+            <tr><td>Kecepatan injeksi</td><td>30–50% dari kemampuan mesin</td></tr>
+            <tr><td>Tekanan injeksi</td><td>50–70% dari tekanan maksimum</td></tr>
+            <tr><td>Back pressure</td><td>Rendah dulu (5–15 bar plastik)</td></tr>
+            <tr><td>Screw RPM</td><td>40–60 rpm</td></tr>
+            <tr><td>Holding pressure</td><td>±40% dari tekanan transfer</td></tr>
+            <tr><td>Cooling time</td><td>Hitung dengan rumus Grup 04, jangan menebak</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <h3 class="sec amber">Tiga Hal yang Sering Dilewatkan</h3>
+        <ul class="kv">
+          <li><b>Soaking.</b> Heater mencapai suhu setting jauh lebih cepat daripada lelehan di dalam barrel benar-benar merata. Menginjeksi sebelum soaking = part pertama selalu cacat.</li>
+          <li><b>Purge.</b> Material lama di dalam barrel sudah terdegradasi. Buang dulu sampai lelehan keluar bersih dan warnanya seragam.</li>
+          <li><b>Shot size.</b> Harus dihitung dari volume part × jumlah cavity, ditambah margin. Kalau terlalu besar, lelehan tinggal terlalu lama di barrel dan terdegradasi.</li>
+        </ul>
+        <div class="key" style="margin-top:8px">
+          <span class="lbl">Aturan Praktis</span>
+          Lebih baik <b>kurang</b> daripada <b>lebih</b>. Kekurangan mudah ditambah dan mudah dilihat (short shot). Kelebihan menghasilkan flash, overpack, dan mold sulit dibuka — dan tidak selalu terlihat sampai part ditimbang.
+        </div>
+      </div>
+    </div>
+
+    <div class="warn">
+      <span class="lbl">Jangan Dilakukan di Trial Pertama</span>
+      Jangan menaikkan <b>tekanan klem</b> untuk menutupi flash, jangan menaikkan <b>suhu</b> untuk menutupi short shot, dan jangan memperpanjang <b>holding time</b> untuk menutupi sink mark. Ketiganya menutupi gejala, bukan menyelesaikan sebab — dan membuat proses tidak bisa diulang.
+    </div>
+  </section>
+
+  <!-- ============ 58 TRIAL PERTAMA ============ -->
+  <section class="topic" id="t58">
+    <div class="topic-head">
+      <span class="badge">58</span>
+      <div><h2>Trial Pertama: Lima Langkah Sampai Part Utuh</h2><p class="sub">Metode short shot — mengisi mold sedikit demi sedikit, bukan langsung penuh</p></div>
+    </div>
+
+    <p class="lead">Pemula biasanya langsung menyetel semua parameter lalu bingung ketika part cacat. Cara yang benar: <b>mulai dari mold yang belum terisi penuh</b>, lalu naikkan sedikit demi sedikit. Dengan begitu, setiap perubahan terlihat efeknya.</p>
+
+    <h3 class="sec blue">Lima Langkah</h3>
+    <ol class="steps">
+      <li><b>Mulai dari shot pendek.</b> Setel volume injeksi sekitar 60–70% perkiraan. Hasilnya pasti short shot — dan itu memang tujuannya.</li>
+      <li><b>Naikkan volume bertahap.</b> Tambah 5% per percobaan sampai cavity terisi <b>95–98%</b>. Titik ini menjadi dasar penentuan <b>V/P changeover</b> (posisi screw saat berpindah dari kecepatan ke tekanan).</li>
+      <li><b>Aktifkan holding.</b> Mulai dari ±40% tekanan transfer, waktu 2–3 detik. Tambah holding sampai <b>berat part stabil</b>.</li>
+      <li><b>Timbang part berulang.</b> Ambil 5 shot berturut-turut. Bila selisih berat &lt; 0,5%, proses sudah stabil. Bila masih naik-turun, holding time belum cukup.</li>
+      <li><b>Setel cooling.</b> Kurangi cooling time bertahap sampai part mulai berubah bentuk saat dikeluarkan (melengkung, lengket, ejector menembus), lalu tambahkan kembali 2–3 detik sebagai batas aman.</li>
+    </ol>
+
+    <div class="grid2">
+      <div>
+        <h3 class="sec green">Mengapa Harus Short Shot</h3>
+        <ul class="tick">
+          <li>Terlihat jelas kapan mold mulai terisi penuh.</li>
+          <li>Kecepatan injeksi bisa dinilai dari pola pengisian, bukan dari perasaan.</li>
+          <li>Titik transfer ditentukan dari data, bukan dari setelan warisan.</li>
+          <li>Mencegah overpack yang bisa merusak mold.</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="sec red">Cushion: Angka yang Sering Dilupakan</h3>
+        <p style="margin:4px 0;color:var(--ink-2);font-size:13.5px"><b>Cushion</b> adalah sisa lelehan di depan screw setelah holding selesai. Fungsinya sebagai cadangan agar tekanan holding tetap bisa bekerja.</p>
+        <ul class="star">
+          <li>Target: <b>5–10%</b> dari panjang stroke injeksi.</li>
+          <li>Cushion = 0 → mold tidak terisi penuh atau holding tidak bekerja.</li>
+          <li>Cushion terlalu besar → material tinggal terlalu lama, berisiko degradasi.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 class="sec amber">Gejala Pertama dan Tindakan Awal</h3>
+    <table class="tbl">
+      <thead class="blue"><tr><th style="width:22%">Gejala</th><th style="width:40%">Kemungkinan penyebab</th><th>Tindakan pertama</th></tr></thead>
+      <tbody>
+        <tr><td><b>Short shot</b> (part tidak penuh)</td><td>Volume kurang, kecepatan terlalu rendah, udara terperangkap, gate terlalu kecil</td><td>Naikkan volume 5%, lalu naikkan kecepatan bertahap</td></tr>
+        <tr><td><b>Flash</b> (ada sirip di parting line)</td><td>Clamp force kurang, holding terlalu tinggi, suhu leleh terlalu tinggi</td><td>Turunkan holding 10%, cek clamp force, cek suhu</td></tr>
+        <tr><td><b>Sink mark</b> (cekung di permukaan)</td><td>Holding kurang / waktu terlalu singkat, dinding terlalu tebal</td><td>Perpanjang holding time 0,5 detik, lalu naikkan holding sedikit</td></tr>
+        <tr><td><b>Silver streak</b> (garis perak)</td><td>Material lembap, gas terperangkap, dekompresi kurang</td><td>Cek pengeringan material, cek dekompresi &amp; vent</td></tr>
+        <tr><td><b>Part lengket / sulit keluar</b></td><td>Cooling terlalu singkat, draft angle kurang, vacuum</td><td>Tambah cooling 2 detik, cek ejector</td></tr>
+        <tr><td><b>Warpage</b> (melengkung)</td><td>Pendinginan tidak merata, suhu mold tidak seimbang</td><td>Cek suhu kedua sisi mold, seimbangkan cooling</td></tr>
+      </tbody>
+    </table>
+
+    <div class="remember"><span class="star">★</span> Satu perubahan, satu pengamatan — jangan mengubah tiga parameter sekaligus</div>
+  </section>
+
+  <!-- ============ 59 BACA PART ============ -->
+  <section class="topic" id="t59">
+    <div class="topic-head">
+      <span class="badge">59</span>
+      <div><h2>Membaca Part: Lulus atau Tidak</h2><p class="sub">Pemeriksaan visual berurutan, lalu pemeriksaan berat</p></div>
+    </div>
+
+    <p class="lead">Part yang “kelihatan bagus” belum tentu lulus. Pemeriksaan dilakukan dengan urutan tetap supaya tidak ada yang terlewat — bukan dengan melihat sekilas lalu memutuskan.</p>
+
+    <figure class="pola">
+      <img src="assets/img/mesin-part.jpg" alt="Part hijau baru keluar dari mold, dipegang oleh penjepit robot">
+      <figcaption><b>Part yang baru keluar dari mold.</b> Masih hangat, masih mengkilap, dan belum tentu lulus. Pemeriksaan dilakukan sekarang — bukan setelah part dingin dan sudah masuk krat, karena beberapa cacat hanya terlihat saat part masih panas.</figcaption>
+    </figure>
+
+    <div class="grid2u">
+      <div>
+        <h3 class="sec">Urutan Pemeriksaan Visual</h3>
+        <ol class="steps">
+          <li><b>Kelengkapan bentuk</b> — semua sisi terbentuk, tidak ada short shot.</li>
+          <li><b>Parting line</b> — tidak ada flash, tidak ada step.</li>
+          <li><b>Warna</b> — seragam, tidak ada bintik hitam atau garis perak.</li>
+          <li><b>Permukaan</b> — tidak ada sink mark, flow mark, atau bekas jetting.</li>
+          <li><b>Weld line</b> — ada di posisi yang diizinkan desain, tidak membuka.</li>
+          <li><b>Bekas ejector</b> — tidak menonjol, tidak menusuk.</li>
+          <li><b>Gate vestige</b> — sisa gate tidak mengganggu fungsi atau penampilan.</li>
+          <li><b>Dimensi kritis</b> — ukur titik yang tercantum di drawing, bukan yang mudah diukur.</li>
+        </ol>
+      </div>
+      <div>
+        <h3 class="sec green">Berat Part sebagai Alat Kontrol</h3>
+        <p style="margin:4px 0;color:var(--ink-2);font-size:13.5px">Berat part adalah indikator paling murah dan paling cepat untuk mengetahui apakah proses masih stabil. Dimensi bisa lolos toleransi sementara proses sudah bergeser.</p>
+        <table class="tbl tight">
+          <tbody>
+            <tr><td>Berat turun perlahan</td><td>Material tersumbat / check ring aus</td></tr>
+            <tr><td>Berat naik perlahan</td><td>Suhu naik, holding berlebih</td></tr>
+            <tr><td>Berat naik-turun</td><td>Holding time kurang / cushion tidak stabil</td></tr>
+            <tr><td>Berat tiba-tiba beda</td><td>Material ganti, mold kotor, cavity tersumbat</td></tr>
+          </tbody>
+        </table>
+        <div class="ok" style="margin-top:8px">
+          <span class="lbl">Aturan Praktis</span>
+          Timbang 5 part setiap awal shift. Selisih antar part &lt; 0,5% = proses stabil. Lebih dari itu, jangan diabaikan — cari sebabnya sebelum menjadi cacat massal.
+        </div>
+      </div>
+    </div>
+
+    <h3 class="sec red">Rujukan Cacat</h3>
+    <table class="tbl">
+      <thead class="red"><tr><th style="width:26%">Cacat</th><th>Ciri yang terlihat</th><th style="width:18%">Rujukan</th></tr></thead>
+      <tbody>
+        <tr><td><b>Burn mark</b></td><td>Bekas gosong hitam, biasanya di ujung aliran atau dekat vent</td><td><a href="05-Defect-Cacat-Produk.html" style="color:var(--blue)">Grup 05</a></td></tr>
+        <tr><td><b>Weld line</b></td><td>Garis samar tempat dua aliran bertemu</td><td><a href="05-Defect-Cacat-Produk.html" style="color:var(--blue)">Grup 05</a></td></tr>
+        <tr><td><b>Sink mark</b></td><td>Cekungan halus di permukaan tebal</td><td><a href="05-Defect-Cacat-Produk.html" style="color:var(--blue)">Grup 05</a></td></tr>
+        <tr><td><b>Air trap</b></td><td>Gelembung / bercak terbakar di titik akhir pengisian</td><td><a href="05-Defect-Cacat-Produk.html" style="color:var(--blue)">Grup 05</a></td></tr>
+        <tr><td><b>Silver streak</b></td><td>Garis keperakan searah aliran</td><td><a href="05-Defect-Cacat-Produk.html" style="color:var(--blue)">Grup 05</a></td></tr>
+        <tr><td><b>Warpage</b></td><td>Part melengkung / tidak rata setelah dingin</td><td><a href="05-Defect-Cacat-Produk.html" style="color:var(--blue)">Grup 05</a></td></tr>
+        <tr><td><b>Jetting</b></td><td>Garis berkelok seperti cacing di dekat gate</td><td><a href="05-Defect-Cacat-Produk.html" style="color:var(--blue)">Grup 05</a></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ============ 60 SERAH TERIMA ============ -->
+  <section class="topic" id="t60">
+    <div class="topic-head">
+      <span class="badge">60</span>
+      <div><h2>Menyerahkan Proses ke Produksi</h2><p class="sub">Proses yang tidak dicatat akan hilang begitu mesin dimatikan</p></div>
+    </div>
+
+    <p class="lead">Trial yang berhasil tetapi tidak didokumentasikan akan hilang pada shift berikutnya. Karena itu langkah terakhir bukan “part jadi”, melainkan <b>parameter tercatat dan disepakati</b>.</p>
+
+    <div class="grid2">
+      <div>
+        <h3 class="sec blue">Yang Harus Tercatat</h3>
+        <ul class="dash">
+          <li>Nomor mold &amp; mesin yang dipakai</li>
+          <li>Material, warna, dan nomor batch</li>
+          <li>Suhu barrel per zona + suhu leleh hasil ukur</li>
+          <li>Suhu mold (sisi cavity &amp; core)</li>
+          <li>Shot size &amp; posisi transfer</li>
+          <li>Profil kecepatan injeksi</li>
+          <li>Tekanan injeksi (plastik &amp; hidrolik)</li>
+          <li>Holding pressure &amp; holding time</li>
+          <li>Cushion</li>
+          <li>Cooling time &amp; cycle time</li>
+          <li>Back pressure &amp; screw RPM</li>
+          <li>Berat part (acuan)</li>
+          <li>Foto part OK + titik pemeriksaan</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="sec red">Siapa Boleh Mengubah Apa</h3>
+        <table class="tbl tight">
+          <thead><tr><th>Parameter</th><th class="c">Boleh diubah</th></tr></thead>
+          <tbody>
+            <tr><td>Cooling time</td><td class="c"><span class="lvl-tag a">Operator</span></td></tr>
+            <tr><td>Suhu mold (±5 °C)</td><td class="c"><span class="lvl-tag a">Operator</span></td></tr>
+            <tr><td>Holding pressure / time</td><td class="c"><span class="lvl-tag b">Teknisi</span></td></tr>
+            <tr><td>Kecepatan &amp; volume injeksi</td><td class="c"><span class="lvl-tag b">Teknisi</span></td></tr>
+            <tr><td>Suhu barrel</td><td class="c"><span class="lvl-tag b">Teknisi</span></td></tr>
+            <tr><td>Clamp force &amp; mold protect</td><td class="c"><span class="lvl-tag c">Engineer</span></td></tr>
+            <tr><td>Perubahan desain mold</td><td class="c"><span class="lvl-tag c">Engineer</span></td></tr>
+          </tbody>
+        </table>
+        <p style="font-size:12.5px;color:var(--ink-3);margin:6px 0 0">Tabel ini mencegah dua hal sekaligus: operator mengubah hal yang tidak dipahaminya, dan teknisi dipanggil untuk hal yang seharusnya bisa ditangani operator.</p>
+      </div>
+    </div>
+
+    <h3 class="sec green">Serah Terima ke Operator</h3>
+    <ol class="steps">
+      <li><b>Tunjukkan part OK dan part NG</b> secara fisik — bukan dijelaskan, tetapi dipegang.</li>
+      <li><b>Tunjukkan titik pemeriksaan</b> yang wajib dilihat setiap kali mengambil part.</li>
+      <li><b>Jelaskan batas kewenangan</b>: apa yang boleh diubah, apa yang harus dilaporkan.</li>
+      <li><b>Serahkan parameter sheet</b> yang ditempel di mesin, bukan disimpan di komputer.</li>
+      <li><b>Tetapkan interval patrol</b> dan apa yang dicatat (berat, penampakan, jumlah reject).</li>
+    </ol>
+
+    <div class="key">
+      <span class="lbl">Uji Diri: Sudah Layak Menjalankan Sendiri?</span>
+      <ul class="star" style="margin:0">
+        <li>Bisa menjelaskan <b>mengapa</b> setiap angka dipilih, bukan hanya berapa nilainya.</li>
+        <li>Bisa memprediksi apa yang terjadi bila satu parameter dinaikkan.</li>
+        <li>Bisa memasang mold tanpa mengingat langkah 1–12 di catatan.</li>
+        <li>Bisa menentukan titik transfer dari hasil short shot, bukan dari angka warisan.</li>
+        <li>Bisa membedakan cacat yang berasal dari mesin, mold, material, dan setelan.</li>
+      </ul>
+    </div>
+
+    <div class="remember"><span class="star">★</span> Proses yang baik adalah proses yang bisa diulang oleh orang lain, bukan hanya oleh orang yang menemukannya</div>
+  </section>
+
+  <nav class="pager">
+    <a href="08-Decoupled-Molding.html"><span class="dir">Sebelumnya</span>Grup 08 — Decoupled Molding</a>
+    <a href="10-Glosarium-Istilah.html" style="text-align:right"><span class="dir">Berikutnya</span>Grup 10 — Glosarium Istilah</a>
+  </nav>
+
+</main>
+</body>
+</html>

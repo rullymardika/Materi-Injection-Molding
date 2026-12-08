@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grup 11 — Lembar Kerja &amp; Latihan | Catatan Injection Molding</title>
+<link rel="stylesheet" href="assets/fonts/kalam.css">
+<link rel="stylesheet" href="assets/catatan.css">
+</head>
+<body>
+
+<nav class="topbar">
+  <span class="brand">Catatan Teknisi</span>
+  <span class="sp"></span>
+  <a href="index.html">Indeks</a>
+  <a href="01-Dasar-dan-Siklus-Proses.html">01 Dasar</a>
+  <a href="02-Komponen-Mesin.html">02 Komponen</a>
+  <a href="03-Parameter-Proses.html">03 Parameter</a>
+  <a href="04-Perhitungan-dan-Optimasi.html">04 Hitung</a>
+  <a href="05-Defect-Cacat-Produk.html">05 Defect</a>
+  <a href="06-Process-Window-Scientific-Molding.html">06 Window</a>
+  <a href="07-Kualifikasi-Mesin-Mold.html">07 Kualifikasi</a>
+  <a href="08-Decoupled-Molding.html">08 Decoupled</a>
+  <a href="09-Panduan-Pemula.html">09 Pemula</a>
+  <a href="10-Glosarium-Istilah.html">10 Istilah</a>
+  <a href="11-Lembar-Kerja-dan-Latihan.html" class="on">11 Lembar Kerja</a>
+</nav>
+
+<main class="page">
+
+  <header class="hero">
+    <span class="kicker">Grup 11 · 4 Topik · 6 Lembar Kerja</span>
+    <h1>Lembar Kerja &amp; <span class="hl">Latihan</span></h1>
+    <p class="sub">Sepuluh grup sebelumnya menjelaskan cara kerja. Grup ini yang membuatnya bisa dipakai: enam lembar kerja siap cetak untuk dibawa ke mesin, sepuluh soal hitung dan analisa beserta kuncinya, serta 20 soal pre-test/post-test untuk mengukur pemahaman sebelum dan sesudah pelatihan.</p>
+    <div class="meta">Topik 67–70 · Lembar kerja pelatihan</div>
+  </header>
+
+  <div class="warn">
+    <span class="lbl">Batas Pemakaian</span>
+    Lembar kerja di grup ini adalah <b>alat bantu pelatihan</b>, bukan formulir SMM terkendali. Untuk dipakai sebagai rekaman produksi resmi, formulir harus diterbitkan lewat pengendalian dokumen — nomor, revisi, dan persetujuan — sesuai klausul 7.5 ISO 9001:2015. Isinya boleh diadopsi; jalur penerbitannya tetap harus ditempuh.
+  </div>
+
+  <div class="chips">
+    <a href="#t67">67 Peta lembar kerja</a>
+    <a href="#t68">68 Enam form siap cetak</a>
+    <a href="#t69">69 Latihan &amp; kunci</a>
+    <a href="#t70">70 Pre-test / post-test</a>
+  </div>
+
+  <!-- ==================== 67 ==================== -->
+  <section class="topic" id="t67">
+    <div class="topic-head">
+      <span class="badge">67</span>
+      <div><h2>Peta Lembar Kerja</h2><p class="sub">Lembar mana dipakai pada tahap mana</p></div>
+    </div>
+
+    <p class="lead">Kesalahan yang paling sering terjadi bukan pada setelan mesin, melainkan pada pencatatan: angka yang benar diukur, lalu hilang karena tidak ditulis, atau ditulis tanpa identitas sehingga tidak bisa ditelusuri. Enam lembar berikut menutup celah itu — satu lembar untuk satu tujuan, bukan satu lembar untuk semua hal.</p>
+
+    <figure class="anim">
+      <svg viewBox="0 0 700 170" role="img" aria-label="Siklus lima langkah lembar kerja: ukur, catat, bandingkan, putuskan, simpan">
+        <rect x="1" y="1" width="698" height="168" rx="8" fill="#fffefb" stroke="#8d8471" stroke-width="1.6"/>
+        <text x="22" y="24" font-family="Segoe UI" font-size="9" letter-spacing=".6" fill="#77705f">SATU PUTARAN KERJA — DATA MENTAH BERUBAH MENJADI KEPUTUSAN</text>
+
+        <g>
+          <rect x="18" y="38" width="112" height="44" rx="4" fill="#f4f1e6" stroke="#8d8471" stroke-width="1.6"/>
+          <text x="74" y="58" font-family="Segoe UI" font-size="11.5" font-weight="700" fill="#242424" text-anchor="middle">1 · UKUR</text>
+          <text x="74" y="73" font-family="Segoe UI" font-size="8.5" fill="#77705f" text-anchor="middle">berat, dimensi, waktu</text>
+          <text x="74" y="99" font-family="Segoe UI" font-size="8.5" fill="#a09a8a" text-anchor="middle">alat ukur terkalibrasi</text>
+        </g>
+        <g>
+          <rect x="152" y="38" width="112" height="44" rx="4" fill="#f4f1e6" stroke="#8d8471" stroke-width="1.6"/>
+          <text x="208" y="58" font-family="Segoe UI" font-size="11.5" font-weight="700" fill="#242424" text-anchor="middle">2 · CATAT</text>
+          <text x="208" y="73" font-family="Segoe UI" font-size="8.5" fill="#77705f" text-anchor="middle">angka + satuan</text>
+          <text x="208" y="99" font-family="Segoe UI" font-size="8.5" fill="#a09a8a" text-anchor="middle">bukan “normal / OK”</text>
+        </g>
+        <g>
+          <rect x="286" y="38" width="112" height="44" rx="4" fill="#f4f1e6" stroke="#8d8471" stroke-width="1.6"/>
+          <text x="342" y="58" font-family="Segoe UI" font-size="11.5" font-weight="700" fill="#242424" text-anchor="middle">3 · BANDINGKAN</text>
+          <text x="342" y="73" font-family="Segoe UI" font-size="8.5" fill="#77705f" text-anchor="middle">terhadap ambang</text>
+          <text x="342" y="99" font-family="Segoe UI" font-size="8.5" fill="#a09a8a" text-anchor="middle">6% · 3% · 14%</text>
+        </g>
+        <g>
+          <rect x="420" y="38" width="112" height="44" rx="4" fill="#f4f1e6" stroke="#8d8471" stroke-width="1.6"/>
+          <text x="476" y="58" font-family="Segoe UI" font-size="11.5" font-weight="700" fill="#242424" text-anchor="middle">4 · PUTUSKAN</text>
+          <text x="476" y="73" font-family="Segoe UI" font-size="8.5" fill="#77705f" text-anchor="middle">lanjut / perbaiki</text>
+          <text x="476" y="99" font-family="Segoe UI" font-size="8.5" fill="#a09a8a" text-anchor="middle">satu keputusan, satu alasan</text>
+        </g>
+        <g>
+          <rect x="554" y="38" width="112" height="44" rx="4" fill="#e9f5ee" stroke="#1d6f4a" stroke-width="1.6"/>
+          <text x="610" y="58" font-family="Segoe UI" font-size="11.5" font-weight="700" fill="#1d6f4a" text-anchor="middle">5 · SIMPAN</text>
+          <text x="610" y="73" font-family="Segoe UI" font-size="8.5" fill="#77705f" text-anchor="middle">jadi acuan shift berikut</text>
+          <text x="610" y="99" font-family="Segoe UI" font-size="8.5" fill="#a09a8a" text-anchor="middle">per mold, per part</text>
+        </g>
+
+        <path d="M132 60 h14" stroke="#8d8471" stroke-width="1.4" class="alir"/>
+        <path d="M147 56 l6 4 l-6 4 z" fill="#8d8471"/>
+        <path d="M266 60 h14" stroke="#8d8471" stroke-width="1.4" class="alir" style="animation-delay:.4s"/>
+        <path d="M281 56 l6 4 l-6 4 z" fill="#8d8471"/>
+        <path d="M400 60 h14" stroke="#8d8471" stroke-width="1.4" class="alir" style="animation-delay:.8s"/>
+        <path d="M415 56 l6 4 l-6 4 z" fill="#8d8471"/>
+        <path d="M534 60 h14" stroke="#8d8471" stroke-width="1.4" class="alir" style="animation-delay:1.2s"/>
+        <path d="M549 56 l6 4 l-6 4 z" fill="#8d8471"/>
+
+        <path d="M610 86 v40 H74 v-40" fill="none" stroke="#b8342a" stroke-width="1.2" stroke-dasharray="5 7" class="alir"/>
+        <path d="M70 90 l4 -8 l4 8 z" fill="#b8342a"/>
+        <text x="342" y="144" font-family="Segoe UI" font-size="8.5" fill="#b8342a" text-anchor="middle">ulangi setiap ganti mold, ganti lot material, atau ada reject berulang</text>
+        <text x="342" y="160" font-family="Segoe UI" font-size="8" fill="#a09a8a" text-anchor="middle">tanpa langkah 5, pekerjaan yang sama harus diulang dari nol oleh shift berikutnya</text>
+      </svg>
+      <figcaption>Lembar kerja bukan formalitas administratif. Fungsinya menahan angka tetap di tempatnya sampai orang berikutnya membutuhkannya — inilah yang membedakan proses yang bisa diulang dari proses yang bergantung pada orang tertentu.</figcaption>
+    </figure>
+
+    <h3 class="sec blue">Enam Lembar dan Waktu Pakainya</h3>
+    <table class="tbl">
+      <thead class="blue"><tr><th style="width:14%">Kode</th><th style="width:26%">Lembar</th><th>Dipakai pada tahap</th><th style="width:16%">Acuan</th></tr></thead>
+      <tbody>
+        <tr><td><b>LK-TRN-01</b></td><td>Checklist persiapan</td><td>Sebelum mold dipasang — memastikan mesin, mold, material, dan keselamatan siap</td><td>Grup 09</td></tr>
+        <tr><td><b>LK-TRN-02</b></td><td>Setup &amp; parameter</td><td>Saat setelan awal dan setiap ganti mold; menjadi acuan setelan yang dikunci</td><td>Grup 03, 08</td></tr>
+        <tr><td><b>LK-TRN-03</b></td><td>Fill study</td><td>Saat menentukan posisi V/P changeover dan shot size</td><td>Grup 03, 06</td></tr>
+        <tr><td><b>LK-TRN-04</b></td><td>Kualifikasi mesin &amp; mold</td><td>Sebelum proses dinyatakan layak — empat uji dengan ambang angka</td><td>Grup 07</td></tr>
+        <tr><td><b>LK-TRN-05</b></td><td>Validasi &amp; serah terima</td><td>Akhir trial, sebelum produksi massal berjalan</td><td>Grup 07, 09</td></tr>
+        <tr><td><b>LK-TRN-06</b></td><td>Log cacat &amp; tindakan</td><td>Setiap ada reject berulang atau cacat yang sama muncul lagi</td><td>Grup 05</td></tr>
+      </tbody>
+    </table>
+
+  </section>
+
+  <!-- ==================== 68 ==================== -->
+  <section class="topic" id="t68">
+    <div class="topic-head">
+      <span class="badge">68</span>
+      <div><h2>Enam Form Siap Cetak</h2><p class="sub">Struktur, cara isi, dan contoh pengisian</p></div>
+    </div>
+
+    <p class="lead">Semua lembar disusun dengan pola yang sama: identitas di atas, data terukur di tengah, keputusan dan tanda tangan di bawah. Pola ini sengaja dibuat seragam supaya orang yang sudah terbiasa dengan satu lembar langsung paham membaca lembar lainnya.</p>
+
+    <figure class="anim">
+      <svg viewBox="0 0 700 300" role="img" aria-label="Anatomi lembar kerja: identitas di atas, data terukur di tengah, tanda tangan di bawah">
+        <rect x="1" y="1" width="698" height="298" rx="8" fill="#fffefb" stroke="#8d8471" stroke-width="1.6"/>
+
+        <rect x="230" y="18" width="250" height="264" fill="#fff" stroke="#242424" stroke-width="1.8"/>
+        <rect x="230" y="18" width="250" height="48" fill="#fbf7ec"/>
+        <line x1="230" y1="66" x2="480" y2="66" stroke="#242424" stroke-width="1.4"/>
+        <text x="242" y="36" font-family="Segoe UI" font-size="8" letter-spacing="1" font-weight="700" fill="#77705f">IDENTITAS</text>
+        <line x1="242" y1="46" x2="330" y2="46" stroke="#c9c0a8" stroke-width="1"/>
+        <line x1="340" y1="46" x2="468" y2="46" stroke="#c9c0a8" stroke-width="1"/>
+        <line x1="242" y1="56" x2="468" y2="56" stroke="#c9c0a8" stroke-width="1"/>
+
+        <line x1="242" y1="84" x2="468" y2="84" stroke="#ddd5c2" stroke-width="1"/>
+        <line x1="242" y1="104" x2="468" y2="104" stroke="#ddd5c2" stroke-width="1"/>
+        <line x1="242" y1="124" x2="468" y2="124" stroke="#ddd5c2" stroke-width="1"/>
+        <line x1="242" y1="144" x2="468" y2="144" stroke="#ddd5c2" stroke-width="1"/>
+        <line x1="242" y1="164" x2="468" y2="164" stroke="#ddd5c2" stroke-width="1"/>
+        <line x1="242" y1="184" x2="468" y2="184" stroke="#ddd5c2" stroke-width="1"/>
+        <line x1="242" y1="204" x2="468" y2="204" stroke="#ddd5c2" stroke-width="1"/>
+        <line x1="242" y1="224" x2="468" y2="224" stroke="#ddd5c2" stroke-width="1"/>
+
+        <rect x="242" y="238" width="68" height="30" fill="none" stroke="#c9c0a8" stroke-width="1"/>
+        <rect x="320" y="238" width="68" height="30" fill="none" stroke="#c9c0a8" stroke-width="1"/>
+        <rect x="398" y="238" width="70" height="30" fill="none" stroke="#c9c0a8" stroke-width="1"/>
+
+        <text x="214" y="40" text-anchor="end" font-family="Segoe UI" font-size="10" font-weight="700" fill="#1b4fa0">1 · Identitas</text>
+        <text x="214" y="53" text-anchor="end" font-family="Segoe UI" font-size="8.5" fill="#77705f">part, mold, mesin, tanggal</text>
+        <text x="214" y="140" text-anchor="end" font-family="Segoe UI" font-size="10" font-weight="700" fill="#a8720b">2 · Data terukur</text>
+        <text x="214" y="153" text-anchor="end" font-family="Segoe UI" font-size="8.5" fill="#77705f">parameter &amp; hasil ukur</text>
+        <text x="214" y="252" text-anchor="end" font-family="Segoe UI" font-size="10" font-weight="700" fill="#1d6f4a">3 · Tanda tangan</text>
+        <text x="214" y="265" text-anchor="end" font-family="Segoe UI" font-size="8.5" fill="#77705f">setter, QC, produksi</text>
+
+        <path d="M222 38 h6" stroke="#1b4fa0" stroke-width="1.2" stroke-dasharray="2 2"/>
+        <path d="M222 138 h6" stroke="#a8720b" stroke-width="1.2" stroke-dasharray="2 2"/>
+        <path d="M222 250 h6" stroke="#1d6f4a" stroke-width="1.2" stroke-dasharray="2 2"/>
+
+        <circle cx="230" cy="42" r="4.5" fill="#b8342a" class="denyut"/>
+        <circle cx="230" cy="146" r="4.5" fill="#b8342a" class="denyut" style="animation-delay:.8s"/>
+        <circle cx="230" cy="252" r="4.5" fill="#b8342a" class="denyut" style="animation-delay:1.6s"/>
+
+        <text x="496" y="36" font-family="Segoe UI" font-size="9" font-weight="700" fill="#b8342a">tanpa identitas,</text>
+        <text x="496" y="49" font-family="Segoe UI" font-size="9" fill="#77705f">data tidak bisa ditelusuri</text>
+        <text x="496" y="132" font-family="Segoe UI" font-size="9" font-weight="700" fill="#b8342a">angka hasil ukur,</text>
+        <text x="496" y="145" font-family="Segoe UI" font-size="9" fill="#77705f">bukan kata “normal”</text>
+        <text x="496" y="246" font-family="Segoe UI" font-size="9" font-weight="700" fill="#b8342a">nama + tanggal,</text>
+        <text x="496" y="259" font-family="Segoe UI" font-size="9" fill="#77705f">bukan paraf kosong</text>
+        <path d="M484 34 h8" stroke="#b8342a" stroke-width="1" stroke-dasharray="2 2"/>
+        <path d="M484 130 h8" stroke="#b8342a" stroke-width="1" stroke-dasharray="2 2"/>
+        <path d="M484 244 h8" stroke="#b8342a" stroke-width="1" stroke-dasharray="2 2"/>
+
+      </svg>
+      <figcaption>Tiga zona ini yang diperiksa pertama kali ketika sebuah rekaman dipertanyakan: siapa yang mengukur, apa yang diukur, dan siapa yang menyetujui. Bila salah satu kosong, seluruh lembar kehilangan nilainya.</figcaption>
+    </figure>
+
+    <div class="grid2">
+      <div>
+        <h3 class="sec green">Tiga Aturan Pengisian</h3>
+        <ol class="steps">
+          <li><b>Selalu tulis satuan.</b> “12,4” tanpa satuan bisa berarti gram, mm, atau detik — dan tiga orang akan membacanya dengan tiga cara.</li>
+          <li><b>Tulis angka hasil ukur, bukan penilaian.</b> “Berat 12,42 g” dapat diperiksa ulang; “OK” tidak.</li>
+          <li><b>Satu lembar, satu identitas.</b> Part, mold, mesin, tanggal, dan nama pengisi. Tanpa itu, data tidak bisa dipakai lagi bulan depan.</li>
+        </ol>
+      </div>
+      <div>
+        <div class="key" style="margin-top:20px">
+          <span class="lbl">Yang Membuat Form Ditolak Auditor</span>
+          Kolom tanda tangan kosong, revisi tidak tercantum, angka yang tidak wajar (mis. cushion 0 mm), dan formulir yang diisi ulang setelah kejadian. Semua ini termasuk kategori rekaman yang tidak dapat dipercaya.
+        </div>
+        <div class="remember" style="margin-top:10px"><span class="star">★</span> Kalau tidak diukur, tidak bisa dibuktikan. Kalau tidak dicatat, tidak bisa diulang.</div>
+      </div>
+    </div>
+
+
+    <!-- ===== LK 01 ===== -->
+    <h3 class="sec amber">Contoh Terisi — LK-TRN-04</h3>
+    <p style="margin:6px 0 10px;color:var(--ink-2)">Empat cavity, tiga shot, angka apa adanya. Kolom keputusan diisi setelah perhitungan selesai — bukan sebelum.</p>
+    <table class="tbl tight">
+      <thead><tr><th style="width:14%">Cavity</th><th class="c">Shot 1 (g)</th><th class="c">Shot 2 (g)</th><th class="c">Shot 3 (g)</th><th class="c">Rata-rata (g)</th><th class="c">Deviasi</th></tr></thead>
+      <tbody>
+        <tr><td class="c">1</td><td class="c">12,40</td><td class="c">12,42</td><td class="c">12,44</td><td class="c">12,42</td><td class="c hl-g">+4,2%</td></tr>
+        <tr><td class="c">2</td><td class="c">12,36</td><td class="c">12,38</td><td class="c">12,40</td><td class="c">12,38</td><td class="c hl-g">+3,9%</td></tr>
+        <tr><td class="c">3</td><td class="c">11,38</td><td class="c">11,40</td><td class="c">11,42</td><td class="c">11,40</td><td class="c hl-r">−4,3%</td></tr>
+        <tr><td class="c">4</td><td class="c">11,44</td><td class="c">11,46</td><td class="c">11,48</td><td class="c">11,46</td><td class="c hl-r">−3,9%</td></tr>
+      </tbody>
+    </table>
+    <div class="key">
+      <span class="lbl">Dari Angka ke Keputusan</span>
+      Rata-rata keseluruhan 11,915 g; selisih 12,42 − 11,40 = 1,02 g; imbalance = 1,02 ÷ 11,915 = <b>8,6%</b>. Ambang 6% → <b>gagal</b>. Yang diperiksa: gate dan saluran pendingin cavity 3 dan 4, karena keduanya yang menyimpang. Menaikkan holding pressure hanya akan menyamarkan selisih, bukan menghilangkannya.
+    </div>
+
+    <div class="sheet">
+      <div class="sheet-hd">
+        <h4>LK-TRN-01 · Checklist Persiapan</h4>
+        <span class="code">Rev. 00 · Hal. 1/1<br>Sebelum mold dipasang</span>
+      </div>
+      <div class="sheet-bd">
+        <p class="hint">Isi sebelum mold diangkat ke platen. Satu item “Tidak” harus diselesaikan atau dicatat alasannya — jangan dilanjutkan dengan asumsi “nanti juga beres”.</p>
+        <div class="fill">
+          <div class="f"><b>Tanggal / Shift</b><span class="ln"></span></div>
+          <div class="f"><b>Mesin</b><span class="ln"></span></div>
+          <div class="f"><b>Mold / Part</b><span class="ln"></span></div>
+          <div class="f"><b>Material / Warna</b><span class="ln"></span></div>
+          <div class="f"><b>Setter</b><span class="ln"></span></div>
+          <div class="f"><b>Diperiksa oleh</b><span class="ln"></span></div>
+        </div>
+
+        <table class="tbl tight wr">
+          <thead><tr><th style="width:6%" class="c">No</th><th>Item pemeriksaan</th><th style="width:8%" class="c">Ya</th><th style="width:8%" class="c">Tidak</th><th style="width:7%" class="c">N/A</th></tr></thead>
+          <tbody>
+            <tr><td colspan="5" class="grp">A · Dokumen &amp; keselamatan</td></tr>
+            <tr><td class="c">1</td><td>Setup sheet / instruksi kerja part ini tersedia dan sesuai revisi terakhir</td><td></td><td></td><td></td></tr>
+            <tr><td class="c">2</td><td>APD lengkap: safety shoes, sarung tangan, kacamata</td><td></td><td></td><td></td></tr>
+            <tr><td class="c">3</td><td>Area kerja bersih, tidak ada tumpahan oli atau butiran material</td><td></td><td></td><td></td></tr>
+            <tr><td class="c">4</td><td>Kunci tool dan alat angkat diperiksa — tidak retak, kapasitas cukup</td><td></td><td></td><td></td></tr>
+            <tr><td class="c">5</td><td>Mold di atas 500 kg ditangani dua orang atau dengan crane sesuai prosedur</td><td></td><td></td><td></td></tr>
+
+            <tr><td colspan="5" class="grp">B · Mesin</td></tr>
+            <tr><td class="c">6</td><td>Tombol emergency stop diuji dan berfungsi</td><td></td><td></td><td></td></tr>
+            <tr><td class="c">7</td><td>Safety gate &amp; interlock berfungsi — clamp tidak bergerak saat gate terbuka</td><td></td><td></td><td></td></tr>
+            <tr><td class="c">8</td><td>Suhu oli hidrolik dalam rentang normal (35–50 °C)</td><td></td><td></td><td></td></tr>
+            <tr><td class="c">9</td><td>Chiller / TCU siap; selang tidak bocor dan tidak tertekuk</td><td></td><td></td><td></td></tr>
+
+            <tr><td colspan="5" class="grp">C · Mold</td></tr>
+            <tr><td class="c">10</td><td>Parting line bersih, tidak ada sisa material atau serpihan</td><td></td><td></td><td></td></tr>
+            <tr><td class="c">11</td><td>Guide pin, bushing, slide, dan ejector bergerak bebas — sudah diberi grease</td><td></td><td></td><td></td></tr>
+            <tr><td class="c">12</td><td>Selang air mold terpasang sesuai skema; arah in/out benar</td><td></td><td></td><td></td></tr>
+            <tr><td class="c">13</td><td>Limit switch, sensor, dan konektor mold terpasang dan terbaca</td><td></td><td></td><td></td></tr>
+            <tr><td class="c">14</td><td>Dimensi mold cocok dengan platen dan jarak tie bar mesin</td><td></td><td></td><td></td></tr>
+
+            <tr><td colspan="5" class="grp">D · Material</td></tr>
+            <tr><td class="c">15</td><td>Grade dan warna material sesuai job order</td><td></td><td></td><td></td></tr>
+            <tr><td class="c">16</td><td>Material dikeringkan sesuai TDS (suhu dan waktu hopper dryer)</td><td></td><td></td><td></td></tr>
+            <tr><td class="c">17</td><td>Regrind dicampur sesuai rasio yang diizinkan (maksimum sesuai TDS)</td><td></td><td></td><td></td></tr>
+
+            <tr><td colspan="5" class="grp">E · Utilitas &amp; penutup</td></tr>
+            <tr><td class="c">18</td><td>Tekanan udara dan air dalam rentang yang disyaratkan</td><td></td><td></td><td></td></tr>
+            <tr><td class="c">19</td><td>Parameter di mesin sudah di-reset ke setup sheet, bukan setelan job sebelumnya</td><td></td><td></td><td></td></tr>
+          </tbody>
+        </table>
+
+        <div class="sign">
+          <div>Diisi oleh<span>Nama &amp; tanggal</span></div>
+          <div>Diperiksa — Setter<span>Nama &amp; tanggal</span></div>
+          <div>Disetujui — Produksi<span>Nama &amp; tanggal</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== LK 02 ===== -->
+    <div class="sheet">
+      <div class="sheet-hd">
+        <h4>LK-TRN-02 · Setup &amp; Parameter</h4>
+        <span class="code">Rev. 00 · Hal. 1/1<br>Setiap ganti mold</span>
+      </div>
+      <div class="sheet-bd">
+        <p class="hint">Kolom “Setelan” diisi dari setup sheet; kolom “Aktual” diisi setelah proses stabil, minimal 10 siklus berturut-turut. Selisih keduanya adalah bahan evaluasi, bukan pelanggaran.</p>
+        <div class="fill">
+          <div class="f"><b>Tanggal / Shift</b><span class="ln"></span></div>
+          <div class="f"><b>Mesin (ton)</b><span class="ln"></span></div>
+          <div class="f"><b>Mold / Cavity</b><span class="ln"></span></div>
+          <div class="f"><b>Part / No. Drawing</b><span class="ln"></span></div>
+          <div class="f"><b>Material / Grade</b><span class="ln"></span></div>
+          <div class="f"><b>Warna / Lot</b><span class="ln"></span></div>
+        </div>
+
+        <table class="tbl tight wr">
+          <thead><tr><th style="width:44%">Parameter</th><th style="width:12%" class="c">Satuan</th><th style="width:15%" class="c">Setelan</th><th style="width:15%" class="c">Aktual</th><th>Catatan</th></tr></thead>
+          <tbody>
+            <tr><td>Suhu hopper dryer</td><td class="c">°C</td><td></td><td></td><td></td></tr>
+            <tr><td>Waktu pengeringan</td><td class="c">jam</td><td></td><td></td><td></td></tr>
+            <tr><td>Barrel Z1 — nozzle</td><td class="c">°C</td><td></td><td></td><td></td></tr>
+            <tr><td>Barrel Z2</td><td class="c">°C</td><td></td><td></td><td></td></tr>
+            <tr><td>Barrel Z3</td><td class="c">°C</td><td></td><td></td><td></td></tr>
+            <tr><td>Barrel Z4</td><td class="c">°C</td><td></td><td></td><td></td></tr>
+            <tr><td>Barrel Z5 — feed</td><td class="c">°C</td><td></td><td></td><td></td></tr>
+            <tr><td>Suhu mold — fixed</td><td class="c">°C</td><td></td><td></td><td></td></tr>
+            <tr><td>Suhu mold — moving</td><td class="c">°C</td><td></td><td></td><td></td></tr>
+            <tr><td>Shot size</td><td class="c">cm³</td><td></td><td></td><td></td></tr>
+            <tr><td>Kecepatan injeksi (profil 1–5)</td><td class="c">mm/s</td><td></td><td></td><td></td></tr>
+            <tr><td>Posisi V/P changeover</td><td class="c">mm</td><td></td><td></td><td></td></tr>
+            <tr><td>Holding pressure</td><td class="c">bar</td><td></td><td></td><td></td></tr>
+            <tr><td>Holding time</td><td class="c">s</td><td></td><td></td><td></td></tr>
+            <tr><td>Back pressure</td><td class="c">bar</td><td></td><td></td><td></td></tr>
+            <tr><td>Screw RPM</td><td class="c">rpm</td><td></td><td></td><td></td></tr>
+            <tr><td>Cooling time</td><td class="c">s</td><td></td><td></td><td></td></tr>
+            <tr><td>Cushion target</td><td class="c">mm</td><td></td><td></td><td></td></tr>
+            <tr><td>Gaya klem</td><td class="c">ton</td><td></td><td></td><td></td></tr>
+            <tr><td>Ejector — posisi / kecepatan</td><td class="c">mm / %</td><td></td><td></td><td></td></tr>
+          </tbody>
+        </table>
+
+        <div class="sign">
+          <div>Setter<span>Nama &amp; tanggal</span></div>
+          <div>Diperiksa — Ka. Produksi<span>Nama &amp; tanggal</span></div>
+          <div>Parameter dikunci<span>Jam &amp; nama</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== LK 03 ===== -->
+    <div class="sheet">
+      <div class="sheet-hd">
+        <h4>LK-TRN-03 · Fill Study (Short Shot)</h4>
+        <span class="code">Rev. 00 · Hal. 1/1<br>Menentukan V/P</span>
+      </div>
+      <div class="sheet-bd">
+        <p class="hint">Mulai dari shot ±55% dari volume penuh, lalu naikkan stroke 5–10% per shot. Holding pressure dinolkan atau dibuat minimal supaya yang terlihat murni hasil pengisian. Shot terakhir sebelum rongga penuh adalah titik changeover.</p>
+        <div class="fill">
+          <div class="f"><b>Mesin / Mold</b><span class="ln"></span></div>
+          <div class="f"><b>Part / Cavity</b><span class="ln"></span></div>
+          <div class="f"><b>Material</b><span class="ln"></span></div>
+          <div class="f"><b>Shot size awal</b><span class="ln"></span></div>
+          <div class="f"><b>Kenaikan per step</b><span class="ln"></span></div>
+          <div class="f"><b>Suhu leleh / mold</b><span class="ln"></span></div>
+        </div>
+
+        <table class="tbl tight wr">
+          <thead><tr><th style="width:6%" class="c">No</th><th style="width:15%" class="c">Stroke (mm)</th><th style="width:15%" class="c">Berat shot (g)</th><th style="width:13%" class="c">Terisi (%)</th><th>Gejala yang terlihat</th><th style="width:18%">Tindakan</th></tr></thead>
+          <tbody>
+            <tr><td class="c">1</td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td class="c">2</td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td class="c">3</td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td class="c">4</td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td class="c">5</td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td class="c">6</td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td class="c">7</td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td class="c">8</td><td></td><td></td><td></td><td></td><td></td></tr>
+          </tbody>
+        </table>
+
+        <div class="grid2" style="align-items:start">
+          <div>
+            <p style="font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:800;color:var(--ink-3);margin:4px 0 2px">Plot manual — % terisi vs stroke</p>
+            <svg viewBox="0 0 330 210" role="img" aria-label="Grid kosong untuk memplot persentase terisi terhadap stroke" style="width:100%;height:auto">
+              <rect x="0" y="0" width="330" height="210" fill="#fff"/>
+              <g stroke="#e7e0cd" stroke-width="1">
+                <line x1="46" y1="30" x2="310" y2="30"/><line x1="46" y1="60" x2="310" y2="60"/>
+                <line x1="46" y1="90" x2="310" y2="90"/><line x1="46" y1="120" x2="310" y2="120"/>
+                <line x1="46" y1="150" x2="310" y2="150"/>
+                <line x1="90" y1="20" x2="90" y2="170"/><line x1="134" y1="20" x2="134" y2="170"/>
+                <line x1="178" y1="20" x2="178" y2="170"/><line x1="222" y1="20" x2="222" y2="170"/>
+                <line x1="266" y1="20" x2="266" y2="170"/>
+              </g>
+              <line x1="46" y1="20" x2="46" y2="170" stroke="#242424" stroke-width="1.4"/>
+              <line x1="46" y1="170" x2="310" y2="170" stroke="#242424" stroke-width="1.4"/>
+              <line x1="46" y1="50" x2="310" y2="50" stroke="#1d6f4a" stroke-width="1" stroke-dasharray="4 4"/>
+              <text x="312" y="53" font-family="Segoe UI" font-size="9.5" fill="#1d6f4a">100%</text>
+              <text x="40" y="173" text-anchor="end" font-family="Segoe UI" font-size="9.5" fill="#77705f">0</text>
+              <text x="40" y="53" text-anchor="end" font-family="Segoe UI" font-size="9.5" fill="#77705f">100</text>
+              <text x="40" y="123" text-anchor="end" font-family="Segoe UI" font-size="9.5" fill="#77705f">50</text>
+              <text x="178" y="192" text-anchor="middle" font-family="Segoe UI" font-size="10" fill="#4d4d4d">Stroke (mm)</text>
+              <text x="14" y="95" text-anchor="middle" font-family="Segoe UI" font-size="10" fill="#4d4d4d" transform="rotate(-90 14 95)">Terisi (%)</text>
+            </svg>
+          </div>
+          <div>
+            <div class="key" style="margin-top:6px">
+              <span class="lbl">Cara Membaca Hasilnya</span>
+              Titik di mana kurva mulai mendatar adalah saat rongga sudah penuh. Changeover ditetapkan sedikit sebelum titik itu — pada 95–98% — supaya pengisian selesai oleh kecepatan, dan pemadatan sepenuhnya diserahkan ke holding pressure.
+            </div>
+            <div class="warn" style="margin-top:10px">
+              <span class="lbl">Kesalahan Umum</span>
+              Menentukan V/P dari feeling atau dari posisi yang “biasanya dipakai”. Posisi itu hanya sah untuk mold dan material yang sama; ganti material atau suhu leleh, titiknya bergeser.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== LK 04 ===== -->
+    <div class="sheet">
+      <div class="sheet-hd">
+        <h4>LK-TRN-04 · Kualifikasi Mesin &amp; Mold</h4>
+        <span class="code">Rev. 00 · Hal. 1/1<br>Sebelum validasi proses</span>
+      </div>
+      <div class="sheet-bd">
+        <p class="hint">Empat uji berikut dijalankan sebelum parameter produksi ditetapkan. Bila salah satu gagal, perbaiki dulu — menyetel parameter di atas mesin yang tidak layak hanya memindahkan masalah.</p>
+
+        <table class="tbl tight wr">
+          <thead><tr><th style="width:20%">Uji</th><th style="width:38%">Cara singkat</th><th style="width:14%" class="c">Ambang</th><th style="width:14%" class="c">Hasil</th><th class="c">Lulus</th></tr></thead>
+          <tbody>
+            <tr><td><b>Cavity imbalance</b></td><td>Timbang 3 shot per cavity pada setelan sama; hitung (maks − min) ÷ rata-rata</td><td class="c">≤ 6%</td><td></td><td></td></tr>
+            <tr><td><b>Check ring</b></td><td>5 shot berturut pada stroke sama; baca cushion, hitung sebarannya</td><td class="c">≤ 3%</td><td></td><td></td></tr>
+            <tr><td><b>Velocity linearity</b></td><td>5 level kecepatan; bandingkan fill time aktual dengan setpoint</td><td class="c">± 5%</td><td></td><td></td></tr>
+            <tr><td><b>Load sensitivity</b></td><td>Naikkan pressure limit 1.000 bar; ukur perubahan fill time</td><td class="c">≤ 14% / 1.000 bar</td><td></td><td></td></tr>
+          </tbody>
+        </table>
+
+        <table class="tbl tight wr">
+          <thead><tr><th style="width:14%">Cavity</th><th class="c">Shot 1 (g)</th><th class="c">Shot 2 (g)</th><th class="c">Shot 3 (g)</th><th class="c">Rata-rata (g)</th><th class="c">Deviasi (%)</th></tr></thead>
+          <tbody>
+            <tr><td class="c">1</td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td class="c">2</td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td class="c">3</td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td class="c">4</td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td class="c">5</td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td class="c">6</td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td class="c">7</td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td class="c">8</td><td></td><td></td><td></td><td></td><td></td></tr>
+          </tbody>
+        </table>
+
+        <div class="note" style="margin:6px 0 10px">
+          <span class="lbl">Cara Menghitung</span>
+          Deviasi tiap cavity = (berat cavity − rata-rata seluruh cavity) ÷ rata-rata seluruh cavity × 100%. Imbalance = (berat terbesar − terkecil) ÷ rata-rata × 100%. Isi kolom keputusan setelah kedua angka ini dihitung.
+        </div>
+
+        <div class="sign">
+          <div>Diuji oleh<span>Nama &amp; tanggal</span></div>
+          <div>Diperiksa — QC<span>Nama &amp; tanggal</span></div>
+          <div>Keputusan: layak / tidak<span>Nama &amp; tanggal</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== LK 05 ===== -->
+    <div class="sheet">
+      <div class="sheet-hd">
+        <h4>LK-TRN-05 · Validasi &amp; Serah Terima</h4>
+        <span class="code">Rev. 00 · Hal. 1/1<br>Akhir trial</span>
+      </div>
+      <div class="sheet-bd">
+        <p class="hint">Ambil 10 sampel berturut-turut tanpa menyortir. Sampel yang dipilih justru menghilangkan tujuan pengujian — yang dicari adalah sebaran proses, bukan part terbaik.</p>
+        <div class="fill">
+          <div class="f"><b>Part / Mold</b><span class="ln"></span></div>
+          <div class="f"><b>Mesin</b><span class="ln"></span></div>
+          <div class="f"><b>Material</b><span class="ln"></span></div>
+          <div class="f"><b>Target cycle time</b><span class="ln"></span></div>
+          <div class="f"><b>Target berat</b><span class="ln"></span></div>
+          <div class="f"><b>Toleransi dimensi</b><span class="ln"></span></div>
+        </div>
+
+        <table class="tbl tight wr">
+          <thead><tr><th style="width:8%" class="c">Sampel</th><th style="width:15%" class="c">Berat (g)</th><th style="width:14%" class="c">Dim. A (mm)</th><th style="width:14%" class="c">Dim. B (mm)</th><th style="width:12%" class="c">Visual</th><th>Catatan</th></tr></thead>
+          <tbody>
+            <tr><td class="c">1</td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td class="c">2</td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td class="c">3</td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td class="c">4</td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td class="c">5</td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td class="c">6</td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td class="c">7</td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td class="c">8</td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td class="c">9</td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td class="c">10</td><td></td><td></td><td></td><td></td><td></td></tr>
+          </tbody>
+        </table>
+
+        <div class="grid2" style="align-items:start">
+          <div>
+            <table class="tbl tight wr">
+              <thead><tr><th>Ringkasan</th><th style="width:24%" class="c">Nilai</th><th style="width:22%" class="c">Status</th></tr></thead>
+              <tbody>
+                <tr><td>Rata-rata berat</td><td></td><td></td></tr>
+                <tr><td>Range berat (maks − min)</td><td></td><td></td></tr>
+                <tr><td>Cacat visual ditemukan</td><td></td><td></td></tr>
+                <tr><td>Dimensi di luar toleransi</td><td></td><td></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div>
+            <h4 class="mini">Syarat Serah Terima</h4>
+            <ul class="tick" style="font-size:12.5px">
+              <li>30 shot berturut-turut tanpa cacat.</li>
+              <li>Setup sheet terisi dan ditandatangani.</li>
+              <li>Parameter mesin dikunci (parameter lock).</li>
+              <li>Sampel referensi disimpan dan diberi label.</li>
+              <li>Lembar kualifikasi LK-TRN-04 lulus semua.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="sign">
+          <div>Setter<span>Nama &amp; tanggal</span></div>
+          <div>QC<span>Nama &amp; tanggal</span></div>
+          <div>Ka. Produksi<span>Nama &amp; tanggal</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== LK 06 ===== -->
+    <div class="sheet">
+      <div class="sheet-hd">
+        <h4>LK-TRN-06 · Log Cacat &amp; Tindakan</h4>
+        <span class="code">Rev. 00 · Hal. 1/1<br>Reject berulang</span>
+      </div>
+      <div class="sheet-bd">
+        <p class="hint">Dipakai ketika cacat yang sama muncul lebih dari sekali dalam satu shift, atau muncul lagi setelah pernah “diperbaiki”. Satu baris untuk satu kejadian.</p>
+        <div class="fill">
+          <div class="f"><b>Part / Mold</b><span class="ln"></span></div>
+          <div class="f"><b>Mesin</b><span class="ln"></span></div>
+          <div class="f"><b>Tanggal / Shift</b><span class="ln"></span></div>
+        </div>
+
+        <table class="tbl tight wr">
+          <thead><tr><th style="width:5%" class="c">No</th><th style="width:10%" class="c">Jam</th><th style="width:14%">Cacat</th><th style="width:8%" class="c">Qty</th><th>Dugaan penyebab</th><th style="width:18%">Tindakan</th><th style="width:10%" class="c">Verifikasi</th><th style="width:9%">PIC</th></tr></thead>
+          <tbody>
+            <tr><td class="c">1</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td class="c">2</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td class="c">3</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td class="c">4</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td class="c">5</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td class="c">6</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          </tbody>
+        </table>
+
+        <h4 class="mini">5 Why — untuk cacat yang berulang</h4>
+        <ul class="why">
+          <li>Mengapa cacat ini terjadi?</li>
+          <li>Mengapa kondisi itu bisa muncul?</li>
+          <li>Mengapa tidak terdeteksi sebelum produk keluar?</li>
+          <li>Mengapa tindakan sebelumnya tidak menutupnya?</li>
+          <li>Apa yang diubah supaya tidak terulang?</li>
+        </ul>
+        <div class="note" style="margin-top:12px">
+          <span class="lbl">Berhenti di Akar, Bukan di Gejala</span>
+          “Operator kurang teliti” bukan akar masalah. Akar masalah biasanya berupa kondisi yang bisa diperbaiki: setelan yang tidak dikunci, ventilasi mold yang kotor, dryer yang tidak mencapai suhu, atau tidak ada standar pemeriksaan.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 69 ==================== -->
+  <section class="topic" id="t69">
+    <div class="topic-head">
+      <span class="badge">69</span>
+      <div><h2>Latihan Hitung &amp; Analisa</h2><p class="sub">Sepuluh soal dengan kunci dan cara penyelesaian</p></div>
+    </div>
+
+    <p class="lead">Soal-soal berikut memakai angka yang wajar untuk part kecil-menengah. Kerjakan dengan kalkulator, tulis satuannya, lalu bandingkan dengan kunci. Kalau hasilnya berbeda, periksa urutan operasinya sebelum menyimpulkan rumusnya salah.</p>
+
+    <div class="key">
+      <span class="lbl">Data yang Dipakai</span>
+      Massa jenis PP = 0,91 g/cm³ · 1 bar ≈ 1,02 kgf/cm² ≈ 0,0102 tonf/cm² · Luas penampang screw D40 = 12,57 cm² · π ≈ 3,14
+    </div>
+
+    <h3 class="sec blue">Bagian A — Perhitungan</h3>
+    <ol class="steps">
+      <li><b>Shot size dan stroke.</b> Part PP dua cavity, berat satu part 42 g, runner 8 g, diameter screw 40 mm. Cushion ditargetkan 6 mm, suck back 4 mm. Hitung (a) berat shot, (b) volume shot, (c) panjang stroke injeksi, (d) total stroke yang disetel di mesin.</li>
+      <li><b>Gaya klem.</b> Projected area 180 cm² per cavity, dua cavity, runner 40 cm². Tekanan rongga yang dibutuhkan 350 bar. Hitung gaya klem minimum, lalu pilih mesin yang aman di antara 150, 180, dan 250 ton dengan margin 15%.</li>
+      <li><b>Waktu pendinginan.</b> Dinding 2 mm membutuhkan cooling time 8 detik. Dengan material dan suhu mold yang sama, hitung cooling time untuk dinding 3 mm dan 4 mm, lalu jelaskan pola kenaikannya.</li>
+      <li><b>Intensifikasi tekanan.</b> Intensification ratio mesin 10:1. (a) Tekanan hidrolik 140 bar menghasilkan tekanan injeksi berapa? (b) Bila material menuntut 1.100 bar, berapa tekanan hidrolik minimum yang harus tersedia?</li>
+      <li><b>Cushion.</b> Shot size disetel 95 cm³, volume part + runner 88 cm³, diameter screw 40 mm. (a) Berapa cushion dalam mm? (b) Masih dalam rentang aman? (c) Bila cushion naik menjadi 12 mm, sebutkan dua kemungkinan penyebabnya.</li>
+      <li><b>Cavity imbalance.</b> Berat rata-rata tiga shot: cavity 1 = 12,42 g; cavity 2 = 12,38 g; cavity 3 = 11,40 g; cavity 4 = 11,46 g. Hitung imbalance, tentukan lulus/gagal terhadap ambang 6%, dan sebutkan cavity yang perlu diperiksa.</li>
+      <li><b>Uji check ring.</b> Lima shot berturut pada stroke yang sama memberi cushion 5,8 / 5,9 / 5,7 / 5,8 / 5,8 mm. Hitung variasi dalam persen dan simpulkan terhadap ambang 3%.</li>
+      <li><b>Load sensitivity.</b> Pada pressure limit 800 bar, fill time 1,00 s. Pada 1.400 bar, fill time 0,94 s. (a) Hitung sensitivitas dalam % per 1.000 bar. (b) Ulangi bila fill time berubah menjadi 0,80 s, lalu simpulkan.</li>
+      <li><b>L/D dan residence time.</b> Panjang screw 800 mm, diameter 40 mm, kapasitas barrel 320 g, shot 92 g, cycle time 30 s. Hitung (a) rasio L/D, (b) berapa shot yang tertahan di barrel, (c) residence time dalam detik.</li>
+    </ol>
+
+    <h3 class="sec purple">Bagian B — Analisa Kasus</h3>
+    <ol class="steps" start="10" style="counter-reset:s 9">
+      <li><b>Empat keluhan di satu mesin.</b> Tentukan dugaan penyebab pertama dan tindakan pemeriksaan untuk tiap kasus:
+        <br>(a) Hanya cavity 3 yang selalu short shot, tiga cavity lain penuh.
+        <br>(b) Part bergaris perak dan ada bunyi mendesis di nozzle; berat part normal.
+        <br>(c) Flash di parting line, tonnage tercapai, mold baru dipasang.
+        <br>(d) Part melengkung 24 jam setelah produksi, dimensi saat keluar mold masih OK.</li>
+    </ol>
+
+    <div class="note" style="margin-top:16px">
+      <span class="lbl">Sebelum Melihat Kunci</span>
+      Untuk soal hitung, periksa tiga hal lebih dulu: satuan sudah seragam, rumus yang dipakai sesuai besaran yang dicari, dan hasilnya masuk akal secara fisik. Cushion 40 mm atau tekanan injeksi 12 bar adalah tanda satuan tertukar, bukan tanda mesin rusak.
+    </div>
+
+    <h3 class="sec green">Kunci Jawaban</h3>
+    <table class="tbl tight">
+      <thead class="green"><tr><th style="width:6%" class="c">No</th><th style="width:46%">Jawaban</th><th>Cara / catatan</th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="c"><b>1</b></td>
+          <td>(a) 92 g · (b) 101,1 cm³ · (c) 80,5 mm · (d) 90,5 mm</td>
+          <td>Shot = 2×42 + 8. Volume = 92 ÷ 0,91. Stroke = 101,1 ÷ 12,57 = 8,05 cm. Total = 80,5 + 6 + 4.</td>
+        </tr>
+        <tr>
+          <td class="c"><b>2</b></td>
+          <td>142,8 tonf; dengan margin 164 tonf → pilih <b>180 ton</b></td>
+          <td>Luas = 2×180 + 40 = 400 cm². 350 bar ≈ 0,357 tonf/cm². 400 × 0,357 = 142,8. Mesin 150 ton tidak cukup.</td>
+        </tr>
+        <tr>
+          <td class="c"><b>3</b></td>
+          <td>3 mm → <b>18 s</b>; 4 mm → <b>32 s</b></td>
+          <td>t ∝ s². (3/2)² = 2,25 → 8 × 2,25. (4/2)² = 4 → 8 × 4. Tebal naik 50%, waktu naik 125%.</td>
+        </tr>
+        <tr>
+          <td class="c"><b>4</b></td>
+          <td>(a) 1.400 bar · (b) 110 bar</td>
+          <td>140 × 10. Untuk 1.100 bar: 1.100 ÷ 10. Perhatikan apakah layar mesin menampilkan tekanan hidrolik atau tekanan injeksi.</td>
+        </tr>
+        <tr>
+          <td class="c"><b>5</b></td>
+          <td>(a) 5,6 mm · (b) ya, target 5–10 mm · (c) check ring bocor; pasokan material berkurang</td>
+          <td>Cushion = 95 − 88 = 7 cm³ → 7 ÷ 12,57 = 0,56 cm. Cushion membesar berarti material mundur melewati check ring, atau barrel tidak terisi penuh (hopper bridging, regrind basah, back pressure terlalu rendah).</td>
+        </tr>
+        <tr>
+          <td class="c"><b>6</b></td>
+          <td>Rata-rata 11,915 g; selisih 1,02 g; <b>8,6% → gagal</b>. Periksa cavity 3 dan 4.</td>
+          <td>(12,42 − 11,40) ÷ 11,915 × 100. Cavity 3–4 lebih ringan → gate tersumbat sebagian, pendinginan terlalu agresif, atau vent tersumbat.</td>
+        </tr>
+        <tr>
+          <td class="c"><b>7</b></td>
+          <td>Rata-rata 5,80 mm; selisih 0,2 mm; <b>3,4% → di atas ambang</b></td>
+          <td>0,2 ÷ 5,80 × 100. Periksa keausan check ring, suhu leleh, dan konsistensi pasokan material sebelum mengganti komponen.</td>
+        </tr>
+        <tr>
+          <td class="c"><b>8</b></td>
+          <td>(a) 10%/1.000 bar → lulus · (b) 33%/1.000 bar → gagal</td>
+          <td>ΔP = 0,6 kbar. (a) 6% ÷ 0,6 = 10. (b) 20% ÷ 0,6 = 33. Di atas 14% berarti proses dibatasi tekanan: kecepatan setelan tidak benar-benar tercapai.</td>
+        </tr>
+        <tr>
+          <td class="c"><b>9</b></td>
+          <td>(a) 20:1 · (b) 3,5 shot · (c) ± 104 s</td>
+          <td>800 ÷ 40. 320 ÷ 92 = 3,48. 3,48 × 30 = 104 s. Untuk PP masih aman; di atas 5 menit perlu dicurigai degradasi material.</td>
+        </tr>
+        <tr>
+          <td class="c"><b>10</b></td>
+          <td>(a) gate/hot runner cavity 3 · (b) material lembap · (c) tonnage atau kerataan platen · (d) warpage karena pendinginan/packing tidak seimbang</td>
+          <td>(a) Cek suhu nozzle, tekanan, dan kebersihan gate. (b) Verifikasi suhu dan waktu dryer terhadap TDS. (c) Periksa tebal mold, parallelism, dan tekanan klem aktual. (d) Bandingkan suhu fixed vs moving, lalu kurangi holding pressure berlebih.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="remember"><span class="star">★</span> Angka yang benar tanpa satuan adalah angka yang salah</div>
+  </section>
+
+  <!-- ==================== 70 ==================== -->
+  <section class="topic" id="t70">
+    <div class="topic-head">
+      <span class="badge">70</span>
+      <div><h2>Pre-Test &amp; Post-Test</h2><p class="sub">20 soal pilihan ganda, satu kunci untuk dua kesempatan</p></div>
+    </div>
+
+    <p class="lead">Pre-test dikerjakan sebelum materi dibuka, post-test setelah grup 01–10 selesai. Soal yang sama dipakai dua kali supaya kemajuan terukur, bukan dirasakan. Waktu 20 menit, tanpa membuka catatan, kalkulator boleh dipakai.</p>
+
+    <div class="grid3 keep3">
+      <div class="note" style="margin-top:0"><span class="lbl">Penilaian</span>20 soal × 5 poin = 100. Lulus bila ≥ 70.</div>
+      <div class="note" style="margin-top:0"><span class="lbl">Tindak Lanjut</span>50–69: ulang grup terkait. Di bawah 50: mulai dari Grup 09.</div>
+      <div class="note" style="margin-top:0"><span class="lbl">Yang Dinilai</span>Pemahaman sebab-akibat, bukan hafalan angka.</div>
+    </div>
+
+    <table class="tbl long">
+      <thead><tr><th style="width:5%" class="c">No</th><th>Pertanyaan dan pilihan</th></tr></thead>
+      <tbody>
+        <tr><td class="c">1</td><td>Setelah mold tertutup dan clamp penuh, langkah berikutnya dalam siklus adalah…<br><span style="color:var(--ink-3)">A. ejector maju &nbsp; B. pengisian (filling) &nbsp; C. plasticizing</span></td></tr>
+        <tr><td class="c">2</td><td>Fungsi utama check ring (non-return valve) adalah…<br><span style="color:var(--ink-3)">A. mencegah leleh mengalir balik saat injeksi &nbsp; B. mengatur suhu leleh &nbsp; C. menahan mold tetap tertutup</span></td></tr>
+        <tr><td class="c">3</td><td>Material berikut yang paling wajib dikeringkan sebelum diproses adalah…<br><span style="color:var(--ink-3)">A. PP &nbsp; B. PE &nbsp; C. PA (nylon)</span></td></tr>
+        <tr><td class="c">4</td><td>Back pressure pada screw berfungsi untuk…<br><span style="color:var(--ink-3)">A. mempercepat gerak ejector &nbsp; B. memadatkan leleh dan membantu membuang udara &nbsp; C. menaikkan gaya klem</span></td></tr>
+        <tr><td class="c">5</td><td>Decompression (suck back) setelah plasticizing bertujuan…<br><span style="color:var(--ink-3)">A. menurunkan tekanan leleh di depan nozzle agar tidak drooling &nbsp; B. menambah shot size &nbsp; C. mempercepat pendinginan</span></td></tr>
+        <tr><td class="c">6</td><td>Cushion yang terlalu kecil, mendekati nol, berisiko menyebabkan…<br><span style="color:var(--ink-3)">A. flash &nbsp; B. weld line &nbsp; C. short shot karena tidak ada sisa untuk holding</span></td></tr>
+        <tr><td class="c">7</td><td>Posisi V/P changeover sebaiknya ditetapkan berdasarkan…<br><span style="color:var(--ink-3)">A. posisi screw saat rongga terisi 95–98% pada fill study &nbsp; B. perkiraan operator &nbsp; C. waktu siklus terpendek</span></td></tr>
+        <tr><td class="c">8</td><td>Holding pressure terutama mengendalikan…<br><span style="color:var(--ink-3)">A. kecepatan pengisian &nbsp; B. berat dan penyusutan part &nbsp; C. suhu leleh</span></td></tr>
+        <tr><td class="c">9</td><td>Cooling time paling dipengaruhi oleh…<br><span style="color:var(--ink-3)">A. warna material &nbsp; B. tekanan hidrolik &nbsp; C. tebal dinding part</span></td></tr>
+        <tr><td class="c">10</td><td>Gaya klem yang kurang dari kebutuhan menyebabkan…<br><span style="color:var(--ink-3)">A. flash di parting line &nbsp; B. short shot &nbsp; C. burn mark</span></td></tr>
+        <tr><td class="c">11</td><td>Intensification ratio 10:1 dan tekanan hidrolik 120 bar menghasilkan tekanan injeksi…<br><span style="color:var(--ink-3)">A. 120 bar &nbsp; B. 1.200 bar &nbsp; C. 12 bar</span></td></tr>
+        <tr><td class="c">12</td><td>Shot weight 100 g, dua cavity, berat satu part 45 g. Berat runner adalah…<br><span style="color:var(--ink-3)">A. 5 g &nbsp; B. 45 g &nbsp; C. 10 g</span></td></tr>
+        <tr><td class="c">13</td><td>Cavity imbalance terukur 8% dengan ambang 6%. Tindakan yang tepat…<br><span style="color:var(--ink-3)">A. periksa gate dan pendinginan cavity yang menyimpang &nbsp; B. lanjut produksi karena proses masih stabil &nbsp; C. naikkan holding pressure</span></td></tr>
+        <tr><td class="c">14</td><td>Check ring test menunjukkan variasi 5% dengan ambang 3%. Artinya…<br><span style="color:var(--ink-3)">A. masih aman &nbsp; B. check ring aus atau bocor, perlu diperiksa atau diganti &nbsp; C. mold tidak sejajar</span></td></tr>
+        <tr><td class="c">15</td><td>Load sensitivity di atas 14% per 1.000 bar menandakan…<br><span style="color:var(--ink-3)">A. material terlalu kering &nbsp; B. mold terlalu dingin &nbsp; C. proses dibatasi tekanan, kecepatan setelan tidak tercapai</span></td></tr>
+        <tr><td class="c">16</td><td>Silver streak paling sering disebabkan oleh…<br><span style="color:var(--ink-3)">A. material lembap atau terkontaminasi &nbsp; B. holding time terlalu lama &nbsp; C. ejector terlalu cepat</span></td></tr>
+        <tr><td class="c">17</td><td>Weld line terbentuk karena…<br><span style="color:var(--ink-3)">A. material terlalu kering &nbsp; B. mold terlalu panas &nbsp; C. dua aliran leleh bertemu dan tidak menyatu sempurna</span></td></tr>
+        <tr><td class="c">18</td><td>Burn mark di ujung aliran disebabkan oleh…<br><span style="color:var(--ink-3)">A. cooling time terlalu lama &nbsp; B. udara terperangkap dan terkompresi &nbsp; C. back pressure terlalu rendah</span></td></tr>
+        <tr><td class="c">19</td><td>Process window adalah…<br><span style="color:var(--ink-3)">A. daftar grade material &nbsp; B. jadwal perawatan mesin &nbsp; C. rentang parameter yang menghasilkan part OK secara konsisten</span></td></tr>
+        <tr><td class="c">20</td><td>Prinsip utama decoupled molding adalah…<br><span style="color:var(--ink-3)">A. memisahkan pengisian (kecepatan) dari pemadatan (tekanan) &nbsp; B. menggabungkan semua tahap dalam satu setelan &nbsp; C. menghapus tahap holding</span></td></tr>
+      </tbody>
+    </table>
+
+    <h3 class="sec red">Kunci Jawaban</h3>
+    <div class="flow" style="gap:5px">
+      <span class="node">1 · B</span><span class="node">2 · A</span><span class="node">3 · C</span><span class="node">4 · B</span><span class="node">5 · A</span>
+      <span class="node">6 · C</span><span class="node">7 · A</span><span class="node">8 · B</span><span class="node">9 · C</span><span class="node">10 · A</span>
+      <span class="node">11 · B</span><span class="node">12 · C</span><span class="node">13 · A</span><span class="node">14 · B</span><span class="node">15 · C</span>
+      <span class="node">16 · A</span><span class="node">17 · C</span><span class="node">18 · B</span><span class="node">19 · C</span><span class="node">20 · A</span>
+    </div>
+
+    <div class="ok">
+      <span class="lbl">Cara Membaca Hasil</span>
+      Kenaikan skor yang merata di satu kelompok lebih berarti daripada satu orang dengan nilai sempurna. Soal yang salah di banyak peserta menunjukkan bagian materi yang perlu dijelaskan ulang — bukan peserta yang perlu disalahkan.
+    </div>
+
+    <h3 class="sec purple">Rekap Nilai</h3>
+    <table class="tbl wr">
+      <thead><tr><th style="width:26%">Nama</th><th class="c">Pre-test</th><th class="c">Post-test</th><th class="c">Selisih</th><th>Tindak lanjut</th></tr></thead>
+      <tbody>
+        <tr><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td></td><td></td><td></td><td></td><td></td></tr>
+      </tbody>
+    </table>
+
+
+    <div class="fill" style="margin-top:18px">
+      <div class="f"><b>Tanggal pelatihan</b><span class="ln"></span></div>
+      <div class="f"><b>Trainer</b><span class="ln"></span></div>
+      <div class="f"><b>Jumlah peserta</b><span class="ln"></span></div>
+    </div>
+
+    <h3 class="sec teal">Catatan Pelatih</h3>
+    <div class="sheet" style="margin-top:10px">
+      <div class="sheet-bd">
+        <p class="hint">Diisi setelah sesi: bagian yang paling sering salah, soal yang gagal di banyak peserta, dan apa yang perlu dijelaskan ulang pada sesi berikutnya.</p>
+        <div style="border-bottom:1px dashed var(--line-2);height:34px"></div>
+        <div style="border-bottom:1px dashed var(--line-2);height:34px"></div>
+        <div style="border-bottom:1px dashed var(--line-2);height:34px"></div>
+        <div style="border-bottom:1px dashed var(--line-2);height:34px"></div>
+      </div>
+    </div>
+
+  </section>
+
+  <nav class="pager">
+    <a href="10-Glosarium-Istilah.html"><span class="dir">Sebelumnya</span>Grup 10 — Glosarium Istilah</a>
+    <a href="index.html" style="text-align:right"><span class="dir">Kembali ke</span>Indeks Materi</a>
+  </nav>
+
+</main>
+</body>
+</html>

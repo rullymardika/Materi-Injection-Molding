@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<!-- Halaman masuk utama. Buka lewat index.html; 00-Indeks-Materi.html hanya pengalih ke berkas ini. -->
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Catatan Training Teknisi — Injection Molding</title>
+<meta name="description" content="Catatan lengkap injection molding dalam Bahasa Indonesia: dasar proses, komponen mesin, parameter, perhitungan, cacat produk, process window, kualifikasi mesin dan mold, decoupled molding, panduan pemula, glosarium, dan lembar kerja.">
+<meta name="theme-color" content="#fbf7ec">
+<link rel="stylesheet" href="assets/fonts/kalam.css">
+<link rel="stylesheet" href="assets/catatan.css">
+</head>
+<body>
+
+<nav class="topbar">
+  <span class="brand">Catatan Teknisi</span>
+  <span class="sp"></span>
+  <a href="index.html" class="on">Indeks</a>
+  <a href="01-Dasar-dan-Siklus-Proses.html">01 Dasar</a>
+  <a href="02-Komponen-Mesin.html">02 Komponen</a>
+  <a href="03-Parameter-Proses.html">03 Parameter</a>
+  <a href="04-Perhitungan-dan-Optimasi.html">04 Hitung</a>
+  <a href="05-Defect-Cacat-Produk.html">05 Defect</a>
+  <a href="06-Process-Window-Scientific-Molding.html">06 Window</a>
+  <a href="07-Kualifikasi-Mesin-Mold.html">07 Kualifikasi</a>
+  <a href="08-Decoupled-Molding.html">08 Decoupled</a>
+  <a href="09-Panduan-Pemula.html">09 Pemula</a>
+  <a href="10-Glosarium-Istilah.html">10 Istilah</a>
+  <a href="11-Lembar-Kerja-dan-Latihan.html">11 Lembar Kerja</a>
+</nav>
+
+<main class="page">
+
+  <header class="hero">
+    <span class="kicker">Training Teknisi · Mold.Wise Series</span>
+    <h1>Catatan Lengkap <span class="hl">Injection Molding</span></h1>
+    <p class="sub">Kumpulan materi dasar sampai lanjut tentang mesin, parameter proses, perhitungan, dan cacat produk injection molding. Disusun ulang dalam Bahasa Indonesia dengan urutan yang mudah diikuti — dari pengenalan mesin, penentuan process window, kualifikasi mesin dan mold, sampai decoupled molding. Dilengkapi animasi mesin, panduan langkah demi langkah untuk pemula, dan glosarium istilah beserta fungsi dan contoh angkanya.</p>
+    <div class="meta">11 grup · 70 topik · Bahasa Indonesia</div>
+
+    <figure class="pola wide" style="margin-top:26px;max-width:780px">
+      <img src="assets/img/pabrik.jpg" alt="Deretan mesin injection molding di lantai produksi">
+      <figcaption><b>Semua yang ada di catatan ini berakhir di lantai ini.</b> Puluhan mesin, satu shift, satu target: part yang sama, berulang, tanpa cacat. Catatan ini disusun supaya keputusan di depan mesin diambil dengan alasan — bukan dengan hafalan.</figcaption>
+    </figure>
+  </header>
+
+  <div class="grid2u">
+    <div>
+      <h3 class="sec">Cara Memakai Catatan Ini</h3>
+      <ol class="steps">
+        <li><b>Belum pernah pegang mesin?</b> Mulai dari <b>Grup 09 — Panduan Pemula</b>. Isinya urutan belajar dan urutan kerja: pasang mold, setel, trial, sampai serah terima ke produksi.</li>
+        <li><b>Bertemu istilah yang belum jelas?</b> Buka <b>Grup 10 — Glosarium</b>. Setiap istilah dijelaskan artinya, fungsinya, dan contoh angkanya.</li>
+        <li><b>Mulai dari Grup 01</b> — pahami dulu apa yang terjadi di dalam mesin dan urutan siklusnya. Semua istilah di grup lain mengacu ke sini.</li>
+        <li><b>Lanjut ke Grup 02</b> — kenali komponen mesin. Tanpa tahu fungsi hopper, barrel, screw, dan nozzle, penyetelan parameter hanya jadi coba-coba.</li>
+        <li><b>Grup 03 adalah inti</b> — 17 parameter proses. Baca berurutan karena parameter saling mengunci satu sama lain.</li>
+        <li><b>Grup 04 dipakai saat menghitung</b> — shot size, tekanan, gaya klem, waktu pendinginan, dan optimasi cycle time.</li>
+        <li><b>Grup 05 dipakai saat ada masalah</b> — 7 cacat produk, lengkap dengan penyebab, solusi, dan contoh kasus.</li>
+        <li><b>Grup 06 menutup rangkaian dasar</b> — cara menentukan batas aman proses (process window) dan bekerja secara ilmiah, bukan menebak.</li>
+        <li><b>Grup 07 dipakai sebelum menyetel apa pun</b> — empat uji kualifikasi untuk membuktikan mesin dan mold layak. Bila gagal di sini, jangan lanjut ke setelan.</li>
+        <li><b>Grup 08 adalah cara kerja lanjutannya</b> — decoupled molding: memisahkan pengisian dari pemadatan, lalu menetapkan setiap tahap dengan angka.</li>
+        <li><b>Grup 11 dipakai saat bekerja</b> — enam lembar kerja siap cetak, sepuluh soal latihan dengan kunci, dan 20 soal pre-test/post-test untuk mengukur kemajuan.</li>
+      </ol>
+    </div>
+    <div>
+      <div class="note">
+        <span class="lbl">Prinsip yang Dipegang</span>
+        Mesin bukan sekadar perangkat mekanik. Mesin adalah alat yang dikendalikan oleh parameter proses. Setelan yang benar menghasilkan part yang benar; setelan yang salah menghasilkan defect — bukan kebetulan.
+      </div>
+      <div class="remember"><span class="star">★</span> Right Material + Right Machine + Right Parameter + Right Mold + Right Method = Right Part</div>
+      <div class="ok">
+        <span class="lbl">Cakupan</span>
+        Semua tabel angka (suhu, tekanan, rasio) adalah <b>acuan umum</b>, bukan harga mati. Nilai final tetap ditentukan oleh data material, desain mold, dan hasil trial di mesin.
+      </div>
+    </div>
+  </div>
+
+  <h3 class="sec red">Daftar Grup</h3>
+
+  <div class="idx-grid">
+
+    <a class="idx-card" href="01-Dasar-dan-Siklus-Proses.html">
+      <span class="no">GRUP 01</span>
+      <h3>Dasar &amp; Siklus Proses</h3>
+      <p>Gambaran besar: apa itu injection molding, urutan siklus, dan arsitektur mesin dilihat dari sudut pandang proses.</p>
+      <ul>
+        <li>Apa itu injection molding</li>
+        <li>Siklus lengkap 6 tahap</li>
+        <li>Arsitektur mesin</li>
+      </ul>
+      <span class="count">3 topik</span>
+    </a>
+
+    <a class="idx-card" href="02-Komponen-Mesin.html">
+      <span class="no">GRUP 02</span>
+      <h3>Komponen Mesin</h3>
+      <p>Bagian demi bagian mesin: fungsi, konstruksi, jenis, masalah umum, dan perawatan.</p>
+      <ul>
+        <li>Hopper</li>
+        <li>Barrel</li>
+        <li>Screw</li>
+        <li>Nozzle</li>
+        <li>20 bagian mesin</li>
+      </ul>
+      <span class="count">5 topik</span>
+    </a>
+
+    <a class="idx-card" href="03-Parameter-Proses.html">
+      <span class="no">GRUP 03</span>
+      <h3>Parameter Proses</h3>
+      <p>Inti pekerjaan teknisi: semua parameter yang disetel di mesin, efeknya, dan cara mencarinya.</p>
+      <ul>
+        <li>Rasio L/D &amp; compression ratio</li>
+        <li>Screw recovery &amp; decompression</li>
+        <li>Shot size</li>
+        <li>Tekanan injeksi &amp; kecepatan</li>
+        <li>Holding pressure &amp; time</li>
+        <li>V/P changeover</li>
+        <li>Melt &amp; mold temperature</li>
+        <li>Cushion &amp; back pressure</li>
+        <li>Plasticizing time &amp; RPM</li>
+      </ul>
+      <span class="count">17 topik</span>
+    </a>
+
+    <a class="idx-card" href="04-Perhitungan-dan-Optimasi.html">
+      <span class="no">GRUP 04</span>
+      <h3>Perhitungan &amp; Optimasi</h3>
+      <p>Rumus praktis untuk menentukan setelan awal dan memangkas cycle time tanpa menurunkan mutu.</p>
+      <ul>
+        <li>Cooling time</li>
+        <li>Optimasi cycle time</li>
+        <li>Clamping force</li>
+        <li>Injection pressure</li>
+      </ul>
+      <span class="count">4 topik</span>
+    </a>
+
+    <a class="idx-card" href="05-Defect-Cacat-Produk.html">
+      <span class="no">GRUP 05</span>
+      <h3>Defect / Cacat Produk</h3>
+      <p>Tujuh cacat yang paling sering muncul, dibahas dengan pola yang sama: penyebab, solusi, pencegahan.</p>
+      <ul>
+        <li>Burn mark</li>
+        <li>Weld line</li>
+        <li>Sink mark</li>
+        <li>Air trap</li>
+        <li>Silver streak</li>
+        <li>Warpage</li>
+        <li>Jetting</li>
+      </ul>
+      <span class="count">7 topik</span>
+    </a>
+
+    <a class="idx-card" href="06-Process-Window-Scientific-Molding.html">
+      <span class="no">GRUP 06</span>
+      <h3>Process Window &amp; Scientific Molding</h3>
+      <p>Penutup: menentukan batas aman proses dan bekerja berdasarkan data, bukan perkiraan.</p>
+      <ul>
+        <li>Process window</li>
+        <li>Scientific molding</li>
+        <li>Contoh penentuan window</li>
+      </ul>
+      <span class="count">1 topik</span>
+    </a>
+
+    <a class="idx-card" href="07-Kualifikasi-Mesin-Mold.html">
+      <span class="no">GRUP 07</span>
+      <h3>Kualifikasi Mesin &amp; Mold</h3>
+      <p>Protokol teknis sebelum proses disetel: buktikan dulu mesin dan mold layak, dengan ambang angka yang jelas.</p>
+      <ul>
+        <li>Fondasi M³ &amp; 5 tahap</li>
+        <li>Protokol kualifikasi</li>
+        <li>Cavity imbalance &lt;6%</li>
+        <li>Check ring &lt;3%</li>
+        <li>Velocity linearity</li>
+        <li>Load sensitivity &lt;14%</li>
+        <li>Membaca TDS</li>
+      </ul>
+      <span class="count">7 topik</span>
+    </a>
+
+    <a class="idx-card" href="08-Decoupled-Molding.html">
+      <span class="no">GRUP 08</span>
+      <h3>Decoupled Molding</h3>
+      <p>Memisahkan pengisian (kecepatan) dari pemadatan (tekanan), lalu menetapkan tiap tahap berdasarkan data.</p>
+      <ul>
+        <li>Melelehkan resin</li>
+        <li>RPM &amp; kecepatan keliling</li>
+        <li>Back pressure</li>
+        <li>Suhu barrel &amp; uji Tm</li>
+        <li>Filling decoupled</li>
+        <li>Rheology curve</li>
+        <li>Packing &amp; holding</li>
+        <li>Cooling</li>
+      </ul>
+      <span class="count">8 topik</span>
+    </a>
+
+    <a class="idx-card" href="09-Panduan-Pemula.html">
+      <span class="no">GRUP 09</span>
+      <h3>Panduan Pemula</h3>
+      <p>Untuk yang belum pernah memegang mesin: peta belajar berurutan, lalu langkah kerja dari pasang mold sampai serah terima ke produksi.</p>
+      <ul>
+        <li>Peta belajar 5 tahap</li>
+        <li>Keselamatan &amp; kenali mesin</li>
+        <li>Kenali &amp; pasang mold</li>
+        <li>Setelan awal</li>
+        <li>Trial pertama</li>
+        <li>Membaca part</li>
+        <li>Serah terima proses</li>
+      </ul>
+      <span class="count">8 topik</span>
+    </a>
+
+    <a class="idx-card" href="10-Glosarium-Istilah.html">
+      <span class="no">GRUP 10</span>
+      <h3>Glosarium Istilah</h3>
+      <p>76 istilah dari mesin sampai cacat produk. Setiap entri memuat arti, fungsi di lapangan, dan contoh angkanya.</p>
+      <ul>
+        <li>Mesin &amp; komponen</li>
+        <li>Mold &amp; tooling</li>
+        <li>Material &amp; rheologi</li>
+        <li>Parameter proses</li>
+        <li>Pengukuran &amp; kendali</li>
+        <li>Mutu &amp; dokumen</li>
+      </ul>
+      <span class="count">6 topik · 76 istilah</span>
+    </a>
+
+    <a class="idx-card" href="11-Lembar-Kerja-dan-Latihan.html">
+      <span class="no">GRUP 11</span>
+      <h3>Lembar Kerja &amp; Latihan</h3>
+      <p>Bagian yang membuat materi bisa dipakai: formulir siap cetak, soal hitung dengan kunci, dan alat ukur pemahaman.</p>
+      <ul>
+        <li>Peta lembar kerja</li>
+        <li>6 form siap cetak</li>
+        <li>10 soal + kunci</li>
+        <li>Pre-test / post-test</li>
+      </ul>
+      <span class="count">4 topik · 6 lembar kerja</span>
+    </a>
+
+  </div>
+
+  <h3 class="sec">Peta Alur Materi</h3>
+  <div class="flow">
+    <span class="node">09 Pemula</span><span class="arr">→</span>
+    <span class="node">01 Dasar</span><span class="arr">→</span>
+    <span class="node">02 Komponen</span><span class="arr">→</span>
+    <span class="node">03 Parameter</span><span class="arr">→</span>
+    <span class="node">04 Perhitungan</span><span class="arr">→</span>
+    <span class="node">05 Defect</span><span class="arr">→</span>
+    <span class="node">06 Process Window</span><span class="arr">→</span>
+    <span class="node">07 Kualifikasi</span><span class="arr">→</span>
+    <span class="node">08 Decoupled</span><span class="arr">→</span>
+    <span class="node">11 Lembar Kerja</span>
+  </div>
+  <p style="font-size:12.5px;color:var(--ink-3);margin:8px 0 0">Grup 10 (Glosarium) tidak berada di jalur — dipakai sebagai rujukan kapan saja ketika ada istilah yang belum jelas.</p>
+
+  <div class="note" style="margin-top:26px">
+    <span class="lbl">Catatan Penyusunan</span>
+    Grup 01–06 disusun ulang dari 37 lembar catatan bergambar. Grup 07–08 disusun dari modul <b>SAPP – Injection Decoupled 2 (ID)</b> beserta animasi mesin yang menyertainya. Grup 09 disusun sebagai jalur belajar mandiri untuk pemula, Grup 10 sebagai glosarium yang melengkapi istilah-istilah di seluruh grup dengan fungsi dan contoh angkanya, dan Grup 11 sebagai perangkat kerja: lembar kerja siap cetak, latihan hitung dengan kunci, serta pre-test/post-test. Isi dipertahankan lengkap; istilah teknis ditulis dalam Bahasa Indonesia dengan padanan aslinya dalam tanda kurung agar tetap nyambung dengan istilah di mesin dan dokumen teknis. Beberapa lembar sumber terpotong di bagian tepi (judul atas atau lanjutan catatan bawah) — bagian tersebut dilengkapi dari konteks isi dan ditandai di topik bersangkutan.
+  </div>
+
+</main>
+</body>
+</html>

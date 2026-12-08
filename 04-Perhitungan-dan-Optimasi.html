@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grup 04 — Perhitungan &amp; Optimasi | Catatan Injection Molding</title>
+<link rel="stylesheet" href="assets/fonts/kalam.css">
+<link rel="stylesheet" href="assets/catatan.css">
+</head>
+<body>
+
+<nav class="topbar">
+  <span class="brand">Catatan Teknisi</span>
+  <span class="sp"></span>
+  <a href="index.html">Indeks</a>
+  <a href="01-Dasar-dan-Siklus-Proses.html">01 Dasar</a>
+  <a href="02-Komponen-Mesin.html">02 Komponen</a>
+  <a href="03-Parameter-Proses.html">03 Parameter</a>
+  <a href="04-Perhitungan-dan-Optimasi.html" class="on">04 Hitung</a>
+  <a href="05-Defect-Cacat-Produk.html">05 Defect</a>
+  <a href="06-Process-Window-Scientific-Molding.html">06 Window</a>
+  <a href="07-Kualifikasi-Mesin-Mold.html">07 Kualifikasi</a>
+  <a href="08-Decoupled-Molding.html">08 Decoupled</a>
+  <a href="09-Panduan-Pemula.html">09 Pemula</a>
+  <a href="10-Glosarium-Istilah.html">10 Istilah</a>
+  <a href="11-Lembar-Kerja-dan-Latihan.html">11 Lembar Kerja</a>
+</nav>
+
+<main class="page">
+
+  <header class="hero">
+    <span class="kicker">Grup 04 · 4 Topik</span>
+    <h1>Perhitungan &amp; <span class="hl">Optimasi</span></h1>
+    <p class="sub">Empat hal yang paling sering dihitung di lantai produksi: berapa lama part harus didinginkan, seberapa besar gaya klem yang dibutuhkan, seberapa tinggi tekanan injeksi, dan bagaimana memangkas cycle time tanpa merusak mutu.</p>
+    <div class="meta">Topik 26–29</div>
+  </header>
+
+  <div class="chips">
+    <a href="#t26">26 Waktu pendinginan</a>
+    <a href="#t27">27 Optimasi cycle time</a>
+    <a href="#t28">28 Gaya klem</a>
+    <a href="#t29">29 Tekanan injeksi (praktis)</a>
+  </div>
+
+  <!-- ============ 26 COOLING TIME ============ -->
+  <section class="topic" id="t26">
+    <div class="topic-head">
+      <span class="badge">26</span>
+      <div><h2>Perhitungan Waktu Pendinginan</h2><p class="sub">Cooling time — porsi terbesar dari cycle time</p></div>
+    </div>
+
+    <p class="lead"><b>Cooling time</b> adalah waktu yang dibutuhkan plastik cair di dalam mold untuk memadat dan mencapai suhu di mana part dapat diejek tanpa berubah bentuk. Ini bagian terbesar dari total cycle time, yaitu <b>60%–80%</b> pada sebagian besar kasus.</p>
+
+    <figure class="anim">
+      <svg viewBox="0 0 700 210" role="img" aria-label="Perbandingan pendinginan dinding tipis dan dinding tebal">
+        <rect x="1" y="1" width="698" height="208" rx="8" fill="#fffefb" stroke="#8d8471" stroke-width="1.6"/>
+        <text x="26" y="26" font-family="Segoe UI" font-size="10" letter-spacing="1.4" fill="#77705f">PANAS HARUS KELUAR DARI TENGAH DINDING</text>
+
+        <text x="160" y="52" font-family="Segoe UI" font-size="11" fill="#1b4fa0" text-anchor="middle">tebal 2 mm</text>
+        <rect x="70" y="62" width="180" height="58" fill="#efe9da" stroke="#8d8471" stroke-width="1.6"/>
+        <rect x="146" y="62" width="28" height="58" fill="#e07a2f" class="dingin"/>
+        <path d="M160 126 v14" stroke="#c05a1e" stroke-width="2" stroke-linecap="round" class="naik" style="animation-delay:1.2s"/>
+        <text x="160" y="160" font-family="Segoe UI" font-size="12" font-weight="700" fill="#1b4fa0" text-anchor="middle">≈ 31 detik</text>
+        <text x="160" y="178" font-family="Segoe UI" font-size="10.5" fill="#77705f" text-anchor="middle">inti sudah dingin, part kaku</text>
+
+        <text x="520" y="52" font-family="Segoe UI" font-size="11" fill="#b8342a" text-anchor="middle">tebal 4 mm</text>
+        <rect x="400" y="62" width="240" height="58" fill="#efe9da" stroke="#8d8471" stroke-width="1.6"/>
+        <rect x="486" y="62" width="68" height="58" fill="#e07a2f" class="denyut"/>
+        <path d="M520 126 v14" stroke="#c05a1e" stroke-width="2" stroke-linecap="round" class="naik" style="animation-delay:1.8s"/>
+        <text x="520" y="160" font-family="Segoe UI" font-size="12" font-weight="700" fill="#b8342a" text-anchor="middle">≈ 123 detik</text>
+        <text x="520" y="178" font-family="Segoe UI" font-size="10.5" fill="#77705f" text-anchor="middle">inti masih panas, part belum kaku</text>
+
+        <text x="359" y="96" font-family="Segoe UI" font-size="11" fill="#a09a8a" text-anchor="middle">vs</text>
+      </svg>
+      <figcaption>Dua kali tebal bukan berarti dua kali waktu — hubungannya kuadratik: <b>t ∝ s²</b>. Menambah tebal dari 2 mm ke 4 mm melipatkan waktu pendinginan sekitar empat kali. Inilah sebabnya pengurangan tebal dinding menghemat waktu lebih besar daripada menurunkan suhu mold.</figcaption>
+    </figure>
+
+    <div class="grid2">
+      <div>
+        <h3 class="sec">Rumus Dasar (Perkiraan)</h3>
+        <div class="formula">
+          t<sub>c</sub> = C × <span class="frac"><span class="n">S²</span><span class="d">α</span></span>
+        </div>
+        <ul class="dash" style="font-size:12.5px">
+          <li><b>t<sub>c</sub></b> — cooling time (detik)</li>
+          <li><b>S</b> — ketebalan dinding (mm)</li>
+          <li><b>α</b> — difusivitas termal plastik (mm²/detik)</li>
+          <li><b>C</b> — konstanta mold (tergantung desain mold, material, suhu ejeksi, dll)</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="sec purple">Rumus Rinci (Lebih Akurat)</h3>
+        <div class="formula" style="font-size:14px">
+          t<sub>c</sub> = <span class="frac"><span class="n">S²</span><span class="d">π² α</span></span> × ln <span style="font-size:19px">[</span> <span class="frac"><span class="n">8 (T<sub>m</sub> − T<sub>ej</sub>)</span><span class="d">π² (T<sub>m</sub> − T<sub>w</sub>)</span></span> <span style="font-size:19px">]</span>
+        </div>
+        <ul class="dash" style="font-size:12.5px">
+          <li><b>T<sub>m</sub></b> — suhu leleh (°C)</li>
+          <li><b>T<sub>ej</sub></b> — suhu ejeksi part (°C)</li>
+          <li><b>T<sub>w</sub></b> — suhu mold / coolant (°C)</li>
+        </ul>
+        <p style="margin:0;font-size:12px;color:var(--ink-3)">Rumus ini berdasarkan teori perpindahan panas 1-D (melalui ketebalan).</p>
+      </div>
+    </div>
+
+    <div class="warn">
+      <span class="lbl">Penting</span>
+      <ul class="star" style="margin:0">
+        <li>Cooling time sebanding dengan <b>kuadrat</b> ketebalan dinding.</li>
+        <li>Jika ketebalan dinding naik, cooling time meningkat cepat.</li>
+        <li>Jika ketebalan dinding menjadi dua kali, cooling time menjadi <b>4 kali</b> lebih lama.</li>
+      </ul>
+    </div>
+
+    <div class="grid2">
+      <div>
+        <h3 class="sec amber">Nilai Tipikal</h3>
+        <table class="tbl tight">
+          <thead><tr><th>Material</th><th class="c">α (mm²/s)</th><th class="c">C</th></tr></thead>
+          <tbody>
+            <tr><td>PP</td><td class="c">0,12 – 0,16</td><td class="c">0,8 – 1,2</td></tr>
+            <tr><td>HDPE / LDPE</td><td class="c">0,10 – 0,14</td><td class="c">0,8 – 1,2</td></tr>
+            <tr><td>ABS</td><td class="c">0,07 – 0,10</td><td class="c">0,9 – 1,3</td></tr>
+            <tr><td>PC</td><td class="c">0,06 – 0,08</td><td class="c">0,9 – 1,3</td></tr>
+            <tr><td>PA (Nylon)</td><td class="c">0,05 – 0,07</td><td class="c">1,0 – 1,4</td></tr>
+            <tr><td>POM (Delrin)</td><td class="c">0,06 – 0,08</td><td class="c">0,9 – 1,3</td></tr>
+            <tr><td>PET / PETG</td><td class="c">0,07 – 0,09</td><td class="c">0,9 – 1,3</td></tr>
+          </tbody>
+        </table>
+        <p style="margin:-6px 0 0;font-size:12px;color:var(--ink-3)">Nilai dapat berbeda tergantung grade, filler, desain mold, dan kondisi.</p>
+      </div>
+      <div>
+        <h3 class="sec green">Contoh Perhitungan (Rumus Dasar)</h3>
+        <p style="margin:4px 0;color:var(--ink-2);font-size:13.5px"><b>Diketahui:</b> ketebalan dinding S = 2,0 mm; material PP (α = 0,13 mm²/s); konstanta mold C = 1,0.</p>
+        <div class="formula" style="font-size:15px">
+          t<sub>c</sub> = <span class="frac"><span class="n">1,0 × (2,0)²</span><span class="d">0,13</span></span> = <span class="frac"><span class="n">4</span><span class="d">0,13</span></span> = 30,8 detik
+        </div>
+        <p style="margin:0;color:var(--ink-2);font-size:13.5px"><b>Cooling time ≈ 31 detik.</b> Waktu aktual dapat disesuaikan setelah trial, berdasarkan mutu part dan kondisi ejeksi.</p>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div>
+        <h3 class="sec red">Faktor yang Mempengaruhi</h3>
+        <ul class="star">
+          <li>Ketebalan dinding part</li>
+          <li>Suhu mold (lebih rendah → waktu lebih singkat)</li>
+          <li>Jenis material (difusivitas termal)</li>
+          <li>Material mold (baja, aluminium, dll)</li>
+          <li>Desain dan efisiensi saluran pendingin</li>
+          <li>Geometri dan ukuran part</li>
+          <li>Suhu ejeksi (lebih rendah → waktu lebih panjang)</li>
+          <li>Penggunaan insert, core, slider (massa lebih besar → lebih lama)</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="sec purple">Hubungan dengan Cycle Time</h3>
+        <ul class="dash">
+          <li><b>60–80%</b> — cooling time</li>
+          <li><b>10–20%</b> — injection + packing</li>
+          <li><b>5–10%</b> — lainnya (mold open, ejection, dll)</li>
+        </ul>
+        <div class="note" style="margin-top:8px"><span class="lbl">Kesimpulan</span>Menurunkan cooling time adalah cara paling efektif untuk mengurangi total cycle time dan menaikkan produksi.</div>
+      </div>
+    </div>
+
+    <h3 class="sec green">Cara Mengoptimalkan Cooling Time</h3>
+    <div class="grid2">
+      <div>
+        <ol class="steps">
+          <li>Gunakan ketebalan dinding yang seragam dan optimal.</li>
+          <li>Perbaiki desain saluran pendingin (ukuran, tata letak, jarak).</li>
+          <li>Pakai baffle, bubbler, atau conformal cooling bila memungkinkan.</li>
+        </ol>
+      </div>
+      <div>
+        <ol class="steps" start="4" style="counter-reset:s 3">
+          <li>Jaga suhu mold yang tepat (tidak terlalu tinggi).</li>
+          <li>Gunakan material mold dengan konduktivitas termal tinggi / insert.</li>
+          <li>Hindari kenaikan suhu ejeksi yang tidak perlu.</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="remember"><span class="star">★</span> Cooling time optimal = Cycle time lebih pendek → Output lebih tinggi → Mutu lebih baik</div>
+  </section>
+
+  <!-- ============ 27 CYCLE TIME ============ -->
+  <section class="topic" id="t27">
+    <div class="topic-head">
+      <span class="badge">27</span>
+      <div><h2>Optimasi Cycle Time</h2><p class="sub">Memangkas waktu tanpa menurunkan mutu</p></div>
+    </div>
+
+    <p class="lead"><b>Cycle time</b> adalah total waktu untuk memproduksi satu part pada mesin injection molding. Nilainya merupakan jumlah dari seluruh langkah yang dibutuhkan untuk menyelesaikan satu siklus molding.</p>
+
+    <figure class="anim">
+      <svg viewBox="0 0 700 200" role="img" aria-label="Komposisi cycle time sebelum dan sesudah optimasi">
+        <rect x="1" y="1" width="698" height="198" rx="8" fill="#fffefb" stroke="#8d8471" stroke-width="1.6"/>
+
+        <text x="40" y="44" font-family="Segoe UI" font-size="10.5" fill="#77705f">SEBELUM</text>
+        <rect x="40" y="52" width="560" height="26" rx="2" fill="#f2eee2"/>
+        <g class="sekali">
+          <rect x="40" y="52" width="28" height="26" fill="#b8342a" class="isi"/>
+          <rect x="68" y="52" width="93" height="26" fill="#d9a441" class="isi" style="animation-delay:.25s"/>
+          <rect x="161" y="52" width="373" height="26" fill="#1b4fa0" class="isi" style="animation-delay:.5s"/>
+          <rect x="534" y="52" width="37" height="26" fill="#8d8471" class="isi" style="animation-delay:.75s"/>
+          <rect x="571" y="52" width="29" height="26" fill="#b9b3a3" class="isi" style="animation-delay:1s"/>
+        </g>
+        <text x="330" y="70" font-family="Segoe UI" font-size="10.5" fill="#fff" text-anchor="middle">cooling 40 detik</text>
+        <text x="614" y="70" font-family="Segoe UI" font-size="12" font-weight="700" fill="#b8342a">60,0 s</text>
+
+        <text x="40" y="116" font-family="Segoe UI" font-size="10.5" fill="#77705f">SESUDAH</text>
+        <rect x="40" y="124" width="560" height="26" rx="2" fill="#f2eee2"/>
+        <g class="sekali">
+          <rect x="40" y="124" width="28" height="26" fill="#b8342a" class="isi" style="animation-delay:1.2s"/>
+          <rect x="68" y="124" width="56" height="26" fill="#d9a441" class="isi" style="animation-delay:1.45s"/>
+          <rect x="124" y="124" width="205" height="26" fill="#1b4fa0" class="isi" style="animation-delay:1.7s"/>
+          <rect x="329" y="124" width="37" height="26" fill="#8d8471" class="isi" style="animation-delay:1.95s"/>
+          <rect x="366" y="124" width="29" height="26" fill="#b9b3a3" class="isi" style="animation-delay:2.2s"/>
+        </g>
+        <text x="226" y="142" font-family="Segoe UI" font-size="10.5" fill="#fff" text-anchor="middle">cooling 22 detik</text>
+        <text x="614" y="142" font-family="Segoe UI" font-size="12" font-weight="700" fill="#1b7a4b">38,0 s</text>
+
+        <line x1="395" y1="82" x2="395" y2="122" stroke="#1b7a4b" stroke-width="1.4" stroke-dasharray="4 4"/>
+        <text x="404" y="106" font-family="Segoe UI" font-size="11" fill="#1b7a4b">selisih 22 detik = 37% lebih cepat</text>
+
+        <g font-family="Segoe UI" font-size="10" fill="#77705f">
+          <rect x="40" y="170" width="9" height="9" fill="#b8342a"/><text x="54" y="178">filling</text>
+          <rect x="106" y="170" width="9" height="9" fill="#d9a441"/><text x="120" y="178">packing</text>
+          <rect x="180" y="170" width="9" height="9" fill="#1b4fa0"/><text x="194" y="178">cooling</text>
+          <rect x="256" y="170" width="9" height="9" fill="#8d8471"/><text x="270" y="178">open + eject</text>
+          <rect x="366" y="170" width="9" height="9" fill="#b9b3a3"/><text x="380" y="178">close</text>
+        </g>
+      </svg>
+      <figcaption>Yang dipangkas bukan filling — filling hanya beberapa detik dan sudah optimal. Yang dipangkas adalah cooling: 40 detik menjadi 22 detik lewat suhu mold, aliran pendingin, dan tebal dinding yang benar. Total turun 22 detik tanpa satu pun part cacat.</figcaption>
+    </figure>
+
+    <div class="grid2">
+      <div>
+        <h3 class="sec">Rumus Cycle Time</h3>
+        <div class="formula" style="font-size:14.5px">
+          CT = t<sub>f</sub> + t<sub>p</sub> + t<sub>c</sub> + t<sub>o</sub> + t<sub>e</sub> + t<sub>mc</sub>
+        </div>
+        <ul class="dash" style="font-size:12.5px">
+          <li><b>t<sub>f</sub></b> — waktu filling</li>
+          <li><b>t<sub>p</sub></b> — waktu packing / holding</li>
+          <li><b>t<sub>c</sub></b> — waktu pendinginan</li>
+          <li><b>t<sub>o</sub></b> — waktu mold open</li>
+          <li><b>t<sub>e</sub></b> — waktu ejeksi</li>
+          <li><b>t<sub>mc</sub></b> — waktu mold close</li>
+        </ul>
+        <p style="margin:0;font-size:12px;color:var(--ink-3)">Semua waktu dalam detik.</p>
+      </div>
+      <div>
+        <h3 class="sec amber">Komposisi Cycle Time Tipikal</h3>
+        <table class="tbl tight">
+          <tbody>
+            <tr><td>Cooling time</td><td class="c">60% – 80%</td></tr>
+            <tr><td>Packing time</td><td class="c">10% – 20%</td></tr>
+            <tr><td>Filling time</td><td class="c">5% – 10%</td></tr>
+            <tr><td>Mold open + ejection</td><td class="c">5% – 10%</td></tr>
+            <tr><td>Mold close time</td><td class="c">2% – 5%</td></tr>
+          </tbody>
+        </table>
+        <p style="margin:-6px 0 0;font-size:12px;color:var(--ink-3)">Cooling time adalah porsi terbesar pada sebagian besar kasus.</p>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div>
+        <h3 class="sec green">Mengapa Optimasi Penting</h3>
+        <ul class="tick">
+          <li>Meningkatkan produktivitas mesin.</li>
+          <li>Menurunkan biaya per part.</li>
+          <li>Memperbaiki efisiensi keseluruhan peralatan (OEE).</li>
+          <li>Membantu memenuhi permintaan yang lebih tinggi.</li>
+          <li>Meningkatkan profit dan daya saing.</li>
+          <li>Pemanfaatan mesin, tenaga kerja, dan material lebih baik.</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="sec">Faktor yang Mempengaruhi</h3>
+        <div class="grid2" style="gap:10px">
+          <div>
+            <h4 class="mini">Parameter Proses</h4>
+            <ul class="dash" style="font-size:12.5px">
+              <li>Suhu leleh</li>
+              <li>Suhu mold</li>
+              <li>Kecepatan injeksi</li>
+              <li>Tekanan packing</li>
+              <li>Packing / holding time</li>
+              <li>Back pressure</li>
+              <li>Screw RPM</li>
+              <li>Plasticizing time</li>
+              <li>Shot size</li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="mini">Desain Mold &amp; Part</h4>
+            <ul class="dash" style="font-size:12.5px">
+              <li>Ketebalan part</li>
+              <li>Variasi ketebalan dinding</li>
+              <li>Rib / boss design</li>
+              <li>Ukuran &amp; lokasi gate</li>
+              <li>Tata letak runner</li>
+              <li>Sistem pendinginan mold</li>
+              <li>Venting</li>
+              <li>Finishing permukaan</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="sec red">Cara Mengoptimalkan Cycle Time</h3>
+    <table class="tbl tight">
+      <thead class="blue"><tr><th style="width:20%">1. Kurangi Cooling Time</th><th style="width:20%">2. Optimalkan Packing</th><th style="width:20%">3. Optimalkan Injeksi</th><th style="width:20%">4. Kurangi Waktu Non-Produktif</th><th>5. Optimalkan Plasticizing</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><ul class="dash" style="margin:0;font-size:12.5px">
+            <li>Perbaiki desain saluran pendingin (ukuran, tata letak, jarak).</li>
+            <li>Pakai insert dengan konduktivitas termal tinggi.</li>
+            <li>Jaga suhu mold yang tepat.</li>
+            <li>Kurangi ketebalan part bila memungkinkan.</li>
+            <li>Pastikan pendinginan seragam untuk menghindari warpage.</li>
+          </ul></td>
+          <td><ul class="dash" style="margin:0;font-size:12.5px">
+            <li>Pakai packing time minimum yang dibutuhkan untuk mengompensasi shrinkage.</li>
+            <li>Kurangi tekanan packing sampai level di mana mutu part masih terjaga.</li>
+            <li>Gunakan V/P switchover pada posisi yang tepat.</li>
+          </ul></td>
+          <td><ul class="dash" style="margin:0;font-size:12.5px">
+            <li>Pakai kecepatan injeksi lebih tinggi (dalam batas aman) untuk mengurangi waktu pengisian.</li>
+            <li>Optimalkan tekanan injeksi.</li>
+            <li>Pastikan ukuran dan lokasi gate tepat.</li>
+          </ul></td>
+          <td><ul class="dash" style="margin:0;font-size:12.5px">
+            <li>Kurangi waktu mold open.</li>
+            <li>Kurangi waktu ejeksi.</li>
+            <li>Kurangi waktu mold close.</li>
+            <li>Pakai mold dengan gerakan halus berperforma tinggi.</li>
+            <li>Perawatan rutin mesin dan mold.</li>
+          </ul></td>
+          <td><ul class="dash" style="margin:0;font-size:12.5px">
+            <li>Setel screw RPM yang tepat.</li>
+            <li>Gunakan back pressure yang benar.</li>
+            <li>Setel plasticizing time optimal.</li>
+            <li>Pastikan suhu leleh konsisten.</li>
+          </ul></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="grid2">
+      <div>
+        <h3 class="sec amber">Tips Praktis</h3>
+        <ul class="star">
+          <li>Selalu optimalkan satu parameter pada satu waktu.</li>
+          <li>Lakukan perubahan kecil dan amati hasilnya.</li>
+          <li>Jangan pernah mengurangi parameter di bawah batas yang mempengaruhi mutu part.</li>
+          <li>Jaga keseimbangan antara mutu dan cycle time.</li>
+          <li>Fine tune proses dan kunci setelan terbaik.</li>
+        </ul>
+      </div>
+      <div>
+        <div class="key" style="margin-top:16px">
+          <span class="lbl">Tujuan</span>
+          Mencapai cycle time minimum yang mungkin <b>tanpa mempengaruhi mutu part</b>.
+          <div class="flow" style="margin:10px 0 0;border:0;background:transparent;padding:0;font-size:12.5px">
+            <span class="node">Cepat</span><span class="arr">+</span>
+            <span class="node">Stabil</span><span class="arr">+</span>
+            <span class="node">Konsisten</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="sec">Contoh (Sebelum vs Sesudah)</h3>
+    <table class="tbl tight" style="max-width:620px">
+      <thead><tr><th>Parameter</th><th class="c">Sebelum</th><th class="c">Sesudah</th><th class="c">Perbaikan</th></tr></thead>
+      <tbody>
+        <tr><td>Cycle time (detik)</td><td class="c">60,0</td><td class="c">38,0</td><td class="c hl-g">36,7% ↓</td></tr>
+        <tr><td>Cooling time (detik)</td><td class="c">40,0</td><td class="c">22,0</td><td class="c hl-g">45,0% ↓</td></tr>
+        <tr><td>Part per jam</td><td class="c">60</td><td class="c">94</td><td class="c hl-g">56,7% ↑</td></tr>
+        <tr><td>Biaya per part</td><td class="c">1,00</td><td class="c">0,64</td><td class="c hl-g">36,0% ↓</td></tr>
+      </tbody>
+    </table>
+    <p style="margin:-6px 0 0;font-size:12px;color:var(--ink-3)">Angka hanya contoh. Hasil aktual tergantung part, material, dan proses.</p>
+
+    <div class="key">
+      <span class="lbl">Poin Kunci</span>
+      <ul class="dash" style="margin:0">
+        <li>Cooling time adalah kunci untuk mengurangi total cycle time.</li>
+        <li>Optimasi bukan sekadar mengurangi waktu, tetapi mempertahankan mutu.</li>
+        <li>Proses yang baik adalah yang menghasilkan cycle time paling pendek dengan nol defect.</li>
+      </ul>
+    </div>
+
+    <div class="remember"><span class="star">★</span> Optimalkan hari ini → Produksi lebih banyak → Biaya turun → Profit naik</div>
+  </section>
+
+  <!-- ============ 28 CLAMPING FORCE ============ -->
+  <section class="topic" id="t28">
+    <div class="topic-head">
+      <span class="badge">28</span>
+      <div><h2>Perhitungan Gaya Klem</h2><p class="sub">Clamping force — menahan mold agar tidak terbuka</p></div>
+    </div>
+
+    <p class="lead"><b>Gaya klem (clamping force)</b> adalah gaya yang diberikan mesin untuk menjaga mold tetap tertutup selama injeksi dan holding pressure. Gaya ini harus cukup untuk menahan tekanan cavity yang berusaha membuka parting line mold.</p>
+
+    <figure class="anim">
+      <svg viewBox="0 0 700 200" role="img" aria-label="Mold tertutup rapat versus mold terbuka karena gaya klem kurang">
+        <rect x="1" y="1" width="698" height="198" rx="8" fill="#fffefb" stroke="#8d8471" stroke-width="1.6"/>
+
+        <text x="170" y="28" font-family="Segoe UI" font-size="10.5" fill="#1b7a4b" text-anchor="middle">GAYA KLEM CUKUP</text>
+        <rect x="96" y="56" width="66" height="94" fill="#cfc8b4" stroke="#8d8471" stroke-width="1.6"/>
+        <rect x="162" y="56" width="66" height="94" fill="#cfc8b4" stroke="#8d8471" stroke-width="1.6"/>
+        <rect x="158" y="86" width="8" height="34" fill="#b8342a" opacity=".45"/>
+        <path d="M60 103 h30" stroke="#1b7a4b" stroke-width="3"/><path d="M90 103 l-9 -5 v10 z" fill="#1b7a4b"/>
+        <path d="M264 103 h-30" stroke="#1b7a4b" stroke-width="3"/><path d="M234 103 l9 -5 v10 z" fill="#1b7a4b"/>
+        <text x="170" y="170" font-family="Segoe UI" font-size="10.5" fill="#77705f" text-anchor="middle">F ≥ P × A</text>
+        <text x="170" y="186" font-family="Segoe UI" font-size="10" fill="#a09a8a" text-anchor="middle">parting line rapat, tanpa flash</text>
+
+        <line x1="350" y1="46" x2="350" y2="156" stroke="#c9c0a8" stroke-width="1" stroke-dasharray="5 5"/>
+
+        <text x="530" y="28" font-family="Segoe UI" font-size="10.5" fill="#b8342a" text-anchor="middle">GAYA KLEM KURANG</text>
+        <rect x="430" y="56" width="66" height="94" fill="#cfc8b4" stroke="#8d8471" stroke-width="1.6"/>
+        <rect x="500" y="56" width="66" height="94" fill="#cfc8b4" stroke="#8d8471" stroke-width="1.6" class="goyang"/>
+        <path d="M496 90 q10 12 0 26" stroke="#b8342a" stroke-width="2" fill="none"/>
+        <ellipse cx="499" cy="103" rx="7" ry="18" fill="#b8342a" opacity=".35" class="denyut"/>
+        <path d="M396 103 h30" stroke="#1b7a4b" stroke-width="3"/><path d="M426 103 l-9 -5 v10 z" fill="#1b7a4b"/>
+        <text x="530" y="170" font-family="Segoe UI" font-size="10.5" fill="#77705f" text-anchor="middle">F &lt; P × A</text>
+        <text x="530" y="186" font-family="Segoe UI" font-size="10" fill="#b8342a" text-anchor="middle">parting line terangkat → flash</text>
+      </svg>
+      <figcaption>Tekanan cavity mendorong kedua belahan mold ke arah berlawanan. Bila gaya klem lebih kecil dari hasil kalinya, parting line terangkat sepersekian milimeter — cukup untuk lelehan merembes keluar sebagai flash, dan dimensi part ikut bergeser.</figcaption>
+    </figure>
+
+    <div class="grid2u">
+      <div>
+        <h3 class="sec">Rumus Dasar</h3>
+        <div class="formula">F = P<sub>c</sub> × A × SF</div>
+        <ul class="dash" style="font-size:13px">
+          <li><b>F</b> — gaya klem yang dibutuhkan (N atau ton)</li>
+          <li><b>P<sub>c</sub></b> — tekanan cavity (N/mm² atau MPa)</li>
+          <li><b>A</b> — luas proyeksi part (mm²)</li>
+          <li><b>SF</b> — safety factor (umumnya 1,2 – 1,5)</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="sec purple">Penjelasan Rinci</h3>
+        <ol class="steps">
+          <li><b>P<sub>c</sub> (tekanan cavity)</b> — tekanan maksimum lelehan di dalam cavity selama injeksi/holding. Biasanya diambil pada titik V/P switch.</li>
+          <li><b>A (luas proyeksi)</b> — luas part yang diproyeksikan pada parting line, termasuk runner, gate, overflow, dan vent. Arahnya adalah arah yang membuka mold.</li>
+          <li><b>SF (safety factor)</b> — faktor tambahan untuk menutup variasi tekanan, material, kondisi mesin, desain part, keausan, dan lain-lain.</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div>
+        <h3 class="sec red">Mengapa Penting</h3>
+        <ul class="tick">
+          <li>Mencegah mold terbuka / flash.</li>
+          <li>Menjamin ketelitian dimensi part.</li>
+          <li>Melindungi mold, mesin, dan operator.</li>
+          <li>Menjamin mutu part yang konsisten.</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="sec amber">Nilai Tipikal (Acuan)</h3>
+        <table class="tbl tight">
+          <thead><tr><th>Item</th><th class="c">Rentang / Nilai</th></tr></thead>
+          <tbody>
+            <tr><td>Tekanan cavity (P<sub>c</sub>)</td><td class="c">70 – 150 MPa</td></tr>
+            <tr><td>Safety factor (SF)</td><td class="c">1,2 – 1,5</td></tr>
+            <tr><td>Gaya klem</td><td class="c">kN atau ton (1 ton = 9,81 kN)</td></tr>
+          </tbody>
+        </table>
+        <p style="margin:-6px 0 0;font-size:12px;color:var(--ink-3)">P<sub>c</sub> tergantung material dan part.</p>
+      </div>
+    </div>
+
+    <h3 class="sec green">Cara Menghitung</h3>
+    <ol class="steps">
+      <li>Cari tekanan cavity maksimum (P<sub>c</sub>) dari data mesin atau material.</li>
+      <li>Hitung luas proyeksi (A) pada parting line.</li>
+      <li>Pilih safety factor yang sesuai (SF = 1,2 – 1,5).</li>
+      <li>Masukkan ke rumus → F = P<sub>c</sub> × A × SF.</li>
+      <li>Bandingkan dengan rating gaya klem mesin (gaya klem mesin ≥ gaya klem hasil hitung).</li>
+    </ol>
+
+    <h3 class="sec">Contoh Perhitungan</h3>
+    <div class="grid2">
+      <div>
+        <p style="margin:0 0 6px;font-size:13px"><b>Diketahui:</b></p>
+        <ul class="dash" style="font-size:13px;margin:0">
+          <li>Tekanan cavity (P<sub>c</sub>) = 100 MPa (N/mm²)</li>
+          <li>Luas proyeksi (A) = 250 cm² = 25.000 mm²</li>
+          <li>Safety factor (SF) = 1,3</li>
+        </ul>
+      </div>
+      <div>
+        <div class="formula" style="font-size:14px;text-align:left;padding-left:18px">
+          F = P<sub>c</sub> × A × SF<br>
+          &nbsp;&nbsp;= 100 × 25.000 × 1,3<br>
+          &nbsp;&nbsp;= 3.250.000 N<br>
+          &nbsp;&nbsp;= <b>3.250 kN ≈ 331,5 ton</b>
+        </div>
+        <p style="margin:0;font-size:13px;color:var(--ink-2)">Jadi mesin harus memiliki gaya klem minimum <b>330 ton</b>.</p>
+      </div>
+    </div>
+
+    <h3 class="sec purple">Faktor yang Mempengaruhi Gaya Klem</h3>
+    <div class="grid2">
+      <div>
+        <ul class="star">
+          <li>Jenis material (viskositas lebih tinggi → tekanan lebih tinggi)</li>
+          <li>Ketebalan part &amp; desain</li>
+          <li>Ukuran &amp; lokasi gate</li>
+          <li>Panjang aliran / sistem runner</li>
+          <li>Suhu leleh</li>
+        </ul>
+      </div>
+      <div>
+        <ul class="star">
+          <li>Kecepatan injeksi</li>
+          <li>Posisi V/P changeover</li>
+          <li>Kondisi venting mold</li>
+          <li>Kondisi mesin &amp; sistem hidrolik</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="remember"><span class="star">★</span> Gaya klem tepat → Tanpa flash, tanpa kerusakan → Part lebih baik, umur mold lebih panjang</div>
+  </section>
+
+  <!-- ============ 29 INJECTION PRESSURE CALC ============ -->
+  <section class="topic" id="t29">
+    <div class="topic-head">
+      <span class="badge">29</span>
+      <div><h2>Perhitungan Tekanan Injeksi</h2><p class="sub">Pendekatan praktis untuk setelan mesin</p></div>
+    </div>
+
+    <p class="lead"><b>Tekanan injeksi</b> adalah tekanan yang dibutuhkan untuk mengisi lelehan ke dalam rongga mold melalui sistem runner dan gate. Ini gaya yang mendorong plastik cair maju selama fase pengisian. Nilainya tergantung pada material, desain part, desain mold, dan kondisi proses.</p>
+
+    <figure class="anim">
+      <svg viewBox="0 0 700 186" role="img" aria-label="Intensifikasi tekanan dari hidrolik ke plastik">
+        <rect x="1" y="1" width="698" height="184" rx="8" fill="#fffefb" stroke="#8d8471" stroke-width="1.6"/>
+
+        <text x="40" y="40" font-family="Segoe UI" font-size="10.5" fill="#77705f">tekanan hidrolik (pompa)</text>
+        <rect x="40" y="50" width="60" height="18" rx="2" fill="#cfd8e6" stroke="#1b4fa0" stroke-width="1.4" class="isi"/>
+        <text x="118" y="64" font-family="Segoe UI" font-size="11" font-weight="700" fill="#1b4fa0">100 bar</text>
+
+        <text x="40" y="106" font-family="Segoe UI" font-size="10.5" fill="#77705f">tekanan plastik (di depan screw)</text>
+        <rect x="40" y="116" width="600" height="18" rx="2" fill="#e3b7ae" stroke="#b8342a" stroke-width="1.4" class="isi" style="animation-delay:.8s"/>
+        <text x="40" y="152" font-family="Segoe UI" font-size="11" font-weight="700" fill="#b8342a">1.000 bar</text>
+
+        <path d="M110 59 h14" stroke="#8d8471" stroke-width="1.4" stroke-dasharray="3 3"/>
+        <path d="M210 96 v-22" stroke="#8d8471" stroke-width="1.4"/>
+        <path d="M210 74 l-4 8 h8 z" fill="#8d8471"/>
+        <text x="222" y="92" font-family="Segoe UI" font-size="10.5" fill="#77705f">dikalikan intensification ratio (Ri)</text>
+        <text x="614" y="64" font-family="Segoe UI" font-size="10.5" fill="#a09a8a" text-anchor="end">Ri ≈ 10</text>
+      </svg>
+      <figcaption>Angka di layar mesin adalah tekanan hidrolik; yang bekerja pada lelehan adalah tekanan plastik — hasil kali dengan rasio intensifikasi. Pada mesin dengan Ri = 10, setelan 100 bar berarti sekitar 1.000 bar di depan screw. Salah membaca keduanya membuat perhitungan tekanan injeksi meleset jauh.</figcaption>
+    </figure>
+
+    <div class="grid2">
+      <div>
+        <h3 class="sec">Rumus Dasar (Perkiraan)</h3>
+        <div class="formula" style="font-size:14.5px">
+          P<sub>inj</sub> = K × <span style="font-size:18px">(</span> <span class="frac"><span class="n">L</span><span class="d">D</span></span> × μ × <span class="frac"><span class="n">Q</span><span class="d">A<sub>gate</sub></span></span> <span style="font-size:18px">)</span><sup>n</sup> + P<sub>cavity</sub>
+        </div>
+        <ul class="dash" style="font-size:12.5px">
+          <li><b>K</b> — konstanta (tergantung sistem &amp; satuan)</li>
+          <li><b>L</b> — panjang aliran (mm)</li>
+          <li><b>D</b> — diameter saluran (mm)</li>
+          <li><b>μ</b> — viskositas (Pa·s)</li>
+          <li><b>Q</b> — laju aliran volumetrik (cm³/s)</li>
+          <li><b>A<sub>gate</sub></b> — luas penampang gate (mm²)</li>
+          <li><b>n</b> — indeks perilaku aliran (0,8 – 1,2 untuk sebagian besar plastik)</li>
+          <li><b>P<sub>cavity</sub></b> — tekanan cavity yang dibutuhkan untuk mengisi (MPa)</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="sec purple">Rumus Praktis (Disederhanakan)</h3>
+        <div class="formula" style="font-size:14.5px">
+          P<sub>inj</sub> (bar) = k × <span style="font-size:18px">(</span> <span class="frac"><span class="n">L</span><span class="d">D</span></span> <span style="font-size:18px">)</span> × <span style="font-size:18px">(</span> <span class="frac"><span class="n">Q</span><span class="d">A<sub>gate</sub></span></span> <span style="font-size:18px">)</span> + P<sub>cavity</sub>
+        </div>
+        <ul class="dash" style="font-size:12.5px">
+          <li><b>k</b> — koefisien hambatan aliran (tergantung material &amp; suhu)</li>
+          <li><b>L</b> — panjang aliran (mm)</li>
+          <li><b>D</b> — diameter saluran (mm)</li>
+          <li><b>Q</b> — laju aliran (cm³/s)</li>
+          <li><b>A<sub>gate</sub></b> — luas gate (mm²)</li>
+          <li><b>P<sub>cavity</sub></b> — tekanan cavity (bar), karena packing/holding</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div>
+        <h3 class="sec red">Mengapa Penting</h3>
+        <ul class="tick">
+          <li>Menjamin pengisian cavity lengkap.</li>
+          <li>Membantu mengatasi hambatan aliran.</li>
+          <li>Mempengaruhi mutu part dan finishing permukaan.</li>
+          <li>Terlalu rendah → short shot / pengisian tidak lengkap.</li>
+          <li>Terlalu tinggi → flash, tegangan, kerusakan mold.</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="sec amber">Rentang Tekanan Injeksi (Acuan)</h3>
+        <table class="tbl tight">
+          <thead><tr><th>Material</th><th class="c">Tekanan Injeksi (MPa)</th></tr></thead>
+          <tbody>
+            <tr><td>PP</td><td class="c">30 – 80</td></tr>
+            <tr><td>HDPE / LDPE</td><td class="c">20 – 60</td></tr>
+            <tr><td>ABS</td><td class="c">50 – 100</td></tr>
+            <tr><td>PC</td><td class="c">60 – 120</td></tr>
+            <tr><td>PA (Nylon)</td><td class="c">60 – 120</td></tr>
+            <tr><td>POM (Delrin)</td><td class="c">40 – 90</td></tr>
+            <tr><td>PET / PETG</td><td class="c">40 – 90</td></tr>
+          </tbody>
+        </table>
+        <p style="margin:-6px 0 0;font-size:12px;color:var(--ink-3)">Tekanan aktual tergantung ketebalan part, panjang aliran, ukuran gate, suhu leleh, suhu mold, dan mesin.</p>
+      </div>
+    </div>
+
+    <h3 class="sec green">Cara Menghitung (Langkah demi Langkah)</h3>
+    <ol class="steps">
+      <li>Tentukan panjang aliran (L) dari gate ke titik terjauh.</li>
+      <li>Ukur diameter saluran aliran (D) — runner atau gate.</li>
+      <li>Cari viskositas lelehan (μ) pada suhu proses.</li>
+      <li>Hitung laju aliran (Q) = volume shot / waktu pengisian.</li>
+      <li>Tentukan luas gate (A<sub>gate</sub>) dari dimensi gate.</li>
+      <li>Pilih konstanta K dan eksponen n sesuai material.</li>
+      <li>Cari tekanan cavity (P<sub>cavity</sub>) dari pengalaman atau trial.</li>
+      <li>Masukkan nilai ke rumus → dapatkan tekanan injeksi.</li>
+    </ol>
+
+    <h3 class="sec">Contoh Perhitungan (Rumus Praktis)</h3>
+    <div class="grid2">
+      <div>
+        <p style="margin:0 0 6px;font-size:13px"><b>Diketahui:</b></p>
+        <ul class="dash" style="font-size:13px;margin:0">
+          <li>Panjang aliran (L) = 150 mm</li>
+          <li>Diameter saluran (D) = 5 mm</li>
+          <li>Laju aliran (Q) = 50 cm³/s</li>
+          <li>Luas gate (A<sub>gate</sub>) = 20 mm²</li>
+          <li>Konstanta (k) = 1200</li>
+          <li>Tekanan cavity (P<sub>cavity</sub>) = 30 bar</li>
+        </ul>
+      </div>
+      <div>
+        <div class="formula" style="font-size:13.5px;text-align:left;padding-left:16px">
+          P<sub>inj</sub> = 1200 × (150/5) × (50/20) + 30<br>
+          &nbsp;&nbsp;= 1200 × 30 × 2,5 + 30<br>
+          &nbsp;&nbsp;= 90.000 + 30<br>
+          &nbsp;&nbsp;= 90.030 bar
+        </div>
+        <p style="margin:0;font-size:13px;color:var(--ink-2)">Hasil pada lembar sumber ditulis <b>P<sub>inj</sub> ≈ 90 MPa</b>.</p>
+      </div>
+    </div>
+
+    <div class="warn" style="font-size:13px">
+      <span class="lbl">Perlu Verifikasi</span>
+      Angka contoh di atas tidak konsisten satuannya: 90.030 bar setara ±9 MPa, bukan 90 MPa. Sebelum dipakai sebagai acuan training, nilai k dan satuan rumus praktis perlu dikonfirmasi ulang. Isi asli tetap ditampilkan apa adanya.
+    </div>
+
+    <div class="grid2">
+      <div>
+        <h3 class="sec purple">Faktor yang Mempengaruhi</h3>
+        <ul class="star">
+          <li>Jenis &amp; viskositas material</li>
+          <li>Suhu leleh (lebih tinggi → tekanan lebih rendah)</li>
+          <li>Panjang aliran (lebih panjang → tekanan lebih tinggi)</li>
+          <li>Ukuran gate (lebih kecil → tekanan lebih tinggi)</li>
+          <li>Ketebalan part (lebih tebal → tekanan lebih tinggi)</li>
+          <li>Suhu mold (lebih tinggi → tekanan lebih rendah)</li>
+          <li>Venting (buruk → tekanan lebih tinggi)</li>
+          <li>Kecepatan screw / injeksi</li>
+          <li>Back pressure</li>
+          <li>Kondisi &amp; efisiensi mesin</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="sec amber">Tips</h3>
+        <ul class="tick">
+          <li>Setel tekanan paling rendah yang masih mengisi mold lengkap.</li>
+          <li>Naikkan sedikit demi sedikit dan amati hasilnya.</li>
+          <li>Tekanan terlalu tinggi menyebabkan flash, tegangan, dan keausan tool.</li>
+          <li>Jaga venting dan ukuran gate yang tepat.</li>
+          <li>Selalu seimbangkan kecepatan, tekanan, dan suhu.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="remember"><span class="star">★</span> Tekanan injeksi tepat → Pengisian lengkap → Mutu part lebih baik → Umur mold lebih panjang</div>
+  </section>
+
+  <nav class="pager">
+    <a href="03-Parameter-Proses.html"><span class="dir">Sebelumnya</span>Grup 03 — Parameter Proses</a>
+    <a href="05-Defect-Cacat-Produk.html" style="text-align:right"><span class="dir">Berikutnya</span>Grup 05 — Defect / Cacat Produk</a>
+  </nav>
+
+</main>
+</body>
+</html>

@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grup 02 — Komponen Mesin | Catatan Injection Molding</title>
+<link rel="stylesheet" href="assets/fonts/kalam.css">
+<link rel="stylesheet" href="assets/catatan.css">
+</head>
+<body>
+
+<nav class="topbar">
+  <span class="brand">Catatan Teknisi</span>
+  <span class="sp"></span>
+  <a href="index.html">Indeks</a>
+  <a href="01-Dasar-dan-Siklus-Proses.html">01 Dasar</a>
+  <a href="02-Komponen-Mesin.html" class="on">02 Komponen</a>
+  <a href="03-Parameter-Proses.html">03 Parameter</a>
+  <a href="04-Perhitungan-dan-Optimasi.html">04 Hitung</a>
+  <a href="05-Defect-Cacat-Produk.html">05 Defect</a>
+  <a href="06-Process-Window-Scientific-Molding.html">06 Window</a>
+  <a href="07-Kualifikasi-Mesin-Mold.html">07 Kualifikasi</a>
+  <a href="08-Decoupled-Molding.html">08 Decoupled</a>
+  <a href="09-Panduan-Pemula.html">09 Pemula</a>
+  <a href="10-Glosarium-Istilah.html">10 Istilah</a>
+  <a href="11-Lembar-Kerja-dan-Latihan.html">11 Lembar Kerja</a>
+</nav>
+
+<main class="page">
+
+  <header class="hero">
+    <span class="kicker">Grup 02 · 5 Topik</span>
+    <h1><span class="hl">Komponen</span> Mesin</h1>
+    <p class="sub">Jalur material dari pelet sampai masuk ke mold melewati empat komponen berurutan: hopper, barrel, screw, dan nozzle. Setiap komponen punya fungsi, masalah khas, dan cara perawatan sendiri. Grup ini membahas satu per satu, lalu menutup dengan daftar 20 bagian mesin secara lengkap.</p>
+    <div class="meta">Topik 04–08</div>
+  </header>
+
+  <div class="chips">
+    <a href="#t04">04 Hopper</a>
+    <a href="#t05">05 Barrel</a>
+    <a href="#t06">06 Screw</a>
+    <a href="#t07">07 Nozzle</a>
+    <a href="#t08">08 Bagian lengkap mesin</a>
+  </div>
+
+  <!-- ================= TOPIK 04 : HOPPER ================= -->
+  <section class="topic" id="t04">
+    <div class="topic-head">
+      <span class="badge">04</span>
+      <div>
+        <h2>Hopper</h2>
+        <p class="sub">Panduan lengkap — bagian kecil yang perannya besar</p>
+      </div>
+    </div>
+
+    <p class="lead"><b>Hopper</b> adalah kontainer atau unit penyimpanan yang dipasang pada mesin injection molding untuk menampung granul plastik sebelum diproses, lalu mengalirkannya ke dalam barrel.</p>
+
+    <figure class="pola">
+      <img src="assets/img/hopper-dryer.jpg" alt="Hopper dan dryer di atas mesin injeksi">
+      <figcaption><b>Hopper dan dryer di atas mesin.</b> Granul masuk dari atas, dikeringkan lebih dulu bila materialnya higroskopis, lalu turun ke barrel. Perhatikan selang dan panel di sampingnya — itu bagian dari sistem pengering, bukan bagian mesin injeksi.</figcaption>
+    </figure>
+
+    <figure class="fig">
+      <svg viewBox="0 0 640 250" role="img" aria-label="Konstruksi hopper: lid, body, magnetic separator, feed throat, loader, dryer, shut off valve">
+        <!-- hopper body -->
+        <path d="M210 62 h150 l-38 92 h-74 z" fill="#f4ecd6" stroke="#8d8471" stroke-width="1.6"/>
+        <!-- granules -->
+        <g fill="#c2b183">
+          <circle cx="238" cy="82" r="2.6"/><circle cx="252" cy="76" r="2.6"/><circle cx="266" cy="86" r="2.6"/><circle cx="280" cy="78" r="2.6"/><circle cx="294" cy="88" r="2.6"/><circle cx="308" cy="80" r="2.6"/><circle cx="322" cy="90" r="2.6"/><circle cx="336" cy="82" r="2.6"/>
+          <circle cx="246" cy="100" r="2.6"/><circle cx="262" cy="104" r="2.6"/><circle cx="278" cy="98" r="2.6"/><circle cx="294" cy="106" r="2.6"/><circle cx="310" cy="100" r="2.6"/><circle cx="326" cy="108" r="2.6"/><circle cx="340" cy="102" r="2.6"/>
+          <circle cx="262" cy="122" r="2.6"/><circle cx="278" cy="128" r="2.6"/><circle cx="294" cy="120" r="2.6"/><circle cx="310" cy="128" r="2.6"/><circle cx="326" cy="122" r="2.6"/>
+        </g>
+        <!-- lid -->
+        <rect x="204" y="50" width="162" height="12" rx="3" fill="#ddd6c2" stroke="#8d8471" stroke-width="1.4"/>
+        <!-- magnetic separator -->
+        <rect x="228" y="134" width="114" height="10" rx="2" fill="#b9c6cf" stroke="#7f8f9a" stroke-width="1.3"/>
+        <!-- feed throat -->
+        <path d="M256 144 h58 v34 h-58 z" fill="#e6e0d0" stroke="#8d8471" stroke-width="1.4"/>
+        <!-- shut off valve -->
+        <rect x="248" y="150" width="74" height="8" rx="2" fill="#c98c7f" stroke="#8d8471" stroke-width="1.2"/>
+        <!-- barrel -->
+        <rect x="150" y="178" width="330" height="34" rx="7" fill="#e6e0d0" stroke="#8d8471" stroke-width="1.5"/>
+        <path d="M180 195 l16 -9 v18 z M196 195 l16 -9 v18 z M212 195 l16 -9 v18 z M228 195 l16 -9 v18 z M244 195 l16 -9 v18 z M260 195 l16 -9 v18 z M276 195 l16 -9 v18 z M292 195 l16 -9 v18 z M308 195 l16 -9 v18 z M324 195 l16 -9 v18 z M340 195 l16 -9 v18 z M356 195 l16 -9 v18 z M372 195 l16 -9 v18 z M388 195 l16 -9 v18 z M404 195 l16 -9 v18 z M420 195 l16 -9 v18 z M436 195 l16 -9 v18 z"
+              fill="none" stroke="#8d8471" stroke-width="2"/>
+        <!-- hopper loader -->
+        <rect x="430" y="52" width="46" height="34" rx="4" fill="#dfe6e9" stroke="#7f8f9a" stroke-width="1.4"/>
+        <line x1="430" y1="66" x2="400" y2="66" stroke="#7f8f9a" stroke-width="1.4"/>
+        <path d="M400 66 v10" stroke="#7f8f9a" stroke-width="1.4"/>
+        <!-- dryer -->
+        <rect x="486" y="104" width="44" height="52" rx="4" fill="#e3e9dc" stroke="#7f8f9a" stroke-width="1.4"/>
+        <line x1="486" y1="130" x2="452" y2="130" stroke="#7f8f9a" stroke-width="1.4"/>
+
+        <!-- callouts -->
+        <g font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#5c5546">
+          <text x="120" y="46">1. Lid (penutup)</text>
+          <line x1="168" y1="50" x2="200" y2="54" stroke="#b7ae98" stroke-width=".9" stroke-dasharray="3 3"/>
+          <text x="120" y="80">2. Hopper body</text>
+          <line x1="168" y1="84" x2="206" y2="86" stroke="#b7ae98" stroke-width=".9" stroke-dasharray="3 3"/>
+          <text x="120" y="138">3. Magnetic separator</text>
+          <line x1="222" y1="136" x2="226" y2="138" stroke="#b7ae98" stroke-width=".9" stroke-dasharray="3 3"/>
+          <text x="120" y="172">4. Feed throat</text>
+          <line x1="196" y1="168" x2="252" y2="160" stroke="#b7ae98" stroke-width=".9" stroke-dasharray="3 3"/>
+          <text x="556" y="58">5. Hopper loader</text>
+          <line x1="554" y1="60" x2="478" y2="64" stroke="#b7ae98" stroke-width=".9" stroke-dasharray="3 3"/>
+          <text x="556" y="112">6. Hopper dryer</text>
+          <line x1="554" y1="114" x2="532" y2="120" stroke="#b7ae98" stroke-width=".9" stroke-dasharray="3 3"/>
+          <text x="556" y="176">7. Shut off valve</text>
+          <line x1="554" y1="172" x2="326" y2="156" stroke="#b7ae98" stroke-width=".9" stroke-dasharray="3 3"/>
+          <text x="120" y="212" fill="#8d8471">Barrel</text>
+        </g>
+      </svg>
+      <figcaption>Tujuh bagian hopper dan posisinya terhadap barrel.</figcaption>
+    </figure>
+
+    <div class="grid2">
+      <div>
+        <h3 class="sec blue">Fungsi Hopper</h3>
+        <ul class="kv">
+          <li>Menampung granul plastik.</li>
+          <li>Mengalirkan material ke dalam barrel secara gravitasi.</li>
+          <li>Menjamin pasokan material yang kontinu dan seragam.</li>
+          <li>Dapat dipasangi dryer untuk menghilangkan kelembapan dari granul.</li>
+          <li>Mencegah partikel asing masuk ke dalam barrel.</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="sec">Prinsip Kerja</h3>
+        <ol class="steps">
+          <li>Granul plastik dimasukkan ke dalam hopper.</li>
+          <li>Granul mengalir turun karena gravitasi melewati feed throat.</li>
+          <li>Dari feed throat, material masuk ke barrel yang sudah dipanaskan.</li>
+          <li>Screw berputar dan mendorong material maju untuk dilelehkan.</li>
+          <li>Plastik cair disuntikkan ke dalam rongga mold.</li>
+        </ol>
+      </div>
+    </div>
+
+    <h3 class="sec purple">Bagian &amp; Konstruksi</h3>
+    <table class="tbl tight">
+      <thead class="blue"><tr><th style="width:26%">Bagian</th><th>Fungsi</th></tr></thead>
+      <tbody>
+        <tr><td><b>Lid (penutup)</b></td><td>Menutup bagian atas hopper, mencegah debu dan kontaminasi masuk.</td></tr>
+        <tr><td><b>Hopper body</b></td><td>Menampung material.</td></tr>
+        <tr><td><b>Magnetic separator</b></td><td>Menangkap pengotor logam (besi) yang ikut bersama granul.</td></tr>
+        <tr><td><b>Feed throat</b></td><td>Menghubungkan hopper dengan barrel.</td></tr>
+        <tr><td><b>Hopper loader</b></td><td>Auto loader yang memindahkan material dari bin ke hopper.</td></tr>
+        <tr><td><b>Hopper dryer</b></td><td>Dipakai untuk material yang sensitif terhadap kelembapan.</td></tr>
+        <tr><td><b>Shut off valve</b></td><td>Mengatur dan menutup aliran material.</td></tr>
+      </tbody>
+    </table>
+
+    <div class="grid3">
+      <div>
+        <h4 class="mini">Jenis Hopper</h4>
+        <ul class="kv">
+          <li><b>Standard hopper</b> — hopper sederhana tanpa dryer; untuk material non-higroskopis.</li>
+          <li><b>Dryer hopper</b> — dilengkapi sistem pengering; untuk material higroskopis (Nylon, PC, PET, dll).</li>
+          <li><b>Vacuum hopper loader</b> — memakai vakum untuk menyedot material dari bin dan memuatnya ke hopper secara otomatis.</li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="mini">Material Pembuat</h4>
+        <p style="margin:4px 0 10px;color:var(--ink-2)">Umumnya <b>stainless steel (SS304)</b> karena tahan korosi dan tahan lama.</p>
+        <h4 class="mini">Plastik yang Ditangani</h4>
+        <ul class="dash">
+          <li>PP · PC</li>
+          <li>HDPE · Nylon (PA)</li>
+          <li>LDPE · PET (dengan dryer)</li>
+          <li>ABS · dan banyak lagi</li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="mini">Keunggulan</h4>
+        <ul class="tick">
+          <li>Pasokan material kontinu dan seragam.</li>
+          <li>Mengurangi pemborosan material.</li>
+          <li>Bisa dipakai bersama dryer untuk material sensitif kelembapan.</li>
+          <li>Dari stainless steel — umur panjang dan mudah dibersihkan.</li>
+          <li>Meningkatkan mutu produk dan mengurangi defect.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div>
+        <h3 class="sec red">Masalah Umum</h3>
+        <ul class="cross">
+          <li><b>Material bridging / rat-holing</b> — material menempel di dinding hopper dan tidak turun.</li>
+          <li><b>Kelembapan dalam resin.</b></li>
+          <li><b>Kontaminasi partikel asing.</b></li>
+          <li><b>Hopper terisi berlebihan (overfilling).</b></li>
+          <li><b>Material tersumbat di feed throat.</b></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="sec green">Perawatan</h3>
+        <ul class="tick">
+          <li>Bersihkan hopper secara rutin.</li>
+          <li>Periksa kelembapan dan keringkan material bila perlu.</li>
+          <li>Periksa magnetic separator secara berkala.</li>
+          <li>Jangan mengisi hopper melebihi kapasitas.</li>
+          <li>Pastikan loader dan dryer bekerja lancar.</li>
+          <li>Jaga area feed throat tetap bersih.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 class="sec amber">Aplikasi</h3>
+    <ul class="dash">
+      <li>Dipakai pada semua jenis mesin injection molding.</li>
+      <li>Dipakai untuk part otomotif, part elektrikal, barang rumah tangga, mainan, produk kemasan, part medis, dan lain-lain.</li>
+    </ul>
+
+    <div class="grid2">
+      <div>
+        <h3 class="sec">Tanya–Jawab</h3>
+        <p style="margin:4px 0;color:var(--ink-2)"><b>Mengapa hopper dryer dipakai pada injection molding?</b></p>
+        <p style="margin:4px 0 0;color:var(--ink-2)">Hopper dryer dipakai untuk menghilangkan kelembapan dari plastik higroskopis seperti Nylon, PET, PC, dan ABS sebelum molding. Kelembapan dapat menyebabkan defect seperti <i>splay mark</i>, gelembung, permukaan kasar, dan menurunkan sifat mekanik.</p>
+      </div>
+      <div class="warn">
+        <span class="lbl">Keselamatan Kerja</span>
+        <ul class="cross" style="margin:0">
+          <li>Jangan memasukkan tangan ke dalam hopper.</li>
+          <li>Selalu matikan mesin sebelum membersihkan.</li>
+          <li>Pastikan pembumian (earthing) dryer dan loader benar.</li>
+          <li>Pakai safety shoes dan sarung tangan saat perawatan.</li>
+          <li>Jangan memanjat mesin.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 class="sec teal">Ringkasan Cepat</h3>
+    <div class="flow">
+      <span class="node">Simpan material</span><span class="arr">→</span>
+      <span class="node">Alir gravitasi (feed throat)</span><span class="arr">→</span>
+      <span class="node">Panaskan &amp; lelehkan</span><span class="arr">→</span>
+      <span class="node">Injeksi ke mold</span>
+    </div>
+    <p style="margin:0 0 10px;color:var(--ink-2)"><b>Peran hopper:</b> menyimpan, mengalirkan, melindungi dari kelembapan (bila perlu), dan menjaga mutu.</p>
+
+    <div class="key">
+      <span class="lbl">Poin yang Harus Diingat</span>
+      <ul class="dash" style="margin:0">
+        <li>Hopper adalah titik awal aliran material.</li>
+        <li>Pemasokan yang seragam = produk bermutu.</li>
+        <li>Jaga material tetap kering, bersih, dan bebas kontaminasi.</li>
+        <li>Perhatian kecil di hopper mencegah defect besar.</li>
+      </ul>
+    </div>
+
+    <div class="remember"><span class="star">★</span> Pemasokan material yang baik = Molding yang baik = Produk yang baik</div>
+  </section>
+
+  <!-- ================= TOPIK 05 : BARREL ================= -->
+  <section class="topic" id="t05">
+    <div class="topic-head">
+      <span class="badge">05</span>
+      <div>
+        <h2>Barrel</h2>
+        <p class="sub">Konstruksi, fungsi, dan cara kerja</p>
+      </div>
+    </div>
+
+    <p class="lead"><b>Barrel</b> adalah ruang berbentuk silinder di dalam mesin injection molding tempat material plastik dilelehkan, dicampur, dan dihomogenkan sebelum disuntikkan ke dalam mold.</p>
+
+    <figure class="pola">
+      <img src="assets/img/barrel-bands.jpg" alt="Barrel dengan heater band dan lelehan plastik">
+      <figcaption><b>Barrel dari dekat.</b> Cincin-cincin merah adalah heater band; lelehan kuning di dalamnya adalah plastik yang sedang meleleh. Ujung kiri menuju nozzle, ujung kanan tempat screw berputar dan mundur.</figcaption>
+    </figure>
+
+    <figure class="fig">
+      <svg viewBox="0 0 660 190" role="img" aria-label="Barrel dengan tiga zona pemanasan: feed, compression, metering">
+        <!-- barrel body -->
+        <rect x="70" y="70" width="470" height="46" rx="8" fill="#e6e0d0" stroke="#8d8471" stroke-width="1.6"/>
+        <!-- zone tints -->
+        <rect x="72" y="72" width="150" height="42" fill="#cfe0f0" opacity=".55"/>
+        <rect x="222" y="72" width="160" height="42" fill="#f2dcc4" opacity=".65"/>
+        <rect x="382" y="72" width="156" height="42" fill="#d5ead9" opacity=".65"/>
+        <!-- heater bands -->
+        <g fill="#c9867a">
+          <rect x="96" y="66" width="10" height="54" rx="2"/>
+          <rect x="150" y="66" width="10" height="54" rx="2"/>
+          <rect x="240" y="66" width="10" height="54" rx="2"/>
+          <rect x="300" y="66" width="10" height="54" rx="2"/>
+          <rect x="360" y="66" width="10" height="54" rx="2"/>
+          <rect x="420" y="66" width="10" height="54" rx="2"/>
+          <rect x="480" y="66" width="10" height="54" rx="2"/>
+        </g>
+        <!-- screw -->
+        <path d="M78 93 l14 -10 v20 z M92 93 l14 -10 v20 z M106 93 l14 -10 v20 z M120 93 l14 -10 v20 z M134 93 l14 -10 v20 z M148 93 l14 -10 v20 z M162 93 l14 -10 v20 z M176 93 l14 -10 v20 z M190 93 l14 -10 v20 z M204 93 l14 -10 v20 z M218 93 l14 -10 v20 z M232 93 l14 -10 v20 z M246 93 l14 -10 v20 z M260 93 l14 -10 v20 z M274 93 l14 -10 v20 z M288 93 l14 -10 v20 z M302 93 l14 -10 v20 z M316 93 l14 -10 v20 z M330 93 l14 -10 v20 z M344 93 l14 -10 v20 z M358 93 l14 -10 v20 z M372 93 l14 -10 v20 z M386 93 l14 -10 v20 z M400 93 l14 -10 v20 z M414 93 l14 -10 v20 z M428 93 l14 -10 v20 z M442 93 l14 -10 v20 z M456 93 l14 -10 v20 z M470 93 l14 -10 v20 z M484 93 l14 -10 v20 z M498 93 l14 -10 v20 z M512 93 l14 -10 v20 z"
+              fill="none" stroke="#8d8471" stroke-width="1.8"/>
+        <!-- feed throat -->
+        <path d="M120 18 h56 l-10 52 h-36 z" fill="#f4ecd6" stroke="#8d8471" stroke-width="1.4"/>
+        <!-- nozzle -->
+        <path d="M540 78 l26 15 v-30 z" fill="#c9c2ad" stroke="#8d8471" stroke-width="1.4"/>
+        <!-- thermocouple -->
+        <line x1="430" y1="66" x2="430" y2="44" stroke="#5b7f9e" stroke-width="2.4"/>
+        <circle cx="430" cy="42" r="4" fill="#5b7f9e"/>
+
+        <g font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#5c5546">
+          <text x="148" y="14" text-anchor="middle">Feed throat</text>
+          <text x="147" y="140" text-anchor="middle">Feed zone</text>
+          <text x="302" y="140" text-anchor="middle">Compression zone</text>
+          <text x="460" y="140" text-anchor="middle">Metering zone</text>
+          <text x="430" y="32" text-anchor="middle">Thermocouple</text>
+          <text x="580" y="72" text-anchor="middle">Nozzle</text>
+          <text x="600" y="100" text-anchor="middle" fill="#8d8471">Rear end</text>
+          <text x="96" y="52" text-anchor="middle" fill="#a8720b">Heater band</text>
+        </g>
+      </svg>
+      <figcaption>Tiga zona pemanasan pada barrel, dari feed sampai metering.</figcaption>
+    </figure>
+
+    <div class="grid2">
+      <div>
+        <h3 class="sec blue">Fungsi Barrel</h3>
+        <ul class="kv">
+          <li>Menahan dan mengarahkan screw yang bergerak maju-mundur.</li>
+          <li>Melelehkan granul plastik.</li>
+          <li>Mencampur dan menghomogenkan lelehan.</li>
+          <li>Membangun dan menjaga suhu leleh yang merata.</li>
+          <li>Mengantarkan plastik cair ke nozzle.</li>
+          <li>Menahan tekanan dan suhu tinggi.</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="sec">Konstruksi</h3>
+        <p style="margin:6px 0;color:var(--ink-2)">Barrel adalah silinder berdinding tebal dari baja kekuatan tinggi. Dilengkapi heater band, thermocouple, dan kipas pendingin untuk pengendalian suhu yang tepat. Permukaan dalam dikerjakan dengan presisi agar gerakan screw halus.</p>
+        <h4 class="mini">Zona Pemanasan</h4>
+        <ul class="kv">
+          <li><b>Feed zone</b> — menerima granul padat dari hopper.</li>
+          <li><b>Compression zone</b> — granul dipadatkan, dilelehkan, dan dicampur.</li>
+          <li><b>Metering zone</b> — lelehan dihomogenkan dan dipompa maju oleh screw.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div>
+        <h3 class="sec amber">Rentang Suhu Tipikal</h3>
+        <table class="tbl tight">
+          <thead><tr><th>Zona</th><th>Rentang Suhu</th></tr></thead>
+          <tbody>
+            <tr><td>Feed zone</td><td>170 – 200 °C</td></tr>
+            <tr><td>Compression zone</td><td>190 – 230 °C</td></tr>
+            <tr><td>Metering zone</td><td>200 – 250 °C</td></tr>
+          </tbody>
+        </table>
+        <p style="margin:-6px 0 0;font-size:12px;color:var(--ink-3)">Tergantung material yang dipakai.</p>
+      </div>
+      <div>
+        <h3 class="sec purple">Prinsip Kerja</h3>
+        <ol class="steps">
+          <li>Granul dari hopper jatuh ke dalam barrel (feed zone).</li>
+          <li>Putaran screw mendorong granul maju.</li>
+          <li>Granul dipadatkan dan dilelehkan oleh panas heater band serta gesekan (shear) dari screw.</li>
+          <li>Lelehan plastik dihomogenkan di metering zone.</li>
+          <li>Screw mendorong lelehan menuju nozzle untuk disuntikkan ke mold.</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="grid3">
+      <div>
+        <h4 class="mini">Material Barrel</h4>
+        <ul class="dash">
+          <li>Nitrided steel</li>
+          <li>Tool steel</li>
+          <li>Bimetallic steel (untuk ketahanan aus)</li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="mini">Masalah Umum</h4>
+        <ul class="cross">
+          <li>Aus dan abrasi</li>
+          <li>Korosi</li>
+          <li>Overheating / terbakar</li>
+          <li>Pemanasan tidak merata</li>
+          <li>Penumpukan material</li>
+          <li>Retak (crack)</li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="mini">Perawatan</h4>
+        <ul class="tick">
+          <li>Bersihkan barrel secara rutin.</li>
+          <li>Periksa heater band &amp; thermocouple.</li>
+          <li>Pastikan pelumasan screw cukup.</li>
+          <li>Jangan menjalankan mesin dengan material sedikit.</li>
+          <li>Gunakan setelan suhu yang benar.</li>
+          <li>Periksa keausan dan ganti part yang aus.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="note">
+      <span class="lbl">Catatan</span>
+      Barrel yang terawat baik menjamin mutu produk yang baik, defect lebih sedikit, dan umur mesin lebih panjang.
+    </div>
+
+    <h3 class="sec green">Aplikasi</h3>
+    <ul class="dash">
+      <li>Semua produksi part plastik</li>
+      <li>Komponen otomotif</li>
+      <li>Produk rumah tangga</li>
+      <li>Perangkat medis</li>
+      <li>Barang kemasan</li>
+      <li>Komponen elektrikal</li>
+    </ul>
+
+    <div class="grid2">
+      <div>
+        <h3 class="sec">Tanya–Jawab</h3>
+        <p style="margin:4px 0;color:var(--ink-2)"><b>Mengapa heater band dipakai pada barrel?</b></p>
+        <p style="margin:4px 0 0;color:var(--ink-2)">Heater band memasok panas untuk melelehkan granul plastik. Putaran screw menghasilkan panas tambahan akibat gesekan (shear).</p>
+      </div>
+      <div>
+        <h3 class="sec teal">Data Singkat</h3>
+        <ul class="kv" style="margin:0">
+          <li>Bentuk → silindris</li>
+          <li>Bekerja dengan → screw</li>
+          <li>Sumber panas → heater band</li>
+          <li>Kontrol suhu → thermocouple</li>
+          <li>Ujung akhir → nozzle</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="key">
+      <span class="lbl">Poin Kunci</span>
+      <ul class="dash" style="margin:0">
+        <li>Barrel adalah ruang silindris tempat plastik dilelehkan dan dicampur.</li>
+        <li>Punya tiga zona pemanasan — feed, compression, metering.</li>
+        <li>Barrel bekerja bersama screw untuk mengantarkan lelehan yang seragam.</li>
+        <li>Pengendalian suhu yang tepat sangat kritis.</li>
+        <li>Material dan finishing permukaan barrel mempengaruhi mutu produk.</li>
+      </ul>
+    </div>
+
+    <div class="remember"><span class="star">★</span> Barrel baik = Lelehan baik = Produk baik</div>
+  </section>
+
+  <!-- ================= TOPIK 06 : SCREW ================= -->
+  <section class="topic" id="t06">
+    <div class="topic-head">
+      <span class="badge">06</span>
+      <div>
+        <h2>Screw</h2>
+        <p class="sub">Konstruksi, jenis, fungsi, dan cara kerja</p>
+      </div>
+    </div>
+
+    <p class="lead"><b>Screw</b> adalah jantung unit injeksi. Komponen ini berputar dan bergerak maju-mundur di dalam barrel, bertugas mengantarkan, melelehkan, mencampur, dan menghomogenkan material plastik, serta membangun tekanan sebelum material disuntikkan ke dalam mold.</p>
+
+    <figure class="pola">
+      <img src="assets/img/barrel-cutaway.jpg" alt="Potongan barrel memperlihatkan ulir screw">
+      <figcaption><b>Potongan membujur.</b> Terlihat ulir screw (flight) yang kedalamannya menyusut ke arah nozzle — itulah zona kompresi. Warna kuning adalah lelehan yang terdorong maju.</figcaption>
+    </figure>
+
+    <figure class="fig">
+      <svg viewBox="0 0 660 150" role="img" aria-label="Screw dengan tiga zona: feed, compression, metering">
+        <line x1="60" y1="75" x2="600" y2="75" stroke="#8d8471" stroke-width="3"/>
+        <!-- flights -->
+        <g fill="none" stroke="#8d8471" stroke-width="2.6" stroke-linejoin="round">
+          <path d="M70 60 l16 15 -16 15"/>
+          <path d="M92 60 l16 15 -16 15"/>
+          <path d="M114 60 l16 15 -16 15"/>
+          <path d="M136 60 l16 15 -16 15"/>
+          <path d="M158 60 l16 15 -16 15"/>
+          <path d="M180 60 l16 15 -16 15"/>
+          <path d="M202 60 l16 15 -16 15"/>
+          <path d="M224 60 l16 15 -16 15"/>
+          <path d="M246 60 l16 15 -16 15"/>
+          <path d="M268 60 l16 15 -16 15"/>
+          <path d="M290 60 l16 15 -16 15"/>
+          <path d="M312 60 l16 15 -16 15"/>
+          <path d="M334 60 l16 15 -16 15"/>
+          <path d="M356 60 l16 15 -16 15"/>
+          <path d="M378 60 l16 15 -16 15"/>
+          <path d="M400 60 l16 15 -16 15"/>
+          <path d="M422 60 l16 15 -16 15"/>
+          <path d="M444 60 l16 15 -16 15"/>
+          <path d="M466 60 l16 15 -16 15"/>
+          <path d="M488 60 l16 15 -16 15"/>
+          <path d="M510 60 l16 15 -16 15"/>
+          <path d="M532 60 l16 15 -16 15"/>
+          <path d="M554 60 l16 15 -16 15"/>
+          <path d="M576 60 l16 15 -16 15"/>
+        </g>
+        <!-- tip -->
+        <path d="M600 62 l30 13 -30 13 z" fill="#c9c2ad" stroke="#8d8471" stroke-width="1.6"/>
+        <!-- labels -->
+        <g font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#5c5546">
+          <text x="60" y="108">Drive end</text>
+          <text x="630" y="60" text-anchor="end">Tip</text>
+          <text x="140" y="128" text-anchor="middle">FEED ZONE (mengantarkan)</text>
+          <text x="340" y="128" text-anchor="middle">COMPRESSION ZONE (melelehkan)</text>
+          <text x="530" y="128" text-anchor="middle">METERING ZONE (memompa)</text>
+        </g>
+        <g stroke="#b7ae98" stroke-width="1">
+          <line x1="70" y1="112" x2="70" y2="118"/><line x1="215" y1="112" x2="215" y2="118"/>
+          <line x1="225" y1="112" x2="225" y2="118"/><line x1="400" y1="112" x2="400" y2="118"/>
+          <line x1="410" y1="112" x2="410" y2="118"/><line x1="596" y1="112" x2="596" y2="118"/>
+        </g>
+        <text x="330" y="24" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#5c5546" text-anchor="middle">Arah aliran material →</text>
+        <line x1="410" y1="32" x2="470" y2="32" stroke="#8d8471" stroke-width="1.2" marker-end=""/>
+      </svg>
+      <figcaption>Profil screw: kedalaman ulir mengecil dari feed ke metering, membentuk kompresi.</figcaption>
+    </figure>
+
+    <div class="grid2">
+      <div>
+        <h3 class="sec blue">Fungsi Screw</h3>
+        <ul class="kv">
+          <li>Mengantarkan granul plastik dari hopper ke depan.</li>
+          <li>Melelehkan material melalui panas heater band dan gesekan.</li>
+          <li>Mencampur dan menghomogenkan lelehan plastik.</li>
+          <li>Membangun tekanan untuk injeksi.</li>
+          <li>Menakar (metering) lelehan secara konsisten dan seragam.</li>
+          <li>Menurunkan tekanan (decompression) saat screw mundur.</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="sec">Konstruksi &amp; Zona</h3>
+        <p style="margin:6px 0;color:var(--ink-2)">Screw adalah komponen padat dengan ulir (flight) berbentuk spiral sepanjang poros tengah. Kedalaman ulir, pitch, dan rasio kompresi berubah sepanjang panjangnya.</p>
+        <ul class="kv">
+          <li><b>Feed zone</b> — kedalaman maksimum, pitch seragam. Menerima granul dan mengantarkannya maju.</li>
+          <li><b>Compression (transition) zone</b> — kedalaman mengecil bertahap, pitch mengecil. Granul dipadatkan, dilelehkan, dan dipadatkan massanya.</li>
+          <li><b>Metering (pumping) zone</b> — kedalaman minimum, pitch seragam. Lelehan dihomogenkan dan ditakar maju. Tekanan terbangun di zona ini.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 class="sec purple">Jenis Screw</h3>
+    <table class="tbl tight">
+      <thead class="blue"><tr><th style="width:26%">Jenis</th><th>Karakter &amp; Pemakaian</th></tr></thead>
+      <tbody>
+        <tr><td><b>General purpose screw</b></td><td>Desain seimbang untuk rentang material yang luas. Dipakai untuk molding umum.</td></tr>
+        <tr><td><b>Barrier screw</b></td><td>Punya bagian barrier dengan saluran lebih dalam untuk padatan yang belum meleleh. Memberi pelelehan, pencampuran, dan dispersi warna yang lebih baik.</td></tr>
+        <tr><td><b>Mixing screw</b></td><td>Dilengkapi elemen pencampur atau pin di metering zone. Memberi pencampuran dan keseragaman suhu yang sangat baik. Dipakai untuk PVC, masterbatch, dan sejenisnya.</td></tr>
+      </tbody>
+    </table>
+
+    <div class="grid2">
+      <div>
+        <h3 class="sec green">Prinsip Kerja</h3>
+        <ol class="steps">
+          <li>Granul dari hopper jatuh ke dalam barrel (feed zone).</li>
+          <li>Screw berputar dan mengantarkan material maju.</li>
+          <li>Granul dikompresi di compression zone.</li>
+          <li>Pemanasan dari barrel + panas geser dari screw melelehkan material.</li>
+          <li>Lelehan dicampur dan dihomogenkan di metering zone.</li>
+          <li>Screw membangun tekanan dan mendorong lelehan melalui nozzle ke dalam mold.</li>
+        </ol>
+        <p style="margin:0;color:var(--ink-2);font-size:13px">Setelah injeksi, screw mundur untuk menyiapkan siklus berikutnya.</p>
+      </div>
+      <div>
+        <h3 class="sec amber">Keunggulan</h3>
+        <ul class="tick">
+          <li>Pelelehan dan pencampuran efisien.</li>
+          <li>Suhu leleh seragam.</li>
+          <li>Output dan mutu konsisten.</li>
+          <li>Mampu membangun tekanan tinggi.</li>
+          <li>Umur pakai panjang dengan perawatan yang benar.</li>
+        </ul>
+        <h4 class="mini">Material Screw</h4>
+        <ul class="dash">
+          <li>Nitrided steel (paling umum)</li>
+          <li>Tool steel</li>
+          <li>Bimetallic steel (tahan aus)</li>
+          <li>Stainless steel (untuk material korosif)</li>
+        </ul>
+        <p style="margin:0;font-size:12px;color:var(--ink-3)">Permukaan screw dikeraskan dan diniridasi untuk menahan aus dan korosi.</p>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div>
+        <h3 class="sec red">Masalah Umum</h3>
+        <ul class="cross">
+          <li>Aus pada flight dan diameter root.</li>
+          <li>Aliran balik material (back flow).</li>
+          <li>Pelelehan tidak sempurna.</li>
+          <li>Overheating / degradasi material.</li>
+          <li>Penumpukan material berlebih (menguning).</li>
+          <li>Screw patah.</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="sec green">Perawatan</h3>
+        <ul class="tick">
+          <li>Bersihkan screw secara rutin.</li>
+          <li>Periksa keausan flight dan tip.</li>
+          <li>Pastikan pelumasan cukup.</li>
+          <li>Gunakan setelan suhu yang benar.</li>
+          <li>Jangan beroperasi dengan material sedikit.</li>
+          <li>Periksa dan ganti part aus tepat waktu.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 class="sec">Aplikasi</h3>
+    <ul class="dash">
+      <li>Semua produksi part plastik</li>
+      <li>Part otomotif (bumper, dashboard, klip)</li>
+      <li>Barang rumah tangga (ember, kontainer, kursi)</li>
+      <li>Komponen elektrikal (saklar, socket)</li>
+      <li>Produk medis &amp; kemasan</li>
+    </ul>
+
+    <div class="grid2">
+      <div>
+        <h3 class="sec">Tanya–Jawab</h3>
+        <p style="margin:4px 0;color:var(--ink-2)"><b>Mengapa screw punya tiga zona?</b></p>
+        <p style="margin:4px 0 0;color:var(--ink-2)">Tiga zona menjalankan tiga fungsi utama: (1) feed zone — menerima dan mengantarkan granul; (2) compression zone — memadatkan dan melelehkan granul; (3) metering zone — menghomogenkan dan menakar lelehan sebelum injeksi.</p>
+      </div>
+      <div>
+        <h3 class="sec teal">Fakta Penting</h3>
+        <ul class="star" style="margin:0">
+          <li>Berputar dan bergerak maju-mundur di dalam barrel.</li>
+          <li>Mengantarkan granul plastik ke depan.</li>
+          <li>Menghasilkan panas geser (shear heat).</li>
+          <li>Mencampur dan menghomogenkan lelehan.</li>
+          <li>Membangun tekanan sebelum injeksi.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="remember"><span class="star">★</span> Desain screw dan perawatan yang tepat = Mutu produk yang lebih baik</div>
+  </section>
+
+  <!-- ================= TOPIK 07 : NOZZLE ================= -->
+  <section class="topic" id="t07">
+    <div class="topic-head">
+      <span class="badge">07</span>
+      <div>
+        <h2>Nozzle</h2>
+        <p class="sub">Konstruksi, jenis, fungsi, dan cara kerja</p>
+      </div>
+    </div>
+
+    <p class="lead"><b>Nozzle</b> adalah ujung depan unit injeksi yang menghubungkan barrel dengan mold. Nozzle mengarahkan plastik cair dari barrel masuk ke sprue bush pada mold.</p>
+
+    <figure class="pola">
+      <img src="assets/img/nozzle-mold.jpg" alt="Nozzle menempel pada mold saat pengisian">
+      <figcaption><b>Dari nozzle ke mold.</b> Lelehan kuning melewati nozzle, masuk sprue, lalu mengisi rongga. Perhatikan bahwa nozzle menempel rapat pada sprue bush — kalau tidak rapat, lelehan bocor ke luar.</figcaption>
+    </figure>
+
+    <figure class="fig">
+      <svg viewBox="0 0 620 170" role="img" aria-label="Potongan nozzle: body, heater band, thermocouple, tip, threaded portion">
+        <!-- barrel -->
+        <rect x="40" y="58" width="250" height="56" rx="6" fill="#e6e0d0" stroke="#8d8471" stroke-width="1.5"/>
+        <path d="M70 86 l14 -10 v20 z M84 86 l14 -10 v20 z M98 86 l14 -10 v20 z M112 86 l14 -10 v20 z M126 86 l14 -10 v20 z M140 86 l14 -10 v20 z M154 86 l14 -10 v20 z M168 86 l14 -10 v20 z M182 86 l14 -10 v20 z M196 86 l14 -10 v20 z M210 86 l14 -10 v20 z M224 86 l14 -10 v20 z M238 86 l14 -10 v20 z"
+              fill="none" stroke="#8d8471" stroke-width="1.8"/>
+        <!-- threaded portion -->
+        <rect x="290" y="66" width="40" height="40" fill="#cfc8b4" stroke="#8d8471" stroke-width="1.4"/>
+        <g stroke="#8d8471" stroke-width="1.2">
+          <line x1="296" y1="66" x2="296" y2="106"/><line x1="304" y1="66" x2="304" y2="106"/>
+          <line x1="312" y1="66" x2="312" y2="106"/><line x1="320" y1="66" x2="320" y2="106"/>
+        </g>
+        <!-- nozzle body -->
+        <path d="M330 66 h120 v40 h-120 z" fill="#ddd7c7" stroke="#8d8471" stroke-width="1.4"/>
+        <!-- melt channel -->
+        <path d="M300 86 h140 l40 0" stroke="#b8342a" stroke-width="7" opacity=".55" fill="none"/>
+        <!-- tip -->
+        <path d="M450 70 h30 l22 16 -22 16 h-30 z" fill="#c9c2ad" stroke="#8d8471" stroke-width="1.4"/>
+        <!-- heater band -->
+        <rect x="344" y="52" width="16" height="68" rx="2" fill="#c9867a"/>
+        <rect x="392" y="52" width="16" height="68" rx="2" fill="#c9867a"/>
+        <!-- thermocouple -->
+        <line x1="418" y1="58" x2="418" y2="30" stroke="#5b7f9e" stroke-width="2.4"/>
+        <circle cx="418" cy="28" r="4" fill="#5b7f9e"/>
+        <!-- sprue bush -->
+        <path d="M502 60 h44 v52 h-44 z" fill="#cfc8b4" stroke="#8d8471" stroke-width="1.4" opacity=".8"/>
+
+        <g font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#5c5546">
+          <text x="90" y="136" text-anchor="middle">Barrel</text>
+          <text x="310" y="136" text-anchor="middle">Threaded portion</text>
+          <text x="390" y="136" text-anchor="middle">Nozzle body</text>
+          <text x="352" y="46" text-anchor="middle" fill="#a8720b">Heater band</text>
+          <text x="418" y="20" text-anchor="middle">Thermocouple</text>
+          <text x="490" y="136" text-anchor="middle">Nozzle tip</text>
+          <text x="524" y="136" text-anchor="middle">Sprue bush</text>
+        </g>
+      </svg>
+      <figcaption>Nozzle menyalurkan lelehan dari barrel ke sprue bush; heater band menjaga suhu lelehan.</figcaption>
+    </figure>
+
+    <div class="grid2">
+      <div>
+        <h3 class="sec blue">Fungsi Nozzle</h3>
+        <ul class="kv">
+          <li>Menyediakan jalur aliran untuk plastik cair.</li>
+          <li>Menyegel ujung depan barrel.</li>
+          <li>Menjaga suhu lelehan tetap sesuai.</li>
+          <li>Mencegah kebocoran material.</li>
+          <li>Menjamin aliran yang halus dan seragam masuk ke rongga mold.</li>
+          <li>Pada tipe shut-off, mencegah drooling saat screw recovery.</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="sec">Bagian Nozzle</h3>
+        <ul class="kv">
+          <li><b>Nozzle body</b> — badan utama yang dipasang ke barrel.</li>
+          <li><b>Heater band</b> — memanaskan nozzle dan menjaga suhunya.</li>
+          <li><b>Thermocouple</b> — membaca suhu nozzle.</li>
+          <li><b>Nozzle tip</b> — mengarahkan lelehan ke sprue bush.</li>
+          <li><b>Threaded portion</b> — menghubungkan nozzle ke barrel.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 class="sec purple">Jenis Nozzle</h3>
+    <table class="tbl tight">
+      <thead class="blue"><tr><th style="width:26%">Jenis</th><th>Karakter</th></tr></thead>
+      <tbody>
+        <tr><td><b>Open nozzle</b></td><td>Lelehan mengalir terus-menerus. Sederhana dan biaya rendah.</td></tr>
+        <tr><td><b>Shut-off nozzle</b></td><td>Punya valve pin yang menutup aliran saat screw mundur.</td></tr>
+        <tr><td><b>Reverse taper nozzle</b></td><td>Mengurangi drooling dengan taper terbalik pada ujungnya.</td></tr>
+        <tr><td><b>Filter nozzle</b></td><td>Punya saringan yang menahan partikel padat.</td></tr>
+        <tr><td><b>Mixing nozzle</b></td><td>Punya elemen pencampur untuk meningkatkan homogenitas lelehan.</td></tr>
+      </tbody>
+    </table>
+
+    <div class="grid2">
+      <div>
+        <h3 class="sec green">Prinsip Kerja</h3>
+        <p style="margin:6px 0;color:var(--ink-2)">Plastik cair dari barrel mengalir melalui nozzle body dan keluar melalui nozzle tip menuju sprue bush pada mold. Heater band menjaga nozzle tetap panas, dan thermocouple memastikan suhu yang diinginkan tercapai.</p>
+        <p style="margin:6px 0 0;color:var(--ink-2)">Pada tipe shut-off, valve pin bergerak maju untuk menutup aliran ketika screw mundur, sehingga material tidak menetes.</p>
+        <h4 class="mini">Material Nozzle</h4>
+        <ul class="dash">
+          <li><b>Nitrided steel</b> — kekuatan dan ketahanan aus tinggi.</li>
+          <li><b>Tool steel</b> — baik untuk suhu tinggi.</li>
+          <li><b>Bimetallic steel</b> — untuk material korosif dan abrasif.</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="sec amber">Keunggulan</h3>
+        <ul class="tick">
+          <li>Memberi sambungan yang rapat (leak proof).</li>
+          <li>Menjaga suhu lelehan.</li>
+          <li>Menjamin aliran yang seragam.</li>
+          <li>Tersedia dalam berbagai desain untuk aplikasi berbeda.</li>
+          <li>Tipe shut-off mencegah drooling.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div>
+        <h3 class="sec red">Masalah Umum</h3>
+        <ul class="cross">
+          <li><b>Drooling</b> — lelehan menetes dari nozzle.</li>
+          <li><b>Clogging</b> — material menyumbat jalur aliran.</li>
+          <li><b>Leakage</b> — lelehan bocor antara nozzle dan barrel.</li>
+          <li><b>Stringing</b> — terbentuk serat/benang plastik.</li>
+          <li><b>Degradasi material</b> — lelehan terlalu panas.</li>
+          <li><b>Aus nozzle tip</b> — mempengaruhi mutu produk.</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="sec green">Perawatan</h3>
+        <ul class="tick">
+          <li>Bersihkan nozzle secara rutin.</li>
+          <li>Periksa heater band &amp; thermocouple.</li>
+          <li>Kencangkan nozzle dengan benar agar tidak bocor.</li>
+          <li>Gunakan setelan suhu yang dianjurkan.</li>
+          <li>Periksa keausan dan kerusakan nozzle tip.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div>
+        <h3 class="sec">Aplikasi</h3>
+        <ul class="dash">
+          <li>Semua jenis mesin injection molding.</li>
+          <li>Sebagian besar proses termoplastik.</li>
+          <li>Cocok untuk part umum maupun engineering plastic.</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="sec">Tanya–Jawab</h3>
+        <p style="margin:4px 0;color:var(--ink-2)"><b>Untuk apa shut-off nozzle dipakai?</b></p>
+        <p style="margin:4px 0 0;color:var(--ink-2)">Shut-off nozzle mencegah lelehan menetes (drooling) saat screw recovery, serta memperbaiki pengendalian proses — terutama untuk material dengan viskositas rendah.</p>
+      </div>
+    </div>
+
+    <div class="key">
+      <span class="lbl">Ringkasan Cepat</span>
+      <ul class="dash" style="margin:0">
+        <li>Menghubungkan barrel ke mold.</li>
+        <li>Mengarahkan lelehan ke sprue bush.</li>
+        <li>Menjaga suhu lelehan.</li>
+        <li>Mencegah kebocoran &amp; drooling.</li>
+        <li>Jenis: open, shut-off, reverse taper, filter, mixing.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= TOPIK 08 : 20 PARTS ================= -->
+  <section class="topic" id="t08">
+    <div class="topic-head">
+      <span class="badge">08</span>
+      <div>
+        <h2>Bagian Lengkap Mesin Injection Molding</h2>
+        <p class="sub">Dua puluh bagian utama dan fungsinya</p>
+      </div>
+    </div>
+
+    <p class="lead">Mesin injection molding dipakai untuk membuat part plastik dengan menyuntikkan material cair ke rongga mold, mendinginkannya, lalu mengeluarkan part yang sudah padat. Berikut dua puluh bagian utamanya.</p>
+
+    <figure class="vid">
+      <span class="vidtag">Animasi · Mesin 3D</span>
+      <video src="assets/video/mesin-3d.mp4" poster="assets/video/mesin-3d.jpg" preload="metadata" autoplay loop muted playsinline controls></video>
+      <figcaption>Bongkar-pasang mesin secara 3D: unit clamping, mold, saluran pendingin, barrel, screw, dan ball check valve (non-return valve) di ujung screw.</figcaption>
+    </figure>
+
+    <h3 class="sec blue">A. Bagian Unit Clamping</h3>
+    <table class="tbl tight">
+      <tbody>
+        <tr><td style="width:5%" class="c"><b>1</b></td><td style="width:28%"><b>Fixed platen</b></td><td>Dipasang tetap pada mesin, menahan separuh mold yang diam.</td></tr>
+        <tr><td class="c"><b>2</b></td><td><b>Moving platen</b></td><td>Bergerak maju-mundur untuk membuka dan menutup mold.</td></tr>
+        <tr><td class="c"><b>3</b></td><td><b>Tie bar</b></td><td>Batang baja kuat yang menahan platen dan menahan gaya klem.</td></tr>
+        <tr><td class="c"><b>4</b></td><td><b>Clamping cylinder</b></td><td>Memberi gaya untuk membuka dan menutup mold.</td></tr>
+        <tr><td class="c"><b>5</b></td><td><b>Mold (tool)</b></td><td>Rongga tempat part dibentuk.</td></tr>
+        <tr><td class="c"><b>6</b></td><td><b>Ejector system</b></td><td>Mendorong part yang sudah padat keluar dari mold.</td></tr>
+        <tr><td class="c"><b>7</b></td><td><b>Rear platen / support</b></td><td>Menopang moving platen dan mekanisme ejektor.</td></tr>
+      </tbody>
+    </table>
+
+    <h3 class="sec green">B. Bagian Unit Injeksi</h3>
+    <table class="tbl tight">
+      <tbody>
+        <tr><td style="width:5%" class="c"><b>8</b></td><td style="width:28%"><b>Hopper</b></td><td>Menampung dan mengalirkan granul plastik ke barrel.</td></tr>
+        <tr><td class="c"><b>9</b></td><td><b>Barrel</b></td><td>Silinder pemanas tempat plastik dilelehkan.</td></tr>
+        <tr><td class="c"><b>10</b></td><td><b>Screw</b></td><td>Berputar untuk melelehkan, mencampur, dan mendorong plastik maju.</td></tr>
+        <tr><td class="c"><b>11</b></td><td><b>Heater band</b></td><td>Pita pemanas di sekeliling barrel untuk melelehkan material.</td></tr>
+        <tr><td class="c"><b>12</b></td><td><b>Nozzle</b></td><td>Memberi sambungan tertutup antara mesin dan mold.</td></tr>
+        <tr><td class="c"><b>13</b></td><td><b>Non-return valve</b></td><td>Mengalirkan lelehan ke depan dan mencegah aliran balik.</td></tr>
+        <tr><td class="c"><b>14</b></td><td><b>Injection cylinder</b></td><td>Memberi gaya untuk mendorong plastik cair.</td></tr>
+      </tbody>
+    </table>
+
+    <h3 class="sec amber">C. Bagian Penting Lainnya</h3>
+    <table class="tbl tight">
+      <tbody>
+        <tr><td style="width:5%" class="c"><b>15</b></td><td style="width:28%"><b>Hydraulic motor / pump</b></td><td>Memasok tenaga untuk sistem hidrolik.</td></tr>
+        <tr><td class="c"><b>16</b></td><td><b>Hydraulic system</b></td><td>Menghasilkan dan mengendalikan tekanan untuk clamping dan injeksi.</td></tr>
+        <tr><td class="c"><b>17</b></td><td><b>Control panel</b></td><td>Dipakai untuk menyetel dan memantau semua parameter mesin.</td></tr>
+        <tr><td class="c"><b>18</b></td><td><b>Base frame</b></td><td>Menopang semua komponen dan mengurangi getaran.</td></tr>
+        <tr><td class="c"><b>19</b></td><td><b>Electrical cabinet</b></td><td>Berisi kontrol elektrikal dan komponen keselamatan.</td></tr>
+        <tr><td class="c"><b>20</b></td><td><b>Lubrication system</b></td><td>Menjamin gerakan bagian mekanik tetap halus.</td></tr>
+      </tbody>
+    </table>
+
+    <div class="grid2">
+      <div>
+        <h3 class="sec">Cara Kerja (Alur)</h3>
+        <ol class="steps">
+          <li>Mold menutup (unit clamping).</li>
+          <li>Granul plastik jatuh dari hopper.</li>
+          <li>Screw berputar dan melelehkan plastik.</li>
+          <li>Plastik cair disuntikkan ke dalam mold.</li>
+          <li>Plastik mendingin dan memadat.</li>
+          <li>Mold membuka.</li>
+          <li>Ejektor mendorong part keluar.</li>
+        </ol>
+      </div>
+      <div>
+        <h3 class="sec green">Fitur Utama</h3>
+        <ul class="tick">
+          <li>Laju produksi tinggi.</li>
+          <li>Presisi dan repeatability tinggi.</li>
+          <li>Dapat membuat bentuk kompleks.</li>
+          <li>Limbah material minimal.</li>
+          <li>Cocok untuk produksi massal.</li>
+          <li>Rentang material plastik luas.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div>
+        <h3 class="sec amber">Setelan Umum (Contoh)</h3>
+        <table class="tbl tight">
+          <tbody>
+            <tr><td>Tekanan injeksi</td><td>70 – 140 MPa</td></tr>
+            <tr><td>Kecepatan injeksi</td><td>30 – 100 mm/s</td></tr>
+            <tr><td>Suhu barrel</td><td>180 – 280 °C</td></tr>
+            <tr><td>Suhu mold</td><td>20 – 80 °C</td></tr>
+            <tr><td>Waktu pendinginan</td><td>5 – 30 detik</td></tr>
+            <tr><td>Cycle time</td><td>15 – 60 detik</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <h3 class="sec purple">Jenis Mesin</h3>
+        <ul class="dash">
+          <li>Hidrolik</li>
+          <li>Elektrik</li>
+          <li>Hibrid (hidrolik + elektrik)</li>
+          <li>All electric</li>
+        </ul>
+        <h4 class="mini">Aplikasi</h4>
+        <p style="margin:4px 0 0;color:var(--ink-2);font-size:13.5px">Dipakai untuk membuat berbagai part plastik seperti tutup, kontainer, mainan, part otomotif, housing elektronik, part medis, komponen furnitur, dan lain-lain.</p>
+      </div>
+    </div>
+
+    <div class="remember"><span class="star">★</span> Setelan mesin yang baik + desain mold yang baik + material yang baik = Part plastik bermutu tinggi</div>
+  </section>
+
+  <nav class="pager">
+    <a href="01-Dasar-dan-Siklus-Proses.html"><span class="dir">Sebelumnya</span>Grup 01 — Dasar &amp; Siklus</a>
+    <a href="03-Parameter-Proses.html" style="text-align:right"><span class="dir">Berikutnya</span>Grup 03 — Parameter Proses</a>
+  </nav>
+
+</main>
+</body>
+</html>
